@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c29">
+<title>YUTARO EGING LAB</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101c29;
+ color:#edf3f8;
+ font-family:Arial,sans-serif;
+}
+main{max-width:540px;margin:auto;padding:20px}
+header{text-align:center;padding:22px 0}
+h1{font-size:25px;letter-spacing:2px;margin:10px 0}
+small{color:#92a9bd;letter-spacing:1px}
+.panel{
+ background:#192b3c;
+ border:1px solid #30475b;
+ border-radius:18px;
+ padding:18px;
+ margin-bottom:16px;
+}
+h2{font-size:15px;letter-spacing:2px;color:#9ac5da}
+label{
+ display:block;
+ font-size:13px;
+ color:#b5c9d9;
+ margin:16px 0 7px;
+}
+select,button{
+ width:100%;
+ padding:13px;
+ border-radius:10px;
+ border:1px solid #3e586c;
+ background:#243b4e;
+ color:white;
+ font-size:16px;
+}
+button{margin-top:18px;cursor:pointer}
+button:hover{background:#34546b}
+.wheel{
+ position:relative;
+ width:100%;
+ max-width:330px;
+ aspect-ratio:1;
+ margin:20px auto;
+ border-radius:50%;
+}
+.center{
+ position:absolute;
+ inset:25%;
+ border-radius:50%;
+ background:#192b3c;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+}
+.center strong{font-size:25px;margin:10px 0}
+.result{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:12px 0;
+ border-bottom:1px solid #30475b;
+}
+.swatch{
+ width:42px;
+ height:42px;
+ border-radius:10px;
+ flex-shrink:0;
+}
+.detail{
+ padding:12px;
+ margin-top:12px;
+ background:#142332;
+ border-radius:10px;
+ line-height:1.8;
+ font-size:14px;
+}
+.note{
+ font-size:12px;
+ color:#92a9bd;
+ line-height:1.8;
+}
+footer{text-align:center;padding:20px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div style="font-size:40px">🦑</div>
+ <h1>YUTARO EGING LAB</h1>
+ <small>PERSONAL FISHING SYSTEM</small>
+ <p>COLOR SELECTOR / V1.0</p>
+</header>
+
+<section class="panel">
+<h2>01 / FIELD CONDITION</h2>
+
+<label>SEASON / 季節</label>
+<select id="season">
+<option>春</option>
+<option>夏</option>
+<option selected>秋</option>
+<option>冬</option>
+</select>
+
+<label>WEATHER / 天候</label>
+<select id="weather">
+<option>晴れ</option>
+<option>曇り</option>
+<option>雨</option>
+</select>
+
+<label>TIME / 時間帯</label>
+<select id="time">
+<option>朝まずめ</option>
+<option>日中</option>
+<option>夕まずめ</option>
+<option selected>夜間</option>
+</select>
+
+<label>WATER / 潮の濁り</label>
+<select id="water">
+<option>澄み潮</option>
+<option>薄濁り</option>
+<option>強い濁り</option>
+</select>
+
+<label>CURRENT / 潮流</label>
+<select id="flow">
+<option>潮止まり</option>
+<option selected>適度</option>
+<option>速い</option>
+</select>
+</section>
+
+<section class="panel" id="nightPanel">
+<h2>02 / NIGHT CONDITION</h2>
+
+<label>MOON / 月齢</label>
+<select id="moon">
+<option>新月</option>
+<option>半月</option>
+<option>満月</option>
+</select>
+
+<label>LIGHT / 常夜灯</label>
+<select id="light">
+<option>なし</option>
+<option>明暗部</option>
+<option>明るい</option>
+</select>
+</section>
+
+<section class="panel">
+<h2>03 / FIELD & EGI</h2>
+
+<label>DEPTH / 水深</label>
+<select id="depth">
+<option>3m未満</option>
+<option selected>3〜5m</option>
+<option>5〜10m</option>
+<option>10m以上</option>
+</select>
+
+<label>TYPE / 沈下タイプ</label>
+<select id="type">
+<option>シャロー</option>
+<option selected>ノーマル</option>
+<option>ディープ</option>
+</select>
+
+<label>RATTLE / ラトル</label>
+<select id="rattle">
+<option>なし</option>
+<option>あり</option>
+</select>
+</section>
+
+<section class="panel">
+<h2>04 / COLOR ANALYSIS</h2>
+
+<div class="wheel" id="wheel">
+<div class="center">
+<small>FIRST CHOICE</small>
+<strong id="first"></strong>
+<small id="condition"></small>
+</div>
+</div>
+
+<div id="results"></div>
+<div class="detail" id="details"></div>
+
+<button onclick="resetAll()">条件をリセット</button>
+
+<p class="note">
+推奨カラーは一般的な経験則をもとにした
+独自の判定です。実際の釣果を保証する
+ものではありません。
+</p>
+</section>
+
+<footer>
+<small>YUTARO EGING LAB © 2027</small>
+</footer>
+</main>
+
+<script>
+const colors=[
+ {name:"オレンジ",hex:"#ed842c",base:"金"},
+ {name:"イエロー",hex:"#d2b735",base:"金・グロー"},
+ {name:"緑",hex:"#529568",base:"銀・金"},
+ {name:"青",hex:"#427fbe",base:"銀"},
+ {name:"紫",hex:"#7953a1",base:"赤・紫"},
+ {name:"ピンク",hex:"#e65b9b",base:"金・虹"},
+ {name:"赤",hex:"#bb3545",base:"赤"},
+ {name:"ブラウン",hex:"#967052",base:"金・赤"}
+];
+
+const get=id=>document.getElementById(id);
+const val=id=>get(id).value;
+
+function update(){
+ const season=val("season");
+ const weather=val("weather");
+ const time=val("time");
+ const water=val("water");
+ const flow=val("flow");
+ const moon=val("moon");
+ const light=val("light");
+ const depth=val("depth");
+ const type=val("type");
+ const rattle=val("rattle");
+ const night=time==="夜間";
+
+ get("nightPanel").style.display=night?"block":"none";
+
+ let illumination=night?
+ Math.max(
+ light==="明るい"?3:light==="明暗部"?1.4:0,
+ (moon==="満月"?2.5:moon==="半月"?1.2:0)*
+ (weather==="晴れ"?1:weather==="曇り"?0.35:0.15)
+ ):
+ time==="日中"?
+ (weather==="晴れ"?4:weather==="曇り"?2.5:1.5):2;
+
+ let effective=Math.max(0,illumination-
+ (depth==="10m以上"?1.4:depth==="5〜10m"?0.7:0)-
+ (water==="強い濁り"?1:water==="薄濁り"?0.4:0));
+
+ const w=water==="澄み潮"?
+ [0,0,3,3,1,1,1,3]:
+ water==="薄濁り"?
+ [3,2,1,0,2,3,2,1]:
+ [4,4,0,0,2,3,2,0];
+
+ const l=effective<1?
+ [1,1,0,0,4,1,4,2]:
+ effective<2.5?
+ [3,2,1,1,2,3,2,1]:
+ [0,0,3,3,0,1,0,3];
+
+ const s=season==="秋"?
+ [1,0.5,0,0,0,1,0,0]:
+ season==="夏"?
+ [0,0,0.5,0.5,0,0,0,0.5]:
+ [0,0,0.5,0.5,0.5,0,0.5,1];
+
+ const ranked=colors.map((c,i)=>({
+ ...c,index:i,score:5+w[i]+l[i]+s[i]
+ })).sort((a,b)=>b.score-a.score);
+
+ const top=ranked.slice(0,3);
+
+ get("wheel").style.background=
+ "conic-gradient("+colors.map((c,i)=>
+ (top.some(t=>t.index===i)?c.hex:c.hex+"45")+
+ " "+i*45+"deg "+(i+1)*45+"deg"
+ ).join(",")+")";
+
+ get("first").textContent=top[0].name;
+ get("first").style.color=top[0].hex;
+ get("condition").textContent=season+" / "+(night?moon:time);
+
+ get("results").innerHTML=top.map((c,i)=>
+ '<div class="result">'+
+ '<div class="swatch" style="background:'+c.hex+'"></div>'+
+ '<div><strong>'+(i+1)+'位 '+c.name+'</strong><br>'+
+ '<small>下地候補：'+c.base+'</small></div></div>'
+ ).join("");
+
+ const base=effective<1?"赤・紫・グロー":
+ water==="強い濁り"?"金・グロー":
+ effective>=2.5?"銀・虹・金":"金・赤・虹";
+
+ const recommended=depth==="10m以上"?"ディープ":
+ flow==="速い"?"ノーマル〜ディープ":
+ depth==="3m未満"?"シャロー":
+ depth==="5〜10m"?"ノーマル〜ディープ":"ノーマル";
+
+ get("details").innerHTML=
+ "推奨下地：<strong>"+base+"</strong><br>"+
+ "推定水中光量："+(effective<1?"低い":effective<2.5?"中程度":"高い")+"<br>"+
+ "沈下タイプ候補："+recommended+"<br>"+
+ "選択中："+type+"<br>"+
+ "ラトル："+rattle;
+}
+
+function resetAll(){
+ document.querySelectorAll("select").forEach(e=>{
+ e.selectedIndex=Array.from(e.options)
+ .findIndex(o=>o.defaultSelected);
+ if(e.selectedIndex<0)e.selectedIndex=0;
+ });
+ update();
+}
+
+document.querySelectorAll("select").forEach(e=>{
+ e.addEventListener("change",update);
+});
+
+update();
+</script>
+</body>
+</html>

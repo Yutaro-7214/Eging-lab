@@ -166,3 +166,39 @@ button:disabled {
     transition-duration: .01s;
   }
 }
+/* V1.1.1 PATCH */
+
+[hidden] {
+  display: none !important;
+}
+
+.lab-page input,
+.lab-page textarea,
+.lab-page select {
+  box-sizing: border-box;
+}
+
+.lab-item small {
+  white-space: pre-wrap;
+}
+
+.lab-item {
+  overflow-wrap: anywhere;
+}
+
+.lab-wheel {
+  box-sizing: border-box;
+}
+
+.lab-result {
+  color: #edf3f8;
+}
+
+.lab-page textarea {
+  min-height: 100px;
+  line-height: 1.6;
+}
+
+.lab-page button {
+  touch-action: manipulation;
+}

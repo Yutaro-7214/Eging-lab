@@ -703,3 +703,111 @@
   render();
   showPage("selector");
 })();
+/* YUTARO EGING LAB V1.1.1 PATCH */
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  // ヘッダーの重複修正
+  const header = document.querySelector("main header");
+
+  if (header) {
+    header.querySelectorAll("p").forEach(p => {
+      if (p.textContent.includes("V1.1")) {
+        p.textContent = "VERSION / V1.1.1";
+      }
+    });
+  }
+
+  // 潮の濁りに「不明」を追加
+  const water = $("lab-water");
+
+  if (water && ![...water.options].some(
+    o => o.value === "不明"
+  )) {
+    water.add(new Option("不明", "不明"));
+  }
+
+  // NIGHT CONDITIONの表示切り替え
+  const night = [...document.querySelectorAll(
+    "main section"
+  )].find(el =>
+    !el.classList.contains("lab-page") &&
+    el.querySelector("h2")?.textContent.includes(
+      "NIGHT CONDITION"
+    )
+  );
+
+  document.querySelector(".lab-nav")
+    ?.addEventListener("click", e => {
+      const b = e.target.closest("button[data-page]");
+      if (b && night) {
+        night.hidden = b.dataset.page !== "selector";
+      }
+    });
+
+  // READYの文字色修正
+  const result = $("lab-selected");
+
+  if (result) {
+    const resetColor = () => {
+      if (result.textContent.trim() === "READY") {
+        result.style.color = "#edf3f8";
+      }
+    };
+
+    new MutationObserver(resetColor).observe(result, {
+      childList: true,
+      characterData: true,
+      subtree: true
+    });
+
+    resetColor();
+  }
+
+  // ルーレットの区画境界線
+  const wheel = $("lab-wheel");
+  const candidates = $("lab-candidates");
+
+  if (wheel && candidates) {
+    const drawLines = () => {
+      const n = candidates.querySelectorAll("span").length;
+
+      wheel.style.backgroundImage = "";
+
+      if (n > 1) {
+        const base = wheel.style.backgroundImage;
+
+        if (base) {
+          wheel.style.backgroundImage =
+            `repeating-conic-gradient(
+              #111e2b 0deg 0.8deg,
+              transparent 0.8deg ${360/n}deg
+            ), ${base}`;
+        }
+      }
+    };
+
+    // 元のグラデーションを保持して境界線を追加
+    const updateWheel = () => {
+      const n = candidates.querySelectorAll("span").length;
+      const base = wheel.style.backgroundImage;
+
+      if (n > 1 && base.startsWith("conic-gradient")) {
+        wheel.style.backgroundImage =
+          `repeating-conic-gradient(
+            #111e2b 0deg 0.8deg,
+            transparent 0.8deg ${360/n}deg
+          ), ${base}`;
+      }
+    };
+
+    new MutationObserver(updateWheel).observe(candidates, {
+      childList: true,
+      subtree: true
+    });
+
+    updateWheel();
+  }
+})();

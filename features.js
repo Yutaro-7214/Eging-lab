@@ -1,4 +1,4 @@
-/* YUTARO EGING LAB V1.1 */
+/* YUTARO EGING LAB V1.1.1 */
 (() => {
   "use strict";
 
@@ -17,6 +17,10 @@
   ];
 
   let db = { egis: [], catches: [] };
+  let editing = null;
+  let editingCatch = null;
+  let rotation = 0;
+  let spinning = false;
 
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
@@ -34,7 +38,16 @@
     }
   }
 
+  function commit(next) {
+    const previous = db;
+    db = next;
+    if (save()) return true;
+    db = previous;
+    return false;
+  }
+
   const uid = () => crypto.randomUUID();
+
   const esc = s => String(s ?? "").replace(
     /[&<>"']/g,
     c => ({
@@ -61,6 +74,14 @@
   const footer = main.querySelector("footer");
   const original = [...main.querySelectorAll(":scope > section")];
 
+  const night = [...main.querySelectorAll("section")]
+    .find(el => el.querySelector("h2")
+      ?.textContent.includes("NIGHT CONDITION"));
+
+  if (night && !original.includes(night)) {
+    original.push(night);
+  }
+
   const nav = document.createElement("nav");
   nav.className = "lab-nav";
 
@@ -79,7 +100,7 @@
     '<img src="./icon-192.png" alt="Eging Lab" width="76" height="76" style="border-radius:18px">';
 
   header.querySelector("p").textContent =
-    "PERSONAL FISHING SYSTEM / V1.1";
+    "VERSION / V1.1.1";
 
   function page(id, html) {
     const el = document.createElement("section");
@@ -166,10 +187,10 @@
       </div>
 
       <label>MEMO / 特徴・備考</label>
-<textarea id="lab-egi-memo"
-  placeholder="カラー番号、限定モデル、特徴など">
-</textarea>
-<button id="lab-egi-save" type="submit">
+      <textarea id="lab-egi-memo"
+        placeholder="カラー番号、限定モデル、特徴など"></textarea>
+
+      <button id="lab-egi-save" type="submit">
         ADD EGI / 登録
       </button>
       <button id="lab-egi-cancel" type="button" hidden>
@@ -229,13 +250,19 @@
         <option>澄み潮</option>
         <option>薄濁り</option>
         <option>強い濁り</option>
+        <option selected>不明</option>
       </select>
 
       <label>メモ</label>
       <textarea id="lab-memo"
         placeholder="潮流、ヒット状況など"></textarea>
 
-      <button type="submit">SAVE CATCH / 釣果登録</button>
+      <button id="lab-catch-save" type="submit">
+        SAVE CATCH / 釣果登録
+      </button>
+      <button id="lab-catch-cancel" type="button" hidden>
+        編集キャンセル
+      </button>
     </form>
 
     <h2>CATCH HISTORY</h2>
@@ -315,9 +342,6 @@
       || "#92a9bd";
   }
 
-  let rotation = 0;
-  let spinning = false;
-
   function candidates() {
     const mode = $("lab-mode").value;
 
@@ -338,7 +362,7 @@
 
       selected = names.map(n =>
         palette.find(c => c[0] === n)
-      ).filter(Boolean);
+      ).filter(Boolean).slice(0,3);
     }
 
     return selected.map(c => ({
@@ -354,12 +378,24 @@
     wheel.style.transform = "rotate(0deg)";
     rotation = 0;
 
-    wheel.style.background = list.length
-      ? "conic-gradient(" + list.map((c,i) =>
-          `${c.hex} ${i*360/list.length}deg ${
-            (i+1)*360/list.length}deg`
-        ).join(",") + ")"
-      : "#30475b";
+    if (list.length) {
+      const step = 360/list.length;
+      const line = Math.min(0.8, step/5);
+
+      const base = "conic-gradient(" +
+        list.map((c,i) =>
+          `${c.hex} ${i*step}deg ${(i+1)*step}deg`
+        ).join(",") + ")";
+
+      wheel.style.background = list.length > 1
+        ? `repeating-conic-gradient(
+            #111e2b 0deg ${line}deg,
+            transparent ${line}deg ${step}deg
+          ), ${base}`
+        : base;
+    } else {
+      wheel.style.background = "#30475b";
+    }
 
     $("lab-candidates").innerHTML = list.length
       ? list.map(c =>
@@ -367,10 +403,11 @@
             esc(c.name)
           }`
         ).join("　")
-      : "抽選候補がありません。EGI BOXを確認してください。";
+      : "抽選候補がありません。EGI BOXやCOLOR SELECTORを確認してください。";
 
     $("lab-spin").disabled = !list.length;
     $("lab-selected").textContent = "READY";
+    $("lab-selected").style.color = "#edf3f8";
   }
 
   $("lab-mode").addEventListener("change", drawWheel);
@@ -409,8 +446,6 @@
     }, 3100);
   };
 
-  let editing = null;
-
   function resetEgiForm() {
     editing = null;
     $("lab-egi-form").reset();
@@ -432,7 +467,7 @@
       base: $("lab-base").value,
       size: $("lab-size").value,
       type: $("lab-type").value,
-memo: $("lab-egi-memo").value.trim()
+      memo: $("lab-egi-memo").value.trim()
     };
 
     if (!item.maker || !item.name || !item.color) {
@@ -440,19 +475,50 @@ memo: $("lab-egi-memo").value.trim()
       return;
     }
 
-    if (editing) {
-      db.egis = db.egis.map(x =>
-        x.id === editing ? item : x
-      );
-    } else {
-      db.egis.push(item);
-    }
+    const egis = editing
+      ? db.egis.map(x => x.id === editing ? item : x)
+      : [...db.egis, item];
 
-    if (save()) {
+    if (commit({...db, egis})) {
       resetEgiForm();
       render();
     }
   };
+
+  function renderHitOptions() {
+    const select = $("lab-hit-egi");
+    const previous = select.value;
+    const oldCatch = db.catches.find(
+      c => c.id === editingCatch
+    );
+
+    const list = [...db.egis];
+
+    if (oldCatch && !list.some(
+      x => x.id === oldCatch.egi.id
+    )) {
+      list.push({
+        ...oldCatch.egi,
+        deleted: true
+      });
+    }
+
+    select.innerHTML = list.length
+      ? list.map(e =>
+        `<option value="${esc(e.id)}">${
+          esc(e.name + " / " + e.color +
+            " / " + e.size + "号" +
+            (e.deleted ? "（削除済み）" : ""))
+        }</option>`
+      ).join("")
+      : '<option value="">EGI BOXでエギを登録してください</option>';
+
+    if (list.some(e => e.id === previous)) {
+      select.value = previous;
+    } else if (oldCatch) {
+      select.value = oldCatch.egi.id;
+    }
+  }
 
   function renderEgis() {
     $("lab-egi-list").innerHTML = db.egis.length
@@ -462,12 +528,7 @@ memo: $("lab-egi-memo").value.trim()
             <span style="color:${hex(e.family)}">●</span>
             ${esc(e.name)}
           </strong>
-          <small>
-            ${esc(e.maker)} / ${esc(e.color)}<br>
-            ${esc(e.size)}号 / ${esc(e.type)}<br>
-            ${esc(e.family)}系 / 下地：${esc(e.base)}
-${e.memo ? "<br>MEMO：" + esc(e.memo) : ""}
-          </small>
+          <small>${esc(e.maker)} / ${esc(e.color)}<br>${esc(e.size)}号 / ${esc(e.type)}<br>${esc(e.family)}系 / 下地：${esc(e.base)}${e.memo ? "<br>MEMO：" + esc(e.memo) : ""}</small>
           <div class="lab-grid">
             <button data-edit="${esc(e.id)}">編集</button>
             <button class="lab-delete"
@@ -477,13 +538,7 @@ ${e.memo ? "<br>MEMO：" + esc(e.memo) : ""}
       `).join("")
       : '<div class="lab-empty">エギが未登録です</div>';
 
-    $("lab-hit-egi").innerHTML = db.egis.length
-      ? db.egis.map(e =>
-        `<option value="${esc(e.id)}">${
-          esc(e.name + " / " + e.color + " / " + e.size + "号")
-        }</option>`
-      ).join("")
-      : '<option value="">EGI BOXでエギを登録してください</option>';
+    renderHitOptions();
   }
 
   $("lab-egi-list").onclick = e => {
@@ -501,29 +556,54 @@ ${e.memo ? "<br>MEMO：" + esc(e.memo) : ""}
       ["maker","name","color","family","base","size","type"]
         .forEach(k => $("lab-"+k).value = item[k]);
 
-      $("lab-egi-memo").value = item.memo || "";$("lab-egi-save").textContent = "UPDATE EGI / 更新";
+      $("lab-egi-memo").value = item.memo || "";
+      $("lab-egi-save").textContent = "UPDATE EGI / 更新";
       $("lab-egi-cancel").hidden = false;
-      $("lab-egi-form").scrollIntoView();
+      $("lab-egi-form").scrollIntoView({
+        behavior: "smooth"
+      });
     }
 
     if (b.dataset.delete &&
         confirm("このエギを削除しますか？釣果記録は残ります。")) {
-      db.egis = db.egis.filter(x =>
+
+      const egis = db.egis.filter(x =>
         x.id !== b.dataset.delete
       );
-      resetEgiForm();
-      if (save()) render();
+
+      if (commit({...db, egis})) {
+        resetEgiForm();
+        render();
+      }
     }
   };
 
+  function resetCatchForm() {
+    editingCatch = null;
+    $("lab-catch-form").reset();
+    $("lab-date").value = today();
+    $("lab-catch-save").textContent =
+      "SAVE CATCH / 釣果登録";
+    $("lab-catch-cancel").hidden = true;
+    renderHitOptions();
+  }
+
   $("lab-date").value = today();
+
+  $("lab-catch-cancel").onclick = resetCatchForm;
 
   $("lab-catch-form").onsubmit = e => {
     e.preventDefault();
 
-    const item = db.egis.find(x =>
-      x.id === $("lab-hit-egi").value
+    const oldCatch = db.catches.find(
+      c => c.id === editingCatch
     );
+
+    const selectedId = $("lab-hit-egi").value;
+
+    const item = oldCatch?.egi.id === selectedId
+      ? oldCatch.egi
+      : db.egis.find(x => x.id === selectedId);
 
     if (!item) {
       alert("EGI BOXでエギを登録してください。");
@@ -531,26 +611,54 @@ ${e.memo ? "<br>MEMO：" + esc(e.memo) : ""}
     }
 
     const field = $("lab-field").value.trim();
-    if (!field) return;
+    const weight = Number($("lab-weight").value) || 0;
+    const count = Number($("lab-count").value);
 
-    db.catches.push({
-      id: uid(),
+    if (!field) {
+      alert("フィールドを入力してください。");
+      return;
+    }
+
+    if (!Number.isSafeInteger(count) || count < 1
+      || !Number.isFinite(weight) || weight < 0) {
+      alert("重量と釣果数を確認してください。");
+      return;
+    }
+
+    const record = {
+      id: editingCatch || uid(),
       date: $("lab-date").value,
       field,
       egi: {...item},
-      weight: Number($("lab-weight").value) || 0,
-      count: Number($("lab-count").value),
+      weight,
+      count,
       time: $("lab-time").value,
       water: $("lab-water").value,
-      memo: $("lab-memo").value
-    });
+      memo: $("lab-memo").value.trim()
+    };
 
-    if (save()) {
-      $("lab-weight").value = "";
-      $("lab-count").value = "1";
-      $("lab-memo").value = "";
+    const wasEditing = Boolean(editingCatch);
+
+    const catches = wasEditing
+      ? db.catches.map(c =>
+          c.id === editingCatch ? record : c
+        )
+      : [...db.catches, record];
+
+    if (commit({...db, catches})) {
+      if (wasEditing) {
+        resetCatchForm();
+      } else {
+        $("lab-weight").value = "";
+        $("lab-count").value = "1";
+        $("lab-memo").value = "";
+      }
+
       render();
-      alert("釣果を登録しました！");
+
+      alert(wasEditing
+        ? "釣果を更新しました！"
+        : "釣果を登録しました！");
     }
   };
 
@@ -563,27 +671,74 @@ ${e.memo ? "<br>MEMO：" + esc(e.memo) : ""}
       ? list.map(c => `
         <div class="lab-item">
           <strong>${esc(c.field)} / ${c.count}杯</strong>
-          <small>
-            ${esc(c.date)} / ${esc(c.time)}<br>
-            ${esc(c.egi.name)} / ${esc(c.egi.color)}<br>
-            ${c.weight ? c.weight+"g" : "重量未計測"}<br>
-            ${esc(c.water)}<br>
-            ${esc(c.memo)}
-          </small>
-          <button class="lab-delete"
-            data-catch-delete="${esc(c.id)}">記録を削除</button>
+          <small>${esc(c.date)} / ${esc(c.time)}<br>${esc(c.egi.name)} / ${esc(c.egi.color)}<br>${c.weight ? c.weight+"g" : "重量未計測"}<br>${esc(c.water || "不明")}<br>${esc(c.memo)}</small>
+
+          <div class="lab-grid">
+            <button data-catch-edit="${esc(c.id)}">
+              記録を編集
+            </button>
+            <button class="lab-delete"
+              data-catch-delete="${esc(c.id)}">
+              記録を削除
+            </button>
+          </div>
         </div>
       `).join("")
       : '<div class="lab-empty">釣果記録がありません</div>';
   }
 
   $("lab-catch-list").onclick = e => {
-    const id = e.target.closest("button")
-      ?.dataset.catchDelete;
+    const b = e.target.closest("button");
+    if (!b) return;
+
+    if (b.dataset.catchEdit) {
+      const c = db.catches.find(
+        x => x.id === b.dataset.catchEdit
+      );
+
+      if (!c) return;
+
+      editingCatch = c.id;
+      renderHitOptions();
+
+      $("lab-date").value = c.date;
+      $("lab-field").value = c.field;
+      $("lab-hit-egi").value = c.egi.id;
+      $("lab-weight").value = c.weight || "";
+      $("lab-count").value = c.count;
+      $("lab-time").value = c.time;
+      $("lab-water").value = c.water || "不明";
+
+      if (!$("lab-water").value) {
+        $("lab-water").value = "不明";
+      }
+
+      $("lab-memo").value = c.memo || "";
+
+      $("lab-catch-save").textContent =
+        "UPDATE CATCH / 釣果更新";
+
+      $("lab-catch-cancel").hidden = false;
+
+      $("lab-catch-form").scrollIntoView({
+        behavior: "smooth"
+      });
+
+      return;
+    }
+
+    const id = b.dataset.catchDelete;
 
     if (id && confirm("この釣果記録を削除しますか？")) {
-      db.catches = db.catches.filter(c => c.id !== id);
-      if (save()) render();
+
+      const catches = db.catches.filter(
+        c => c.id !== id
+      );
+
+      if (commit({...db, catches})) {
+        if (editingCatch === id) resetCatchForm();
+        render();
+      }
     }
   };
 
@@ -654,7 +809,9 @@ ${e.memo ? "<br>MEMO：" + esc(e.memo) : ""}
       "id","maker","name","color",
       "family","base","size","type"
     ].every(k => typeof e[k] === "string")
-      && palette.some(c => c[0] === e.family);
+      && palette.some(c => c[0] === e.family)
+      && (e.memo === undefined
+        || typeof e.memo === "string");
   }
 
   function validCatch(c) {
@@ -687,10 +844,9 @@ ${e.memo ? "<br>MEMO：" + esc(e.memo) : ""}
 
       if (!confirm("現在のデータを上書きしますか？")) return;
 
-      db = data;
-
-      if (save()) {
+      if (commit(data)) {
         resetEgiForm();
+        resetCatchForm();
         render();
         alert("データを復元しました！");
       }
@@ -708,112 +864,4 @@ ${e.memo ? "<br>MEMO：" + esc(e.memo) : ""}
 
   render();
   showPage("selector");
-})();
-/* YUTARO EGING LAB V1.1.1 PATCH */
-(() => {
-  "use strict";
-
-  const $ = id => document.getElementById(id);
-
-  // ヘッダーの重複修正
-  const header = document.querySelector("main header");
-
-  if (header) {
-    header.querySelectorAll("p").forEach(p => {
-      if (p.textContent.includes("V1.1")) {
-        p.textContent = "VERSION / V1.1.1";
-      }
-    });
-  }
-
-  // 潮の濁りに「不明」を追加
-  const water = $("lab-water");
-
-  if (water && ![...water.options].some(
-    o => o.value === "不明"
-  )) {
-    water.add(new Option("不明", "不明"));
-  }
-
-  // NIGHT CONDITIONの表示切り替え
-  const night = [...document.querySelectorAll(
-    "main section"
-  )].find(el =>
-    !el.classList.contains("lab-page") &&
-    el.querySelector("h2")?.textContent.includes(
-      "NIGHT CONDITION"
-    )
-  );
-
-  document.querySelector(".lab-nav")
-    ?.addEventListener("click", e => {
-      const b = e.target.closest("button[data-page]");
-      if (b && night) {
-        night.hidden = b.dataset.page !== "selector";
-      }
-    });
-
-  // READYの文字色修正
-  const result = $("lab-selected");
-
-  if (result) {
-    const resetColor = () => {
-      if (result.textContent.trim() === "READY") {
-        result.style.color = "#edf3f8";
-      }
-    };
-
-    new MutationObserver(resetColor).observe(result, {
-      childList: true,
-      characterData: true,
-      subtree: true
-    });
-
-    resetColor();
-  }
-
-  // ルーレットの区画境界線
-  const wheel = $("lab-wheel");
-  const candidates = $("lab-candidates");
-
-  if (wheel && candidates) {
-    const drawLines = () => {
-      const n = candidates.querySelectorAll("span").length;
-
-      wheel.style.backgroundImage = "";
-
-      if (n > 1) {
-        const base = wheel.style.backgroundImage;
-
-        if (base) {
-          wheel.style.backgroundImage =
-            `repeating-conic-gradient(
-              #111e2b 0deg 0.8deg,
-              transparent 0.8deg ${360/n}deg
-            ), ${base}`;
-        }
-      }
-    };
-
-    // 元のグラデーションを保持して境界線を追加
-    const updateWheel = () => {
-      const n = candidates.querySelectorAll("span").length;
-      const base = wheel.style.backgroundImage;
-
-      if (n > 1 && base.startsWith("conic-gradient")) {
-        wheel.style.backgroundImage =
-          `repeating-conic-gradient(
-            #111e2b 0deg 0.8deg,
-            transparent 0.8deg ${360/n}deg
-          ), ${base}`;
-      }
-    };
-
-    new MutationObserver(updateWheel).observe(candidates, {
-      childList: true,
-      subtree: true
-    });
-
-    updateWheel();
-  }
 })();

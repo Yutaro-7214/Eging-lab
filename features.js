@@ -165,7 +165,11 @@
         </div>
       </div>
 
-      <button id="lab-egi-save" type="submit">
+      <label>MEMO / 特徴・備考</label>
+<textarea id="lab-egi-memo"
+  placeholder="カラー番号、限定モデル、特徴など">
+</textarea>
+<button id="lab-egi-save" type="submit">
         ADD EGI / 登録
       </button>
       <button id="lab-egi-cancel" type="button" hidden>
@@ -427,7 +431,8 @@
       family: $("lab-family").value,
       base: $("lab-base").value,
       size: $("lab-size").value,
-      type: $("lab-type").value
+      type: $("lab-type").value,
+memo: $("lab-egi-memo").value.trim()
     };
 
     if (!item.maker || !item.name || !item.color) {
@@ -461,6 +466,7 @@
             ${esc(e.maker)} / ${esc(e.color)}<br>
             ${esc(e.size)}号 / ${esc(e.type)}<br>
             ${esc(e.family)}系 / 下地：${esc(e.base)}
+${e.memo ? "<br>MEMO：" + esc(e.memo) : ""}
           </small>
           <div class="lab-grid">
             <button data-edit="${esc(e.id)}">編集</button>
@@ -495,7 +501,7 @@
       ["maker","name","color","family","base","size","type"]
         .forEach(k => $("lab-"+k).value = item[k]);
 
-      $("lab-egi-save").textContent = "UPDATE EGI / 更新";
+      $("lab-egi-memo").value = item.memo || "";$("lab-egi-save").textContent = "UPDATE EGI / 更新";
       $("lab-egi-cancel").hidden = false;
       $("lab-egi-form").scrollIntoView();
     }

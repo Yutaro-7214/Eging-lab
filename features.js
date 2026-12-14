@@ -865,3 +865,694 @@
   render();
   showPage("selector");
 })();
+
+  /* ===== V1.1.2 UPDATE ===== */
+
+  header.querySelector("p").textContent =
+    "VERSION / V1.1.2";
+
+  const fabricTypes = [
+    "ラメ布",
+    "ナチュラル布",
+    "ベーシック布",
+    "その他",
+    "不明"
+  ];
+
+  const rattleTypes = [
+    "あり",
+    "なし",
+    "不明"
+  ];
+
+  const standardTypes = [
+    "シャロー",
+    "ノーマル",
+    "ディープ"
+  ];
+
+  const makeOptions = values =>
+    values.map(v =>
+      `<option>${esc(v)}</option>`
+    ).join("");
+
+  /* EGI BOX 新規項目 */
+
+  $("lab-type").insertAdjacentHTML(
+    "beforeend",
+    '<option>その他・自由入力</option>'
+  );
+
+  $("lab-type").closest(".lab-grid")
+    .insertAdjacentHTML("afterend", `
+      <div id="lab-type-detail-wrap" hidden>
+        <label>詳細沈下タイプ</label>
+        <input id="lab-type-detail"
+          placeholder="スーパーシャローなど">
+      </div>
+
+      <label>沈下速度（秒/m）・任意</label>
+      <input id="lab-sink-rate"
+        type="number" min="0.1" step="0.1"
+        placeholder="例：8.0">
+
+      <label>FABRIC / 布の種類</label>
+      <select id="lab-fabric">
+        ${makeOptions(fabricTypes)}
+      </select>
+
+      <label>RATTLE / ラトル</label>
+      <select id="lab-rattle">
+        ${makeOptions(rattleTypes)}
+      </select>
+    `);
+
+  $("lab-fabric").value = "不明";
+  $("lab-rattle").value = "不明";
+
+  function syncType(prefix) {
+    const custom =
+      $(prefix+"type").value === "その他・自由入力";
+
+    $(prefix+"type-detail-wrap").hidden = !custom;
+    $(prefix+"type-detail").required = custom;
+  }
+
+  $("lab-type").onchange = () => syncType("lab-");
+
+  function readEgi(prefix, id) {
+    const type = $(prefix+"type").value;
+
+    const item = {
+      id: id || uid(),
+      maker: $(prefix+"maker").value.trim(),
+      name: $(prefix+"name").value.trim(),
+      color: $(prefix+"color").value.trim(),
+      family: $(prefix+"family").value,
+      base: $(prefix+"base").value,
+      size: $(prefix+"size").value,
+      type: type === "その他・自由入力"
+        ? $(prefix+"type-detail").value.trim()
+        : type,
+      fabric: $(prefix+"fabric").value,
+      rattle: $(prefix+"rattle").value,
+      sinkRate: $(prefix+"sink-rate").value
+        ? Number($(prefix+"sink-rate").value)
+        : null,
+      memo: $(prefix+"egi-memo").value.trim()
+    };
+
+    if (!item.maker || !item.name ||
+        !item.color || !item.type) {
+      alert("メーカー・名称・カラー・沈下タイプを確認してください。");
+      return null;
+    }
+
+    if (item.sinkRate !== null &&
+        (!Number.isFinite(item.sinkRate) ||
+         item.sinkRate <= 0)) {
+      alert("沈下速度を確認してください。");
+      return null;
+    }
+
+    return item;
+  }
+
+  function sameEgi(a,b) {
+    const normalize = v =>
+      String(v ?? "").normalize("NFKC")
+        .trim().toLowerCase();
+
+    return [
+      "maker","name","color","size","type"
+    ].every(k =>
+      normalize(a[k]) === normalize(b[k])
+    ) &&
+      (a.rattle || "不明") === b.rattle &&
+      (a.fabric || "不明") === b.fabric;
+  }
+
+  const oldResetEgiForm = resetEgiForm;
+
+  resetEgiForm = function() {
+    oldResetEgiForm();
+
+    $("lab-fabric").value = "不明";
+    $("lab-rattle").value = "不明";
+    $("lab-sink-rate").value = "";
+    $("lab-type-detail").value = "";
+
+    syncType("lab-");
+  };
+
+  $("lab-egi-cancel").onclick = resetEgiForm;
+
+  $("lab-egi-form").onsubmit = e => {
+    e.preventDefault();
+
+    const item = readEgi("lab-", editing);
+    if (!item) return;
+
+    const duplicate = db.egis.find(x =>
+      x.id !== editing && sameEgi(x,item)
+    );
+
+    if (duplicate) {
+      alert("同じエギが登録されています。");
+      return;
+    }
+
+    const egis = editing
+      ? db.egis.map(x =>
+          x.id === editing ? item : x
+        )
+      : [...db.egis,item];
+
+    if (commit({...db,egis})) {
+      resetEgiForm();
+      render();
+    }
+  };
+
+  const oldEgiListClick = $("lab-egi-list").onclick;
+
+  $("lab-egi-list").onclick = e => {
+    oldEgiListClick(e);
+
+    const b = e.target.closest("button[data-edit]");
+    if (!b) return;
+
+    const item = db.egis.find(
+      x => x.id === b.dataset.edit
+    );
+
+    if (!item) return;
+
+    const custom = !standardTypes.includes(item.type);
+
+    $("lab-type").value = custom
+      ? "その他・自由入力"
+      : item.type;
+
+    $("lab-type-detail").value =
+      custom ? item.type : "";
+
+    $("lab-fabric").value =
+      fabricTypes.includes(item.fabric)
+        ? item.fabric : "不明";
+
+    $("lab-rattle").value =
+      rattleTypes.includes(item.rattle)
+        ? item.rattle : "不明";
+
+    $("lab-sink-rate").value =
+      item.sinkRate ?? "";
+
+    syncType("lab-");
+  };
+
+  /* CATCH LOG クイックエギ登録 */
+
+  const quickForm =
+    $("lab-egi-form").cloneNode(true);
+
+  quickForm.id = "quick-egi-form";
+
+  quickForm.querySelectorAll("[id]").forEach(el => {
+    el.id = el.id.replace(/^lab-/,"quick-");
+  });
+
+  quickForm.hidden = true;
+
+  $("lab-catch-form").before(quickForm);
+
+  $("quick-egi-save").textContent =
+    "ADD & SELECT / 登録して選択";
+
+  $("quick-egi-cancel").hidden = false;
+
+  $("quick-egi-cancel").textContent =
+    "CANCEL / 閉じる";
+
+  quickForm.insertAdjacentHTML("afterbegin",`
+    <h2>QUICK EGI REGISTRATION</h2>
+    <p class="note">
+      登録後、釣果入力画面に戻ります。
+    </p>
+  `);
+
+  $("lab-hit-egi").insertAdjacentHTML("afterend",`
+    <button type="button" id="lab-quick-open">
+      ＋ NEW EGI / 新規エギ登録
+    </button>
+  `);
+
+  function resetQuickForm() {
+    quickForm.reset();
+
+    $("quick-fabric").value = "不明";
+    $("quick-rattle").value = "不明";
+
+    syncType("quick-");
+  }
+
+  function closeQuickForm() {
+    quickForm.hidden = true;
+    resetQuickForm();
+  }
+
+  $("quick-type").onchange =
+    () => syncType("quick-");
+
+  $("lab-quick-open").onclick = () => {
+    quickForm.hidden = !quickForm.hidden;
+
+    if (!quickForm.hidden) {
+      quickForm.scrollIntoView({
+        behavior:"smooth"
+      });
+    }
+  };
+
+  $("quick-egi-cancel").onclick = () => {
+    closeQuickForm();
+
+    $("lab-hit-egi").scrollIntoView({
+      behavior:"smooth"
+    });
+  };
+
+  quickForm.onsubmit = e => {
+    e.preventDefault();
+
+    const item = readEgi("quick-",null);
+    if (!item) return;
+
+    const existing = db.egis.find(
+      x => sameEgi(x,item)
+    );
+
+    if (existing) {
+      $("lab-hit-egi").value = existing.id;
+
+      closeQuickForm();
+
+      $("lab-hit-egi").scrollIntoView({
+        behavior:"smooth"
+      });
+
+      alert("登録済みのエギを選択しました。");
+      return;
+    }
+
+    if (commit({
+      ...db,
+      egis:[...db.egis,item]
+    })) {
+      render();
+
+      $("lab-hit-egi").value = item.id;
+
+      closeQuickForm();
+
+      $("lab-hit-egi").scrollIntoView({
+        behavior:"smooth"
+      });
+
+      alert("エギを登録しました！");
+    }
+  };
+
+  /* 日付の手入力・カレンダー */
+
+  $("lab-date").type = "text";
+  $("lab-date").placeholder = "YYYY-MM-DD";
+  $("lab-date").inputMode = "text";
+
+  $("lab-date").insertAdjacentHTML("afterend",`
+    <div class="lab-grid">
+      <div>
+        <label>カレンダー選択</label>
+        <input type="date" id="lab-calendar">
+      </div>
+      <div>
+        <label>今日の日付</label>
+        <button type="button" id="lab-today">
+          TODAY / 今日
+        </button>
+      </div>
+    </div>
+  `);
+
+  function normalizeDate(value) {
+    const match = String(value).trim().match(
+      /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/
+    );
+
+    if (!match) return "";
+
+    const date = [
+      match[1],
+      match[2].padStart(2,"0"),
+      match[3].padStart(2,"0")
+    ].join("-");
+
+    const d = new Date(date+"T00:00:00Z");
+
+    if (!Number.isFinite(d.getTime())) return "";
+
+    return d.toISOString().slice(0,10) === date
+      ? date : "";
+  }
+
+  $("lab-calendar").value = today();
+
+  $("lab-calendar").onchange = () => {
+    if ($("lab-calendar").value) {
+      $("lab-date").value =
+        $("lab-calendar").value;
+    }
+  };
+
+  $("lab-date").oninput = () => {
+    $("lab-calendar").value =
+      normalizeDate($("lab-date").value);
+  };
+
+  $("lab-today").onclick = () => {
+    $("lab-date").value = today();
+    $("lab-calendar").value = today();
+  };
+
+  /* ヒット時刻 */
+
+  $("lab-time").insertAdjacentHTML("beforebegin",`
+    <label>ヒット時刻・任意</label>
+    <input type="time" id="lab-hit-time">
+  `);
+
+  /* 釣果保存処理 */
+
+  $("lab-catch-form").onsubmit = e => {
+    e.preventDefault();
+
+    const date = normalizeDate(
+      $("lab-date").value
+    );
+
+    if (!date) {
+      alert("正しい日付を入力してください。例：2026-06-14");
+      return;
+    }
+
+    const oldCatch = db.catches.find(
+      c => c.id === editingCatch
+    );
+
+    const selectedId = $("lab-hit-egi").value;
+
+    const item = oldCatch?.egi.id === selectedId
+      ? oldCatch.egi
+      : db.egis.find(x => x.id === selectedId);
+
+    if (!item) {
+      alert("ヒットエギを登録してください。");
+      return;
+    }
+
+    const field = $("lab-field").value.trim();
+    const weight = Number($("lab-weight").value)||0;
+    const count = Number($("lab-count").value);
+
+    if (!field) {
+      alert("フィールドを入力してください。");
+      return;
+    }
+
+    if (!Number.isSafeInteger(count) ||
+        count < 1 ||
+        !Number.isFinite(weight) ||
+        weight < 0) {
+      alert("重量と釣果数を確認してください。");
+      return;
+    }
+
+    const record = {
+      id:editingCatch || uid(),
+      date,
+      field,
+      egi:{...item},
+      weight,
+      count,
+      time:$("lab-time").value,
+      hitTime:$("lab-hit-time").value,
+      water:$("lab-water").value,
+      memo:$("lab-memo").value.trim()
+    };
+
+    const wasEditing = Boolean(editingCatch);
+
+    const catches = wasEditing
+      ? db.catches.map(c =>
+          c.id === editingCatch ? record : c
+        )
+      : [...db.catches,record];
+
+    if (commit({...db,catches})) {
+      if (wasEditing) {
+        resetCatchForm();
+      } else {
+        $("lab-date").value = date;
+        $("lab-calendar").value = date;
+        $("lab-weight").value = "";
+        $("lab-count").value = "1";
+        $("lab-memo").value = "";
+        $("lab-hit-time").value = "";
+      }
+
+      render();
+
+      alert(wasEditing
+        ? "釣果を更新しました！"
+        : "釣果を登録しました！");
+    }
+  };
+
+  const oldResetCatchForm = resetCatchForm;
+
+  resetCatchForm = function() {
+    oldResetCatchForm();
+
+    $("lab-calendar").value = today();
+    $("lab-hit-time").value = "";
+
+    closeQuickForm();
+  };
+
+  $("lab-catch-cancel").onclick = resetCatchForm;
+
+  const oldCatchListClick =
+    $("lab-catch-list").onclick;
+
+  $("lab-catch-list").onclick = e => {
+    oldCatchListClick(e);
+
+    const b = e.target.closest(
+      "button[data-catch-edit]"
+    );
+
+    if (!b) return;
+
+    const c = db.catches.find(
+      x => x.id === b.dataset.catchEdit
+    );
+
+    if (!c) return;
+
+    $("lab-calendar").value =
+      normalizeDate(c.date);
+
+    $("lab-hit-time").value =
+      c.hitTime || "";
+
+    closeQuickForm();
+  };
+
+  /* EGI BOX 一覧表示 */
+
+  renderEgis = function() {
+    $("lab-egi-list").innerHTML = db.egis.length
+      ? db.egis.map(e => `
+        <div class="lab-item">
+          <strong>
+            <span style="color:${hex(e.family)}">●</span>
+            ${esc(e.name)}
+          </strong>
+
+          <small>
+            ${esc(e.maker)} / ${esc(e.color)}<br>
+            ${esc(e.size)}号 / ${esc(e.type)}<br>
+            ${esc(e.family)}系 / 下地：${esc(e.base)}<br>
+            布：${esc(e.fabric || "不明")}<br>
+            ラトル：${esc(e.rattle || "不明")}
+            ${e.sinkRate != null
+              ? "<br>沈下速度："+esc(e.sinkRate)+"秒/m"
+              : ""}
+            ${e.memo
+              ? "<br>MEMO："+esc(e.memo)
+              : ""}
+          </small>
+
+          <div class="lab-grid">
+            <button data-edit="${esc(e.id)}">
+              編集
+            </button>
+            <button class="lab-delete"
+              data-delete="${esc(e.id)}">
+              削除
+            </button>
+          </div>
+        </div>
+      `).join("")
+      : '<div class="lab-empty">エギが未登録です</div>';
+
+    renderHitOptions();
+  };
+
+  /* CATCH HISTORY 一覧表示 */
+
+  renderCatches = function() {
+    const list = [...db.catches].sort((a,b) =>
+      b.date.localeCompare(a.date) ||
+      (b.hitTime || "").localeCompare(a.hitTime || "")
+    );
+
+    $("lab-catch-list").innerHTML = list.length
+      ? list.map(c => `
+        <div class="lab-item">
+          <strong>
+            ${esc(c.field)} / ${c.count}杯
+          </strong>
+
+          <small>
+            ${esc(c.date)}
+            ${c.hitTime ? " "+esc(c.hitTime) : ""}
+            / ${esc(c.time)}<br>
+            ${esc(c.egi.name)} / ${esc(c.egi.color)}<br>
+            ${c.weight ? c.weight+"g" : "重量未計測"}<br>
+            潮：${esc(c.water || "不明")}<br>
+            布：${esc(c.egi.fabric || "不明")}<br>
+            ラトル：${esc(c.egi.rattle || "不明")}
+            ${c.memo ? "<br>"+esc(c.memo) : ""}
+          </small>
+
+          <div class="lab-grid">
+            <button data-catch-edit="${esc(c.id)}">
+              記録を編集
+            </button>
+            <button class="lab-delete"
+              data-catch-delete="${esc(c.id)}">
+              記録を削除
+            </button>
+          </div>
+        </div>
+      `).join("")
+      : '<div class="lab-empty">釣果記録がありません</div>';
+  };
+
+  /* DATA ANALYSIS 追加 */
+
+  $("lab-field-ranking")
+    .insertAdjacentHTML("afterend",`
+      <h2>RATTLE ANALYSIS</h2>
+      <div id="lab-rattle-ranking"></div>
+
+      <h2>FABRIC ANALYSIS</h2>
+      <div id="lab-fabric-ranking"></div>
+    `);
+
+  const oldRenderAnalysis = renderAnalysis;
+
+  renderAnalysis = function() {
+    oldRenderAnalysis();
+
+    ranking("lab-rattle-ranking",
+      c => c.egi.rattle || "不明",
+      () => "#9ac5da"
+    );
+
+    ranking("lab-fabric-ranking",
+      c => c.egi.fabric || "不明",
+      () => "#529568"
+    );
+  };
+
+  /* BACKUP 互換性 */
+
+  const oldValidEgi = validEgi;
+
+  validEgi = function(e) {
+    return oldValidEgi(e)
+      && (e.fabric === undefined ||
+          fabricTypes.includes(e.fabric))
+      && (e.rattle === undefined ||
+          rattleTypes.includes(e.rattle))
+      && (e.sinkRate == null ||
+          (typeof e.sinkRate === "number" &&
+           Number.isFinite(e.sinkRate) &&
+           e.sinkRate > 0));
+  };
+
+  const oldValidCatch = validCatch;
+
+  validCatch = function(c) {
+    return oldValidCatch(c)
+      && (c.hitTime === undefined ||
+          c.hitTime === "" ||
+          (typeof c.hitTime === "string" &&
+           /^([01]\d|2[0-3]):[0-5]\d$/.test(c.hitTime)));
+  };
+
+  /* 表示調整 */
+
+  const updateStyle = document.createElement("style");
+
+  updateStyle.textContent = `
+    [hidden] {
+      display:none !important;
+    }
+
+    #quick-egi-form {
+      padding:16px;
+      margin:16px 0;
+      border:1px solid #52758c;
+      border-radius:14px;
+    }
+
+    .lab-item small {
+      white-space:normal;
+      line-height:1.7;
+    }
+
+    .lab-page input[type="date"],
+    .lab-page input[type="time"] {
+      color-scheme:dark;
+      min-width:0;
+      width:100%;
+      box-sizing:border-box;
+    }
+
+    #lab-quick-open {
+      margin-top:8px;
+      margin-bottom:12px;
+    }
+  `;
+
+  document.head.appendChild(updateStyle);
+
+  resetEgiForm();
+  resetQuickForm();
+
+  render();
+  showPage("selector");
+})();

@@ -202,3 +202,9 @@ button:disabled {
 .lab-page button {
   touch-action: manipulation;
 }
+/* V1.1.1 Layout Fix */
+
+.lab-item small {
+  white-space: normal;
+  line-height: 1.7;
+}

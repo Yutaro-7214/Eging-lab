@@ -332,6 +332,69 @@ document.querySelectorAll("select").forEach(e=>{
 
 update();
 </script>
+
 <script src="./features.js"></script>
+
+<script>
+(function(){
+ const timeSelect = document.getElementById("time");
+ if(!timeSelect) return;
+
+ let autoTime = true;
+
+ const autoButton = document.createElement("button");
+ autoButton.type = "button";
+ autoButton.style.cssText =
+   "margin:8px 0 0;padding:8px;font-size:12px;width:auto;";
+
+ timeSelect.insertAdjacentElement("afterend", autoButton);
+
+ function refreshTime(){
+   if(!autoTime) return;
+
+   const hour = new Date().getHours();
+
+   timeSelect.value =
+     hour >= 5 && hour < 8 ? "朝まずめ" :
+     hour >= 8 && hour < 16 ? "日中" :
+     hour >= 16 && hour < 19 ? "夕まずめ" :
+     "夜間";
+
+   update();
+ }
+
+ function renderAuto(){
+   autoButton.textContent =
+     autoTime ? "TIME / AUTO ON" : "TIME / MANUAL";
+
+   autoButton.style.color =
+     autoTime ? "#9ac5da" : "#b5c9d9";
+ }
+
+ autoButton.addEventListener("click", function(){
+   autoTime = !autoTime;
+   renderAuto();
+   refreshTime();
+ });
+
+ timeSelect.addEventListener("change", function(){
+   autoTime = false;
+   renderAuto();
+ });
+
+ document.addEventListener("visibilitychange", function(){
+   if(!document.hidden) refreshTime();
+ });
+
+ window.addEventListener("pageshow", refreshTime);
+
+ setInterval(refreshTime, 60000);
+
+ renderAuto();
+ refreshTime();
+})();
+</script>
+
 </body>
 </html>
+

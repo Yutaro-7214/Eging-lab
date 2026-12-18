@@ -58,10 +58,12 @@ footer{text-align:center;padding:12px}
 
 .map-pin{width:28%;max-width:112px;min-height:54px}.map-pin .wind-pair{gap:2px;min-height:42px}.map-pin .pin-metrics{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:10px;font-variant-numeric:tabular-nums;line-height:1.1}.map-pin .pin-metrics span{display:flex;align-items:center;gap:2px}.map-pin .pin-wave{color:#9ed9f6}.map-pin .wind-arrow{max-width:22px}.map-pin .wind-arrow svg{max-width:100%;height:auto}.map-pin .wind-pair>svg{max-width:30px;height:auto}.map-pin .pin-wave svg{width:12px;height:10px}.map-pin .pin-name{font-size:11px}
 @media(max-width:360px){.map-pin .pin-metrics{font-size:9px}.map-pin .wind-pair>svg{max-width:24px}.map-pin .wind-arrow{max-width:18px}}
+
+#disaster-panel{position:sticky;top:0;z-index:45;background:#192b3c;border:2px solid #8295a4;border-radius:12px;padding:12px;margin-bottom:12px;max-height:75vh;overflow:auto}#disaster-panel[data-level="Watch"]{border-color:#f97316;background:#39291c}#disaster-panel[data-level="Warning"]{border-color:#ef4444;background:#491f25}#disaster-panel[data-level="MajorWarning"]{border-color:#c084fc;background:#38204e}#disaster-panel strong{display:block;font-size:18px}#disaster-panel p{margin:6px 0}#disaster-panel button{width:auto;font-size:12px;padding:6px;margin:4px 0}body.tsunami-stop #lab-dashboard,body.tsunami-stop #wheel,body.tsunami-stop #results,body.tsunami-stop #details,body.tsunami-stop #lab-roulette{display:none!important}
 </style>
 </head>
 <body><main>
-<header><div>🦑</div><div class="header-info"><h1>EGING LAB</h1><small>PERSONAL FISHING SYSTEM</small><p>VERSION / V1.3.2</p></div><button type="button" id="dashboard-settings" aria-label="設定">⚙</button></header>
+<header><div>🦑</div><div class="header-info"><h1>EGING LAB</h1><small>PERSONAL FISHING SYSTEM</small><p>VERSION / V1.3.3</p></div><button type="button" id="dashboard-settings" aria-label="設定">⚙</button></header>
 <section class="panel">
 <h2>01 / FIELD CONDITION</h2>
 <div id="condition-sync" class="note"></div>
@@ -105,7 +107,7 @@ function resetAll(){document.querySelectorAll("main > section:not(.lab-page) sel
 document.querySelectorAll("main > section:not(.lab-page) select").forEach(e=>e.addEventListener("change",update));update();
 </script>
 <script>
-/* EGING LAB V1.3.2 */
+/* EGING LAB V1.3.3 */
 (() => {
 'use strict';
 const $=id=>document.getElementById(id), KEY='eging-lab-v11';
@@ -126,7 +128,7 @@ const main=document.querySelector('main'),header=main.querySelector('header'),fo
 const night=[...main.querySelectorAll('section')].find(e=>e.querySelector('h2')?.textContent.includes('NIGHT CONDITION'));if(night&&!original.includes(night))original.push(night);
 const nav=document.createElement('nav');nav.className='lab-nav';nav.innerHTML=[['selector','COLOR SELECTOR'],['roulette','EGI ROULETTE'],['box','EGI BOX'],['catch','CATCH LOG'],['trip','FISHING LOG'],['analysis','DATA ANALYSIS'],['backup','BACKUP']].map(([id,n])=>`<button data-page="${id}">${n}</button>`).join('');header.after(nav);
 header.querySelector('div').innerHTML='<img src="./icon-192.png" alt="Eging Lab" width="76" height="76" style="border-radius:18px">';
-header.querySelector('p').textContent='VERSION / V1.3.2';
+header.querySelector('p').textContent='VERSION / V1.3.3';
 document.title='EGING LAB';
 for(const el of header.querySelectorAll('h1,h2')) el.textContent=el.textContent.replace(/YUTARO\s+/gi,'');
 function page(id,html){const el=document.createElement('section');el.id='lab-'+id;el.className='panel lab-page';el.hidden=true;el.innerHTML=html;footer?footer.before(el):main.append(el);}
@@ -303,5 +305,21 @@ resetEgi();resetCatch();render();applyAuto();showPage('home');
 
 })();
 
+</script>
+
+<script>
+(()=>{
+'use strict';
+const panel=document.createElement('aside');panel.id='disaster-panel';panel.setAttribute('aria-live','polite');document.querySelector('header').after(panel);
+const title=document.createElement('strong'),msg=document.createElement('p'),quake=document.createElement('p'),status=document.createElement('p');status.className='note';
+const links=document.createElement('p');links.innerHTML='<a href="https://www.jma.go.jp/bosai/map.html#contents=tsunami" target="_blank" rel="noopener">気象庁・津波情報</a> / <a href="https://www.jma.go.jp/bosai/map.html#contents=earthquake_map" target="_blank" rel="noopener">地震情報</a> / <a href="https://disaportal.gsi.go.jp/" target="_blank" rel="noopener">ハザードマップ</a>';
+const refresh=document.createElement('button');refresh.type='button';refresh.textContent='防災情報を更新';const note=document.createElement('p');note.className='note';note.textContent='強い揺れ、弱くても長い揺れを感じたら、情報を待たず高台へ避難。アプリ起動中のみ更新。緊急速報メールの代替ではありません。情報源：P2P地震情報（気象庁発表の二次配信）。';panel.append(title,msg,quake,status,links,refresh,note);
+const grades={Watch:1,Warning:2,MajorWarning:3};let last=null,busy=false,tsAt=0;
+function parseTsunami(a){if(!Array.isArray(a))throw Error('format');if(!a.length)return null;const x=a[0];if(x.code!==552||typeof x.cancelled!=='boolean'||typeof x.issue?.time!=='string'||!Array.isArray(x.areas))throw Error('format');if(x.cancelled){if(x.areas.length)throw Error('format');return {cancelled:true,time:x.issue.time};}if(!x.areas.length||x.areas.some(y=>typeof y.name!=='string'||!grades[y.grade]))throw Error('format');return {cancelled:false,time:x.issue.time,areas:x.areas};}
+function paint(state){const active=last&&!last.cancelled;const areas=active?last.areas:[];const level=active?areas.reduce((a,b)=>grades[b.grade]>grades[a]?b.grade:a,'Watch'):'';panel.dataset.level=level;document.body.classList.toggle('tsunami-stop',!!active);title.textContent=active?({Watch:'津波注意報',Warning:'津波警報',MajorWarning:'大津波警報'}[level]+' / 国内発表情報'):'地震・津波情報 / 公式情報を確認';msg.textContent=active?('対象予報区：'+areas.map(a=>a.name+'（'+({Watch:'注意報',Warning:'警報',MajorWarning:'大津波警報'}[a.grade])+'）').join('、')+'。対象地域の海岸付近では釣りを中止し、'+(level==='Watch'?'海から上がり海岸から離れてください。':'直ちに高台や津波避難ビルへ避難してください。')+'解除まで海岸に戻らないでください。'):last?.cancelled?'取得した最新の津波情報は解除報です。現在の安全を保証しません。':'現在の津波発表状況は公式情報で確認してください。';status.textContent=state+(tsAt?' / 津波情報取得：'+new Date(tsAt).toLocaleString('ja-JP'):'')+(last?' / 発表：'+last.time:'')+' / 全国表示（現在地との照合なし）';}
+async function get(code){const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch('https://api.p2pquake.net/v2/history?codes='+code+'&limit=1',{cache:'no-store',signal:c.signal});if(!r.ok)throw Error('HTTP');return await r.json();}finally{clearTimeout(t);}}
+async function update(){if(busy||document.hidden)return;busy=true;refresh.disabled=true;paint('更新中');await Promise.all([get(552).then(a=>{const x=parseTsunami(a);if(x){last=x;tsAt=Date.now();paint('取得済み・公式情報も確認');}else paint('津波情報なし／現況未確認・公式情報を確認');}).catch(()=>paint('津波情報取得失敗・前回情報を保持／公式情報を確認')),get(551).then(a=>{const x=a?.[0];if(x?.code!==551||!x.earthquake)throw Error('format');const e=x.earthquake;const scale={10:'1',20:'2',30:'3',40:'4',45:'5弱',50:'5強',55:'6弱',60:'6強',70:'7'}[e.maxScale]||'不明';quake.textContent='最新取得地震情報：'+(e.time||x.issue?.time||'時刻不明')+' / '+(e.hypocenter?.name||'震源不明')+' / 最大震度 '+scale+'。津波の有無は公式情報を確認。';}).catch(()=>{quake.textContent='地震情報取得不可・公式情報を確認';})]);busy=false;refresh.disabled=false;}
+refresh.onclick=update;paint('未取得');update();setInterval(update,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});window.addEventListener('pageshow',update);
+})();
 </script>
 </body></html>

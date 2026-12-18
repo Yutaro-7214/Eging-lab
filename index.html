@@ -55,10 +55,13 @@ footer{text-align:center;padding:12px}
 .quick-grid button{font-size:13px;margin:0;display:flex;align-items:center;gap:10px;text-align:left;color:#edf3f8}.quick-grid button svg{width:23px;color:var(--blue);flex-shrink:0}.quick-grid small{display:block;font-size:10px}
 @media(prefers-reduced-motion:reduce){.lab-wheel{transition-duration:.01s}}
 .wind-pair{display:flex;align-items:center;justify-content:center;gap:2px}.wind-arrow{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.safety-card{border:1px solid var(--alert);background:#142737;border-radius:12px;padding:12px;margin:10px 0;font-size:13px}.safety-card strong{color:var(--alert)}.map-pin .wind-pair{min-height:42px}.map-pin{width:78px}
+
+.map-pin{width:28%;max-width:112px;min-height:54px}.map-pin .wind-pair{gap:2px;min-height:42px}.map-pin .pin-metrics{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:10px;font-variant-numeric:tabular-nums;line-height:1.1}.map-pin .pin-metrics span{display:flex;align-items:center;gap:2px}.map-pin .pin-wave{color:#9ed9f6}.map-pin .wind-arrow{max-width:22px}.map-pin .wind-arrow svg{max-width:100%;height:auto}.map-pin .wind-pair>svg{max-width:30px;height:auto}.map-pin .pin-wave svg{width:12px;height:10px}.map-pin .pin-name{font-size:11px}
+@media(max-width:360px){.map-pin .pin-metrics{font-size:9px}.map-pin .wind-pair>svg{max-width:24px}.map-pin .wind-arrow{max-width:18px}}
 </style>
 </head>
 <body><main>
-<header><div>🦑</div><div class="header-info"><h1>EGING LAB</h1><small>PERSONAL FISHING SYSTEM</small><p>VERSION / V1.3.1</p></div><button type="button" id="dashboard-settings" aria-label="設定">⚙</button></header>
+<header><div>🦑</div><div class="header-info"><h1>EGING LAB</h1><small>PERSONAL FISHING SYSTEM</small><p>VERSION / V1.3.2</p></div><button type="button" id="dashboard-settings" aria-label="設定">⚙</button></header>
 <section class="panel">
 <h2>01 / FIELD CONDITION</h2>
 <div id="condition-sync" class="note"></div>
@@ -102,7 +105,7 @@ function resetAll(){document.querySelectorAll("main > section:not(.lab-page) sel
 document.querySelectorAll("main > section:not(.lab-page) select").forEach(e=>e.addEventListener("change",update));update();
 </script>
 <script>
-/* EGING LAB V1.3.1 */
+/* EGING LAB V1.3.2 */
 (() => {
 'use strict';
 const $=id=>document.getElementById(id), KEY='eging-lab-v11';
@@ -123,7 +126,7 @@ const main=document.querySelector('main'),header=main.querySelector('header'),fo
 const night=[...main.querySelectorAll('section')].find(e=>e.querySelector('h2')?.textContent.includes('NIGHT CONDITION'));if(night&&!original.includes(night))original.push(night);
 const nav=document.createElement('nav');nav.className='lab-nav';nav.innerHTML=[['selector','COLOR SELECTOR'],['roulette','EGI ROULETTE'],['box','EGI BOX'],['catch','CATCH LOG'],['trip','FISHING LOG'],['analysis','DATA ANALYSIS'],['backup','BACKUP']].map(([id,n])=>`<button data-page="${id}">${n}</button>`).join('');header.after(nav);
 header.querySelector('div').innerHTML='<img src="./icon-192.png" alt="Eging Lab" width="76" height="76" style="border-radius:18px">';
-header.querySelector('p').textContent='VERSION / V1.3.1';
+header.querySelector('p').textContent='VERSION / V1.3.2';
 document.title='EGING LAB';
 for(const el of header.querySelectorAll('h1,h2')) el.textContent=el.textContent.replace(/YUTARO\s+/gi,'');
 function page(id,html){const el=document.createElement('section');el.id='lab-'+id;el.className='panel lab-page';el.hidden=true;el.innerHTML=html;footer?footer.before(el):main.append(el);}
@@ -263,6 +266,7 @@ showPage=function(id){activePage=id;const dashboard=id==='home'||id==='forecast'
 $('dashboard-settings').onclick=()=>showPage('settings');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)showPage(b.dataset.open);});
 function metrics(data){return '<div class="metrics">'+data.map(([l,v])=>'<div><small>'+esc(l)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>';}
+function mapMetrics(w,m){const value=(v,u)=>num(v)&&v>=0?v.toFixed(1)+u:'--'+u;return '<div class="pin-metrics"><span>'+value(w.wind_speed_10m,'m/s')+'</span><span class="pin-wave"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4Q3 1 5 4T9 4T13 4M1 9Q3 6 5 9T9 9T13 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'+value(m.wave_height,'m')+'</span></div>';}
 function renderDashboard(){
  const root=$('dashboard-content');if(!root)return;const r=region(),allDates=dates(),validDay=allDates.includes(chosenDate);if(!validDay){chosenDate=allDates[0];chosenHour=0;}
  const d=daily(wx[r.id],chosenDate),w=at(wx[r.id],chosenDate,chosenHour),m=at(marine[r.id],chosenDate,chosenHour),now=wx[r.id]?.current||{},td=daily(wx[r.id],today()),level=score(r.id,chosenDate,chosenHour),dateLabel=chosenDate+' '+String(chosenHour).padStart(2,'0')+':00',isHome=activePage==='home',hasWeather=!!loadedAt;
@@ -272,7 +276,7 @@ function renderDashboard(){
  if(isHome){h+='<div class="weather-card"><small>TODAY’S WEATHER / '+esc(r.name)+'</small><div class="weather-main"><div class="wx-icon">'+weatherIcon(now.weather_code)+'</div><div class="temp">'+fmt(now.temperature_2m,'℃',0)+'</div><div class="wx-detail"><b>'+weatherName(now.weather_code)+'</b><br>最高 '+fmt(td.temperature_2m_max,'°',0)+' / 最低 '+fmt(td.temperature_2m_min,'°',0)+'<br>降水確率最大 '+fmt(td.precipitation_probability_max,'%',0)+'</div></div>'+metrics([['風速',fmt(now.wind_speed_10m,'m/s')],['湿度',fmt(now.relative_humidity_2m,'%',0)],['日の入り',td.sunset?.slice(11)||'—']])+'</div>';}
  h+='<div class="fc-title"><h2 style="margin:0">EGING FORECAST</h2><small>参考スコア</small></div><div class="fc-tabs">'+[['map','MAP'],['list','LIST'],['weekly','WEEKLY']].map(([v,t])=>'<button data-mode="'+v+'" class="'+(fcMode===v?'active':'')+'">'+t+'</button>').join('')+'</div>';
  if(fcMode==='map'){
- h+='<div class="map-wrap">'+mapSVG+regions.map(a=>{const s=score(a.id,chosenDate,chosenHour);return '<button type="button" class="map-pin '+(a.id===r.id?'active':'')+'" data-region="'+a.id+'" style="left:'+a.x+'%;top:'+a.y+'%" aria-label="'+a.name+' '+(s?s+'/5':'未取得')+'"><div class="wind-pair">'+squid(s,s?16+s*4:18)+windArrow(at(wx[a.id],chosenDate,chosenHour))+'</div><span>'+a.name+' '+(s||'—')+'</span></button>';}).join('')+'</div><div class="legend">'+scoreColors.map((c,i)=>'<span>'+squid(i+1,12+i*3)+(i+1)+'</span>').join('')+'</div><small>地図は概略図。小・灰 1 → 大・赤 5。釣果確率・安全判定ではありません。</small>';
+ h+='<div class="map-wrap">'+mapSVG+regions.map(a=>{const s=score(a.id,chosenDate,chosenHour),pw=at(wx[a.id],chosenDate,chosenHour),pm=at(marine[a.id],chosenDate,chosenHour);return '<button type="button" class="map-pin '+(a.id===r.id?'active':'')+'" data-region="'+a.id+'" style="left:'+a.x+'%;top:'+a.y+'%" aria-label="'+a.name+' '+(s?s+'/5':'未取得')+'"><div class="wind-pair">'+squid(s,s?16+s*4:18)+windArrow(pw)+mapMetrics(pw,pm)+'</div><span class="pin-name">'+a.name+' '+(s||'—')+'</span></button>';}).join('')+'</div><div class="legend">'+scoreColors.map((c,i)=>'<span>'+squid(i+1,12+i*3)+(i+1)+'</span>').join('')+'</div><small>地図は概略図。選択時刻：'+dateLabel+'。風速・波高は予報値（海況は参考値）。小・灰 1 → 大・赤 5。釣果確率・安全判定ではありません。</small>';
  }else if(fcMode==='list'){
  h+=regions.map(a=>{const s=score(a.id,chosenDate,chosenHour);return '<button class="fc-row '+(a.id===r.id?'active':'')+'" data-region="'+a.id+'">'+squid(s,s?15+s*4:18)+windArrow(at(wx[a.id],chosenDate,chosenHour))+'<b class="grow">'+a.name+'</b><div class="fc-bar"><i style="width:'+((s||0)*20)+'%;background:'+(s?scoreColors[s-1]:'#617384')+'"></i></div><b>'+(s?s+'/5':'—')+'</b></button>';}).join('');
  }else{

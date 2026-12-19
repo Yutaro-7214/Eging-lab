@@ -114,7 +114,8 @@ document.querySelectorAll("main > section:not(.lab-page) select").forEach(e=>e.a
 /* EGING LAB V1.3.5 */
 (() => {
 'use strict';
-const $=id=>document.getElementById(id), KEY='eging-lab-v11';
+const TEST=location.pathname.split('/').pop().toLowerCase()==='test.html';
+const $=id=>document.getElementById(id), KEY=TEST?'eging-lab-test-v11':'eging-lab-v11';
 const palette=[['オレンジ','#ed842c'],['イエロー','#d2b735'],['緑','#529568'],['青','#427fbe'],['紫','#7953a1'],['ピンク','#e65b9b'],['赤','#bb3545'],['ブラウン','#967052'],['不明','#84919d']];
 const fabrics=['不明','ラメ布','ナチュラル布','ベーシック布','その他'], rattles=['不明','あり','なし'], types=['シャロー','ノーマル','ディープ','不明'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -133,7 +134,8 @@ const night=[...main.querySelectorAll('section')].find(e=>e.querySelector('h2')?
 const nav=document.createElement('nav');nav.className='lab-nav';nav.innerHTML=[['selector','COLOR SELECTOR'],['roulette','EGI ROULETTE'],['box','EGI BOX'],['catch','CATCH LOG'],['trip','FISHING LOG'],['analysis','DATA ANALYSIS'],['backup','BACKUP']].map(([id,n])=>`<button data-page="${id}">${n}</button>`).join('');header.after(nav);
 header.querySelector('div').innerHTML='<img src="./icon-192.png" alt="Eging Lab" width="76" height="76" style="border-radius:18px">';
 header.querySelector('p').textContent='VERSION / V1.3.5';
-document.title='EGING LAB';
+document.title=TEST?'EGING LAB / TEST BUILD':'EGING LAB';
+if(TEST){const badge=document.createElement('p');badge.textContent='TEST BUILD / テスト専用データ';badge.style.cssText='color:#ffc66d;background:#49351d;padding:4px 8px;border-radius:5px;font-weight:bold';header.querySelector('.header-info').append(badge);document.querySelector('link[rel=manifest]')?.remove();}
 for(const el of header.querySelectorAll('h1,h2')) el.textContent=el.textContent.replace(/YUTARO\s+/gi,'');
 function page(id,html){const el=document.createElement('section');el.id='lab-'+id;el.className='panel lab-page';el.hidden=true;el.innerHTML=html;footer?footer.before(el):main.append(el);}
 function egiForm(p,quick=false){return `<form id="${p}egi-form"><label>メーカー</label><input id="${p}maker" placeholder="YAMASHITA" required><label>エギ名称</label><input id="${p}name" placeholder="エギ王 K" required><label>カラー名称</label><input id="${p}color" placeholder="軍艦グリーン" required><label>カラー系統</label><select id="${p}family">${opts(palette.map(c=>c[0]))}</select><label>下地</label><select id="${p}base">${opts(['金','銀','赤','紫','虹','グロー','ケイムラ','その他','不明'])}</select><div class="lab-grid"><div><label>号数</label><select id="${p}size">${opts(['1.8','2.0','2.5','3.0','3.5','4.0','不明'],'3.5')}</select></div><div><label>沈下タイプ</label><select id="${p}type">${opts([...types,'その他・自由入力'],'ノーマル')}</select></div></div><div id="${p}detail-wrap" hidden><label>詳細沈下タイプ</label><input id="${p}detail" placeholder="スーパーシャローなど"></div><label>沈下速度（秒/m）・任意</label><input id="${p}sink-rate" type="number" min="0.1" step="any" placeholder="8.0"><label>FABRIC / 布の種類</label><select id="${p}fabric">${opts(fabrics)}</select><label>RATTLE / ラトル</label><select id="${p}rattle">${opts(rattles)}</select><label>MEMO / 特徴・備考</label><textarea id="${p}egi-memo" placeholder="カラー番号、限定モデル、特徴など"></textarea><button id="${p}egi-save" type="submit">${quick?'ADD & SELECT / 登録して選択':'ADD EGI / 登録'}</button><button id="${p}egi-cancel" type="button" ${quick?'':'hidden'}> ${quick?'閉じる':'編集キャンセル'}</button></form>`;}
@@ -172,8 +174,8 @@ function renderCatches(){const list=[...db.catches].sort((a,b)=>b.date.localeCom
 $('lab-catch-list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.catchEdit){const c=db.catches.find(x=>x.id===b.dataset.catchEdit);if(!c)return;editingCatch=c.id;renderHitOptions();setDate(c.date);$('lab-area').value=c.area||'';$('lab-species').value=c.species||'不明';$('lab-length').value=c.length||'';$('lab-field').value=c.field;$('lab-hit-egi').value=c.egi.id;$('lab-weight').value=c.weight||'';$('lab-count').value=c.count;$('lab-time').value=c.time;$('lab-hit-time').value=c.hitTime||'';$('lab-water').value=c.water||'不明';if(!$('lab-water').value)$('lab-water').value='不明';$('lab-memo').value=c.memo||'';$('lab-catch-save').textContent='UPDATE CATCH / 釣果更新';$('lab-catch-cancel').hidden=false;closeQuick();$('lab-catch-form').scrollIntoView({behavior:'smooth'});}else if(b.dataset.catchDelete&&confirm('この釣果記録を削除しますか？')){if(commit({...db,catches:db.catches.filter(c=>c.id!==b.dataset.catchDelete)})){if(editingCatch===b.dataset.catchDelete)resetCatch();render();}}};
 function ranking(id,key,color){const m=new Map();filtered().forEach(c=>{const n=key(c);m.set(n,(m.get(n)||0)+c.count);});const list=[...m].sort((a,b)=>b[1]-a[1]);$(id).innerHTML=list.length?list.map(([n,v],i)=>`<div>${i+1}. ${esc(n)} — ${v}杯<div class="lab-bar"><div class="lab-bar-fill" style="width:${v/list[0][1]*100}%;background:${color(n)}"></div></div></div>`).join(''):'<div class="lab-empty">データ蓄積待ち</div>';}
 function renderAnalysis(){$('lab-total').textContent=filtered().reduce((s,c)=>s+c.count,0);$('lab-max').textContent=filtered().reduce((s,c)=>Math.max(s,c.weight),0);ranking('lab-color-ranking',c=>c.egi.family,hex);ranking('lab-egi-ranking',c=>c.egi.name+' / '+c.egi.color,()=> '#9ac5da');ranking('lab-field-ranking',c=>c.field,()=> '#529568');ranking('lab-rattle-ranking',c=>c.egi.rattle||'不明',()=> '#9ac5da');ranking('lab-fabric-ranking',c=>c.egi.fabric||'不明',()=> '#529568');}
-$('lab-export').onclick=()=>{const raw=locked?localStorage.getItem(KEY):JSON.stringify(db,null,2);const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='eging-lab-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-$('lab-import').onclick=async()=>{const f=$('lab-import-file').files[0];if(!f){alert('バックアップファイルを選択してください。');return;}try{const d=JSON.parse(await f.text());if(!valid(d))throw Error('invalid');if(!confirm('現在のデータを上書きしますか？'))return;const previous=locked;locked=false;if(commit(d)){style.textContent+=' #trip-observation input[type=checkbox]{width:auto;display:inline-block;margin-right:8px}';
+$('lab-export').onclick=()=>{const raw=locked?localStorage.getItem(KEY):JSON.stringify(db,null,2);const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=(TEST?'eging-lab-test-':'eging-lab-')+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('lab-import').onclick=async()=>{const f=$('lab-import-file').files[0];if(!f){alert('バックアップファイルを選択してください。');return;}try{const d=JSON.parse(await f.text());if(!valid(d))throw Error('invalid');if(!confirm(TEST?'テストデータを上書きしますか？':'現在の本番データを上書きしますか？'))return;const previous=locked;locked=false;if(commit(d)){style.textContent+=' #trip-observation input[type=checkbox]{width:auto;display:inline-block;margin-right:8px}';
 resetEgi();resetCatch();render();alert('データを復元しました！');}else locked=previous;}catch(e){alert('バックアップファイルを読み込めませんでした。');}};
 function render(){renderEgis();renderCatches();renderAnalysis();if(!spinning)drawWheel();}
 // V1.2 additions
@@ -210,7 +212,7 @@ const regions=[
  {id:'ashikita',name:'芦北',pref:'熊本県',district:'九州',lat:32.45,lon:130.48,seaLat:32.45,seaLon:130.44,x:72,y:66},
  {id:'minamata',name:'水俣',pref:'熊本県',district:'九州',lat:32.21,lon:130.40,seaLat:32.22,seaLon:130.34,x:59,y:87}
 ];
-const forecastKey='eging-lab-forecast-v130';
+const forecastKey=TEST?'eging-lab-test-forecast-v130':'eging-lab-forecast-v130';
 let prefs={region:'ryugatake'},wx={},marine={},loadedAt=0,fcState='未取得',marineState='未取得',loading=false,lastAttempt=0,activePage='home',fcMode='map',chosenDate=today(),chosenHour=new Date().getHours(),dayPinned=false,conditionMode='auto',manualFields=new Set(),linkedLabel='';
 try{const p=JSON.parse(localStorage.getItem(forecastKey)||'null');if(p&&regions.some(r=>r.id===p.region))prefs.region=p.region;}catch(e){}
 const region=()=>regions.find(r=>r.id===prefs.region)||regions[3];
@@ -309,6 +311,11 @@ $('dashboard-content').addEventListener('change',e=>{if(e.target.id==='fc-region
 function onResume(){if(document.hidden)return;if(!dayPinned){chosenDate=today();chosenHour=new Date().getHours();}applyAuto();if(activePage==='home'||activePage==='forecast'){renderDashboard();refreshForecast();}}
 document.addEventListener('visibilitychange',onResume);window.addEventListener('pageshow',onResume);setInterval(onResume,60000);
 const finalRender=render;render=function(){finalRender();if(activePage==='home'||activePage==='forecast')renderDashboard();};
+if(TEST){
+ const tools=document.createElement('div');tools.className='notice';tools.innerHTML='<strong>TEST BUILD / テスト専用操作</strong><p>本番データは読み込みません。サンプルは架空の記録です。</p><button type="button" id="test-sample">サンプルデータ追加</button><button type="button" id="test-reset">テストデータのみ初期化</button>'; $('lab-settings').append(tools);
+ $('test-sample').onclick=()=>{if(locked)return alert('先にテストデータを初期化してください。');if(db.egis.some(e=>e.id==='test-sample-egi'))return alert('サンプル登録済みです。');const egi={id:'test-sample-egi',maker:'TEST',name:'サンプルエギ',color:'サンプル橙',family:'オレンジ',base:'金',size:'3.5',type:'ノーマル',memo:'架空のデータ'};const c={id:uid(),date:today(),field:'架空フィールド',time:'日中',water:'不明',memo:'テスト専用',egi:{...egi},count:2,weight:500,species:'アオリイカ'};const t={id:uid(),date:today(),field:'架空フィールド',egiId:egi.id,name:egi.name,count:2,purpose:'通常釣行'};if(commit({...db,egis:[...db.egis,egi],catches:[...db.catches,c],trips:[...(db.trips||[]),t]}))render();};
+ $('test-reset').onclick=()=>{if(!confirm('テスト専用の記録と地域設定を削除しますか？ 本番データは変更しません。'))return;try{localStorage.removeItem(KEY);localStorage.removeItem(forecastKey);location.reload();}catch(e){alert('初期化できませんでした。');}};
+}
 resetEgi();resetCatch();render();applyAuto();showPage('home');
 
 

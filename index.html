@@ -64,10 +64,74 @@ footer{text-align:center;padding:12px}
 .alert-toggle{width:auto;margin:6px 0 0;padding:5px 10px;font-size:12px}.safety-card[data-collapsed="true"] .alert-detail{display:none}#disaster-panel[data-collapsed="true"] .disaster-detail{display:none}#disaster-panel[data-collapsed="true"]{position:relative}#disaster-panel .alert-toggle{display:block}
 
 #ul-top{position:fixed;right:max(16px,calc((100vw - 600px)/2 + 16px));bottom:calc(78px + env(safe-area-inset-bottom));z-index:49;width:46px;height:46px;margin:0;padding:8px;border-radius:50%;background:#243b4e;color:var(--gold);box-shadow:0 2px 8px #0005} .ul-roadmap{margin-top:18px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#142332}.ul-roadmap summary{cursor:pointer;color:var(--gold);font-weight:bold}.ul-roadmap li{margin:8px 0;color:var(--muted)}
+/* TIDE BASIC */
+#lab-tide .fc-select input,#lab-tide .fc-select select{font-size:14px;padding:10px}
+#lab-tide .tide-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#lab-tide .tide-days button{font-size:13px;padding:8px 3px}
+#lab-tide .tide-empty{padding:26px 10px;border:1px dashed var(--line);border-radius:12px;text-align:center;background:#142332;color:var(--muted)}
+#lab-tide .tide-summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 14px;font-size:12px;color:var(--muted);margin-bottom:10px}
+#lab-tide .tide-summary b{color:#edf3f8}
+#lab-tide .tide-graph{padding:7px 2px;background:#142332;border:1px solid var(--line);border-radius:12px}
+#lab-tide canvas{display:block;width:100%;height:190px}
+#lab-tide .tide-key{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;font-size:11px;color:#84d9e5;margin:8px 0}
+#lab-tide .tide-key span:nth-child(2),#lab-tide .high span{color:var(--gold)}
+#lab-tide .tide-key span:nth-child(3),#lab-tide .low span{color:#80c9f0}
+#lab-tide .tide-events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#lab-tide .tide-event{background:#142332;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:3px}
+#lab-tide .tide-event b{font-size:22px;font-variant-numeric:tabular-nums}
+#lab-tide .tide-event strong{font-size:18px;font-weight:500}
+#lab-tide details{border-radius:10px;border:1px solid var(--line);padding:10px;margin:12px 0;background:#142332}
+#lab-tide summary{cursor:pointer;color:var(--blue);font-size:13px}
+#lab-tide .tide-hour-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:10px}
+#lab-tide .tide-hour-table div{display:flex;justify-content:space-between;gap:4px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12px}
+#lab-tide #tide-example{font-size:13px}
+#lab-tide input[type=file]{font-size:12px}
+/* TIDE LINK / keep the existing dark navy & pale blue UI */
+.tide-home{border-top:1px solid #416075;margin-top:12px;padding-top:10px}
+.tide-homehead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.tide-badge{background:#354b49;color:#f1d395;border:1px solid #6c7662;border-radius:7px;padding:2px 10px;font-size:13px;font-weight:bold}
+.tide-homegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tide-homegrid>div{border-radius:9px;background:#102635;padding:9px;display:grid;text-align:center;gap:2px;min-width:0}
+.tide-homegrid b{font-size:18px;font-variant-numeric:tabular-nums}
+.tide-homegrid>div:first-child b{color:var(--gold)}
+.tide-homegrid>div:nth-child(2) b{color:#80c9f0}
+.tide-home-note{display:block;margin-top:6px;font-size:10px}
+.tide-cal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+.tide-cal>div{background:#142332;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.tide-cal small{display:block}
+.tide-cal b,.tide-cal strong{font-size:24px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.tide-cal strong{color:var(--blue)}
+.tide-method{font-size:11px;margin:4px 0 12px}
+.tide-link-panel,.tide-logpanel,.tide-analysis{background:#142332;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.tide-link-panel p{margin:0}
+.tide-link-panel button,.tide-logpanel button{font-size:13px;padding:9px}
+.tide-link-panel .lab-grid{gap:6px}
+.tide-link-panel .lab-grid button{margin-top:6px}
+.tide-logpanel h3,.tide-analysis h2{margin-top:0}
+.tide-logpanel #trip-tide-preview{color:var(--blue);font-size:13px;margin:10px 0}
+.tide-analysis{margin-top:18px;padding:12px 8px}
+.tide-analysis-table{overflow-x:auto}
+.tide-analysis-table table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums}
+.tide-analysis-table th,.tide-analysis-table td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tide-analysis-table th:first-child{text-align:left}
+.tide-analysis-table thead{color:var(--muted)}
+/* Catch-log tide / 24 h wave and HIT marker */
+#catch-tide-panel{margin:12px 0;padding:12px;min-width:0}
+#catch-tide-preview{color:var(--blue);font-size:13px;margin:9px 0}
+.catch-tide-plot{padding:5px 2px 0;border-radius:12px;background:#102635;border:1px solid var(--line);overflow:hidden;min-width:0}
+.catch-tide-canvas{display:block;width:100%;height:176px}
+.catch-tide-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 12px;margin:7px 0;font-size:11px;color:var(--blue)}
+.catch-tide-legend .hit{color:var(--gold);font-weight:bold}
+.catch-tide-historynote{margin:8px 0}
+.catch-tide-historynote p{margin:6px 0}
+.catch-tide-history{border-radius:10px;background:#102635;border:1px solid var(--line);padding:9px;min-width:0}
+.catch-tide-history summary{color:var(--blue);font-size:13px;cursor:pointer}
+.catch-tide-history[open] summary{margin-bottom:9px}
+#catch-tide-graph .tide-empty{background:#102635;color:var(--muted);border:1px dashed var(--line);border-radius:9px;padding:18px 8px;text-align:center;font-size:13px}
 </style>
 </head>
 <body><main>
-<header><div>🦑</div><div class="header-info"><h1>EGING LAB</h1><small>PERSONAL FISHING SYSTEM</small><p>VERSION / V1.3.5</p></div><button type="button" id="dashboard-settings" aria-label="設定">⚙</button></header>
+<header><div>🦑</div><div class="header-info"><h1>EGING LAB</h1><small>PERSONAL FISHING SYSTEM</small><p>VERSION / V1.4.0</p></div><button type="button" id="dashboard-settings" aria-label="設定">⚙</button></header>
 <section class="panel">
 <h2>01 / FIELD CONDITION</h2>
 <div id="condition-sync" class="note"></div>
@@ -111,10 +175,13 @@ function resetAll(){document.querySelectorAll("main > section:not(.lab-page) sel
 document.querySelectorAll("main > section:not(.lab-page) select").forEach(e=>e.addEventListener("change",update));update();
 </script>
 <script>
-/* EGING LAB V1.3.5 */
+/* EGING LAB V1.4.0 */
 (() => {
 'use strict';
-const $=id=>document.getElementById(id), KEY='eging-lab-v11';
+const TEST=location.pathname.split('/').pop().toLowerCase()==='test.html';
+// Release features are available on both routes; TEST controls environment isolation only.
+const TIDE_FEATURES=true;
+const $=id=>document.getElementById(id), KEY=TEST?'eging-lab-test-v11':'eging-lab-v11';
 const palette=[['オレンジ','#ed842c'],['イエロー','#d2b735'],['緑','#529568'],['青','#427fbe'],['紫','#7953a1'],['ピンク','#e65b9b'],['赤','#bb3545'],['ブラウン','#967052'],['不明','#84919d']];
 const fabrics=['不明','ラメ布','ナチュラル布','ベーシック布','その他'], rattles=['不明','あり','なし'], types=['シャロー','ノーマル','ディープ','不明'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -132,8 +199,9 @@ const main=document.querySelector('main'),header=main.querySelector('header'),fo
 const night=[...main.querySelectorAll('section')].find(e=>e.querySelector('h2')?.textContent.includes('NIGHT CONDITION'));if(night&&!original.includes(night))original.push(night);
 const nav=document.createElement('nav');nav.className='lab-nav';nav.innerHTML=[['selector','COLOR SELECTOR'],['roulette','EGI ROULETTE'],['box','EGI BOX'],['catch','CATCH LOG'],['trip','FISHING LOG'],['analysis','DATA ANALYSIS'],['backup','BACKUP']].map(([id,n])=>`<button data-page="${id}">${n}</button>`).join('');header.after(nav);
 header.querySelector('div').innerHTML='<img src="./icon-192.png" alt="Eging Lab" width="76" height="76" style="border-radius:18px">';
-header.querySelector('p').textContent='VERSION / V1.3.5';
-document.title='EGING LAB';
+header.querySelector('p').textContent=TEST?'VERSION / V1.4.0 TEST':'VERSION / V1.4.0';
+document.title=TEST?'EGING LAB / TEST BUILD':'EGING LAB';
+if(TEST){const badge=document.createElement('p');badge.textContent='TEST BUILD / テスト専用データ';badge.style.cssText='color:#ffc66d;background:#49351d;padding:4px 8px;border-radius:5px;font-weight:bold';header.querySelector('.header-info').append(badge);document.querySelector('link[rel=manifest]')?.remove();}
 for(const el of header.querySelectorAll('h1,h2')) el.textContent=el.textContent.replace(/YUTARO\s+/gi,'');
 function page(id,html){const el=document.createElement('section');el.id='lab-'+id;el.className='panel lab-page';el.hidden=true;el.innerHTML=html;footer?footer.before(el):main.append(el);}
 function egiForm(p,quick=false){return `<form id="${p}egi-form"><label>メーカー</label><input id="${p}maker" placeholder="YAMASHITA" required><label>エギ名称</label><input id="${p}name" placeholder="エギ王 K" required><label>カラー名称</label><input id="${p}color" placeholder="軍艦グリーン" required><label>カラー系統</label><select id="${p}family">${opts(palette.map(c=>c[0]))}</select><label>下地</label><select id="${p}base">${opts(['金','銀','赤','紫','虹','グロー','ケイムラ','その他','不明'])}</select><div class="lab-grid"><div><label>号数</label><select id="${p}size">${opts(['1.8','2.0','2.5','3.0','3.5','4.0','不明'],'3.5')}</select></div><div><label>沈下タイプ</label><select id="${p}type">${opts([...types,'その他・自由入力'],'ノーマル')}</select></div></div><div id="${p}detail-wrap" hidden><label>詳細沈下タイプ</label><input id="${p}detail" placeholder="スーパーシャローなど"></div><label>沈下速度（秒/m）・任意</label><input id="${p}sink-rate" type="number" min="0.1" step="any" placeholder="8.0"><label>FABRIC / 布の種類</label><select id="${p}fabric">${opts(fabrics)}</select><label>RATTLE / ラトル</label><select id="${p}rattle">${opts(rattles)}</select><label>MEMO / 特徴・備考</label><textarea id="${p}egi-memo" placeholder="カラー番号、限定モデル、特徴など"></textarea><button id="${p}egi-save" type="submit">${quick?'ADD & SELECT / 登録して選択':'ADD EGI / 登録'}</button><button id="${p}egi-cancel" type="button" ${quick?'':'hidden'}> ${quick?'閉じる':'編集キャンセル'}</button></form>`;}
@@ -163,17 +231,17 @@ $('quick-egi-form').onsubmit=e=>{e.preventDefault();const item=readEgi('quick-')
 function renderHitOptions(){const s=$('lab-hit-egi'),prev=s.value,old=db.catches.find(c=>c.id===editingCatch),list=[...db.egis];if(old&&old.egi.id!=='unknown'&&!list.some(e=>e.id===old.egi.id))list.push({...old.egi,deleted:true});s.innerHTML='<option value="unknown">使用エギ不明</option>'+list.map(e=>`<option value="${esc(e.id)}">${esc(e.name+' / '+e.color+' / '+e.size+'号 / '+e.type+(e.deleted?'（削除済み）':''))}</option>`).join('');if(prev==='unknown'||list.some(e=>e.id===prev))s.value=prev;else if(old)s.value=old.egi.id;}
 function renderEgis(){$('lab-egi-list').innerHTML=db.egis.length?db.egis.map(e=>`<div class="lab-item"><strong><span style="color:${hex(e.family)}">●</span> ${esc(e.name)}</strong><small>${esc(e.maker)} / ${esc(e.color)}<br>${esc(e.size)}号 / ${esc(e.type)}<br>${esc(e.family)}系 / 下地：${esc(e.base)}<br>布：${esc(e.fabric||'不明')} / ラトル：${esc(e.rattle||'不明')}${e.sinkRate!=null?'<br>沈下速度：'+esc(e.sinkRate)+'秒/m':''}${e.memo?'<br>MEMO：'+esc(e.memo):''}</small><div class="lab-grid"><button data-edit="${esc(e.id)}">編集</button><button class="lab-delete" data-delete="${esc(e.id)}">削除</button></div></div>`).join(''):'<div class="lab-empty">エギが未登録です</div>';renderHitOptions();}
 $('lab-egi-list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.edit){const x=db.egis.find(e=>e.id===b.dataset.edit);if(!x)return;editing=x.id;for(const k of ['maker','name','color','family','base','size'])$('lab-'+k).value=x[k];$('lab-type').value=types.includes(x.type)?x.type:'その他・自由入力';$('lab-detail').value=types.includes(x.type)?'':x.type;$('lab-fabric').value=x.fabric||'不明';$('lab-rattle').value=x.rattle||'不明';$('lab-sink-rate').value=x.sinkRate??'';$('lab-egi-memo').value=x.memo||'';syncType('lab-');$('lab-egi-save').textContent='UPDATE EGI / 更新';$('lab-egi-cancel').hidden=false;$('lab-egi-form').scrollIntoView({behavior:'smooth'});}else if(b.dataset.delete&&confirm('このエギを削除しますか？釣果記録は残ります。')){if(commit({...db,egis:db.egis.filter(x=>x.id!==b.dataset.delete)})){resetEgi();render();}}};
-function setDate(v){$('lab-date').value=v;$('lab-calendar').value=dateValue(v);}
+function setDate(v){$('lab-date').value=v;$('lab-calendar').value=dateValue(v);if(TIDE_FEATURES)syncCatchTide();}
 $('lab-date').oninput=()=>{$('lab-calendar').value=dateValue($('lab-date').value);};$('lab-calendar').onchange=()=>{if($('lab-calendar').value)setDate($('lab-calendar').value);};$('lab-today').onclick=()=>setDate(today());
 function resetCatch(){editingCatch=null;$('lab-catch-form').reset();setDate(today());$('lab-catch-save').textContent='SAVE CATCH / 釣果登録';$('lab-catch-cancel').hidden=true;closeQuick();renderHitOptions();}
 $('lab-catch-cancel').onclick=resetCatch;
-$('lab-catch-form').onsubmit=e=>{e.preventDefault();const date=dateValue($('lab-date').value),old=db.catches.find(c=>c.id===editingCatch),id=$('lab-hit-egi').value,item=id==='unknown'?unknownEgi():db.egis.find(x=>x.id===id)||(old?.egi.id===id?old.egi:null);if(!date||!item){alert('釣行日とヒットエギを確認してください。');return;}const record={...old,id:editingCatch||uid(),date,area:$('lab-area').value.trim(),species:$('lab-species').value,length:Number($('lab-length').value)||null,source:old?.source||'DIRECT',field:$('lab-field').value.trim(),egi:{...item},weight:Number($('lab-weight').value)||0,count:Number($('lab-count').value),time:$('lab-time').value,hitTime:$('lab-hit-time').value.trim(),water:$('lab-water').value,memo:$('lab-memo').value.trim()};if(!record.field||!validCatch(record)){alert('釣果の入力内容を確認してください。');return;}const was=!!editingCatch;if(commit({...db,catches:was?db.catches.map(c=>c.id===editingCatch?record:c):[...db.catches,record]})){if(was)resetCatch();else{setDate(date);$('lab-weight').value='';$('lab-count').value='1';$('lab-memo').value='';$('lab-hit-time').value='';}render();alert(was?'釣果を更新しました！':'釣果を登録しました！');}};
-function renderCatches(){const list=[...db.catches].sort((a,b)=>b.date.localeCompare(a.date)||(b.hitTime||'').localeCompare(a.hitTime||''));$('lab-catch-list').innerHTML=list.length?list.map(c=>`<div class="lab-item"><strong>${esc(c.field)} / ${esc(c.species||'不明')} / ${c.count}杯</strong><small>${esc(c.date)} ${esc(c.hitTime||'')} / ${esc(c.time)}<br>${esc(c.egi.name)} / ${esc(c.egi.color)}<br>${c.weight?c.weight+'g':'重量未計測'}${c.length?' / '+esc(c.length)+'cm':''}<br>${esc(c.area||'')} / ${esc(c.source||'DIRECT')}<br>潮：${esc(c.water||'不明')}<br>布：${esc(c.egi.fabric||'不明')} / ラトル：${esc(c.egi.rattle||'不明')}${c.memo?'<br>'+esc(c.memo):''}</small><div class="lab-grid"><button data-catch-edit="${esc(c.id)}">記録を編集</button><button class="lab-delete" data-catch-delete="${esc(c.id)}">記録を削除</button></div></div>`).join(''):'<div class="lab-empty">釣果記録がありません</div>';}
-$('lab-catch-list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.catchEdit){const c=db.catches.find(x=>x.id===b.dataset.catchEdit);if(!c)return;editingCatch=c.id;renderHitOptions();setDate(c.date);$('lab-area').value=c.area||'';$('lab-species').value=c.species||'不明';$('lab-length').value=c.length||'';$('lab-field').value=c.field;$('lab-hit-egi').value=c.egi.id;$('lab-weight').value=c.weight||'';$('lab-count').value=c.count;$('lab-time').value=c.time;$('lab-hit-time').value=c.hitTime||'';$('lab-water').value=c.water||'不明';if(!$('lab-water').value)$('lab-water').value='不明';$('lab-memo').value=c.memo||'';$('lab-catch-save').textContent='UPDATE CATCH / 釣果更新';$('lab-catch-cancel').hidden=false;closeQuick();$('lab-catch-form').scrollIntoView({behavior:'smooth'});}else if(b.dataset.catchDelete&&confirm('この釣果記録を削除しますか？')){if(commit({...db,catches:db.catches.filter(c=>c.id!==b.dataset.catchDelete)})){if(editingCatch===b.dataset.catchDelete)resetCatch();render();}}};
+$('lab-catch-form').onsubmit=e=>{e.preventDefault();const date=dateValue($('lab-date').value),old=db.catches.find(c=>c.id===editingCatch),id=$('lab-hit-egi').value,item=id==='unknown'?unknownEgi():db.egis.find(x=>x.id===id)||(old?.egi.id===id?old.egi:null);if(!date||!item){alert('釣行日とヒットエギを確認してください。');return;}const record={...old,id:editingCatch||uid(),date,area:$('lab-area').value.trim(),species:$('lab-species').value,length:Number($('lab-length').value)||null,source:old?.source||'DIRECT',field:$('lab-field').value.trim(),egi:{...item},weight:Number($('lab-weight').value)||0,count:Number($('lab-count').value),time:$('lab-time').value,hitTime:$('lab-hit-time').value.trim(),water:$('lab-water').value,memo:$('lab-memo').value.trim()};if(TIDE_FEATURES)record.tide=catchTideSnapshot(date,record.hitTime,catchTideSelected(),old);if(!record.field||!validCatch(record)){alert('釣果の入力内容を確認してください。');return;}const was=!!editingCatch;if(commit({...db,catches:was?db.catches.map(c=>c.id===editingCatch?record:c):[...db.catches,record]})){if(was)resetCatch();else{setDate(date);$('lab-weight').value='';$('lab-count').value='1';$('lab-memo').value='';$('lab-hit-time').value='';}if(TIDE_FEATURES)syncCatchTide();render();alert(was?'釣果を更新しました！':'釣果を登録しました！');}};
+function renderCatches(){const list=[...db.catches].sort((a,b)=>b.date.localeCompare(a.date)||(b.hitTime||'').localeCompare(a.hitTime||''));$('lab-catch-list').innerHTML=list.length?list.map(c=>`<div class="lab-item"><strong>${esc(c.field)} / ${esc(c.species||'不明')} / ${c.count}杯</strong><small>${esc(c.date)} ${esc(c.hitTime||'')} / ${esc(c.time)}<br>${esc(c.egi.name)} / ${esc(c.egi.color)}<br>${c.weight?c.weight+'g':'重量未計測'}${c.length?' / '+esc(c.length)+'cm':''}<br>${esc(c.area||'')} / ${esc(c.source||'DIRECT')}<br>潮：${esc(c.water||'不明')}<br>布：${esc(c.egi.fabric||'不明')} / ラトル：${esc(c.egi.rattle||'不明')}${c.memo?'<br>'+esc(c.memo):''}</small>${TIDE_FEATURES?catchTideHistoryMarkup(c):''}<div class="lab-grid"><button data-catch-edit="${esc(c.id)}">記録を編集</button><button class="lab-delete" data-catch-delete="${esc(c.id)}">記録を削除</button></div></div>`).join(''):'<div class="lab-empty">釣果記録がありません</div>';}
+$('lab-catch-list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.catchEdit){const c=db.catches.find(x=>x.id===b.dataset.catchEdit);if(!c)return;editingCatch=c.id;renderHitOptions();setDate(c.date);$('lab-area').value=c.area||'';$('lab-species').value=c.species||'不明';$('lab-length').value=c.length||'';$('lab-field').value=c.field;$('lab-hit-egi').value=c.egi.id;$('lab-weight').value=c.weight||'';$('lab-count').value=c.count;$('lab-time').value=c.time;$('lab-hit-time').value=c.hitTime||'';$('lab-water').value=c.water||'不明';if(!$('lab-water').value)$('lab-water').value='不明';$('lab-memo').value=c.memo||'';if(TIDE_FEATURES)loadCatchTideEdit(c);$('lab-catch-save').textContent='UPDATE CATCH / 釣果更新';$('lab-catch-cancel').hidden=false;closeQuick();$('lab-catch-form').scrollIntoView({behavior:'smooth'});}else if(b.dataset.catchDelete&&confirm('この釣果記録を削除しますか？')){if(commit({...db,catches:db.catches.filter(c=>c.id!==b.dataset.catchDelete)})){if(editingCatch===b.dataset.catchDelete)resetCatch();render();}}};
 function ranking(id,key,color){const m=new Map();filtered().forEach(c=>{const n=key(c);m.set(n,(m.get(n)||0)+c.count);});const list=[...m].sort((a,b)=>b[1]-a[1]);$(id).innerHTML=list.length?list.map(([n,v],i)=>`<div>${i+1}. ${esc(n)} — ${v}杯<div class="lab-bar"><div class="lab-bar-fill" style="width:${v/list[0][1]*100}%;background:${color(n)}"></div></div></div>`).join(''):'<div class="lab-empty">データ蓄積待ち</div>';}
-function renderAnalysis(){$('lab-total').textContent=filtered().reduce((s,c)=>s+c.count,0);$('lab-max').textContent=filtered().reduce((s,c)=>Math.max(s,c.weight),0);ranking('lab-color-ranking',c=>c.egi.family,hex);ranking('lab-egi-ranking',c=>c.egi.name+' / '+c.egi.color,()=> '#9ac5da');ranking('lab-field-ranking',c=>c.field,()=> '#529568');ranking('lab-rattle-ranking',c=>c.egi.rattle||'不明',()=> '#9ac5da');ranking('lab-fabric-ranking',c=>c.egi.fabric||'不明',()=> '#529568');}
-$('lab-export').onclick=()=>{const raw=locked?localStorage.getItem(KEY):JSON.stringify(db,null,2);const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='eging-lab-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-$('lab-import').onclick=async()=>{const f=$('lab-import-file').files[0];if(!f){alert('バックアップファイルを選択してください。');return;}try{const d=JSON.parse(await f.text());if(!valid(d))throw Error('invalid');if(!confirm('現在のデータを上書きしますか？'))return;const previous=locked;locked=false;if(commit(d)){style.textContent+=' #trip-observation input[type=checkbox]{width:auto;display:inline-block;margin-right:8px}';
+function renderAnalysis(){$('lab-total').textContent=filtered().reduce((s,c)=>s+c.count,0);$('lab-max').textContent=filtered().reduce((s,c)=>Math.max(s,c.weight),0);ranking('lab-color-ranking',c=>c.egi.family,hex);ranking('lab-egi-ranking',c=>c.egi.name+' / '+c.egi.color,()=> '#9ac5da');ranking('lab-field-ranking',c=>c.field,()=> '#529568');ranking('lab-rattle-ranking',c=>c.egi.rattle||'不明',()=> '#9ac5da');ranking('lab-fabric-ranking',c=>c.egi.fabric||'不明',()=> '#529568');if(TIDE_FEATURES)renderTideAnalysis();}
+$('lab-export').onclick=()=>{const raw=locked?localStorage.getItem(KEY):JSON.stringify(db,null,2);const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=(TEST?'eging-lab-test-':'eging-lab-')+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('lab-import').onclick=async()=>{const f=$('lab-import-file').files[0];if(!f){alert('バックアップファイルを選択してください。');return;}try{const d=JSON.parse(await f.text());if(!valid(d))throw Error('invalid');if(!confirm(TEST?'テストデータを上書きしますか？':'現在の本番データを上書きしますか？'))return;const previous=locked;locked=false;if(commit(d)){style.textContent+=' #trip-observation input[type=checkbox]{width:auto;display:inline-block;margin-right:8px}';
 resetEgi();resetCatch();render();alert('データを復元しました！');}else locked=previous;}catch(e){alert('バックアップファイルを読み込めませんでした。');}};
 function render(){renderEgis();renderCatches();renderAnalysis();if(!spinning)drawWheel();}
 // V1.2 additions
@@ -192,10 +260,10 @@ const autoButton=document.createElement('button');autoButton.type='button';autoB
 const purposes=['通常釣行','現地調査・下見','釣行＋現地調査'];
 page('trip',`<h2>FISHING LOG</h2><p class="note">エギ使用実績と現地調査を記録します。</p><form id="trip-form"><label>釣行日</label><input id="trip-date" type="date" required><label>時刻（任意）</label><input id="trip-time" type="time"><label>フィールド</label><input id="trip-field" required><label>目的</label><select id="trip-purpose">${opts(purposes)}</select><label>使用エギ</label><select id="trip-egi"></select><div id="trip-effort"><label>投数（任意）</label><input id="trip-casts" type="number" min="1" step="1"><label>釣果数</label><input id="trip-count" type="number" min="0" step="1" value="0" required></div><h2>SQUID OBSERVATION</h2><label>目視状況</label><select id="trip-seen">${opts(['未確認','あり','なし'])}</select><div id="trip-observation" hidden><label>魚種</label><select id="trip-species">${opts(speciesList)}</select><label>目視個体数（概算）</label><select id="trip-number">${opts(['不明','1杯','2〜5杯','6〜10杯','11杯以上'])}</select><label>推定サイズ</label><select id="trip-size">${opts(['不明','新子','小型','中型','大型','キロアップ相当'])}</select><label>行動（複数選択可）</label>${['遊泳・回遊','捕食行動','エギへの追尾','産卵行動','その他・不明'].map(v=>`<label><input type="checkbox" name="trip-behavior" value="${v}"> ${v}</label>`).join('')}</div><label>観察メモ</label><textarea id="trip-memo"></textarea><button>記録登録</button></form><h2>使用実績</h2><div id="trip-stats"></div><h2>現地調査・目視実績</h2><div id="trip-research"></div><div id="trip-list"></div>`);
 function syncTrip(){const none=!$('trip-egi').value||$('trip-purpose').value===purposes[1];if($('trip-purpose').value===purposes[1])$('trip-egi').value='';$('trip-egi').disabled=$('trip-purpose').value===purposes[1];$('trip-effort').hidden=none;for(const id of ['trip-casts','trip-count'])$(id).disabled=none;$('trip-observation').hidden=$('trip-seen').value!=='あり';}
-function renderTrips(){const trips=db.trips||[],sel=$('trip-egi'),prev=sel.value;sel.innerHTML='<option value="">なし（エギ未使用）</option>'+db.egis.map(e=>`<option value="${esc(e.id)}">${esc(e.name+' / '+e.color)}</option>`).join('');sel.value=db.egis.some(e=>e.id===prev)?prev:'';syncTrip();const groups=new Map();for(const t of trips){if(!t.egiId||t.purpose===purposes[1])continue;const g=groups.get(t.egiId)||{n:0,hit:0,name:t.name};g.n++;if(t.count>0)g.hit++;groups.set(t.egiId,g);} $('trip-stats').innerHTML=[...groups].map(([id,g])=>`<p>${esc(db.egis.find(e=>e.id===id)?.color||g.name)}：${g.hit}/${g.n}釣行 (${(100*g.hit/g.n).toFixed(1)}%)</p>`).join('')+'<p class="note">エギ使用釣行のみ集計。投数あたりのヒット率ではありません。</p>'; $('trip-research').textContent=`調査記録 ${trips.filter(t=>t.purpose===purposes[1]||t.purpose===purposes[2]).length}件 / 目視あり ${trips.filter(t=>t.seen==='あり').length}件`; $('trip-list').innerHTML=[...trips].sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||'')).map(t=>`<div class="lab-item"><strong>${esc(t.date)} ${esc(t.time||'')} / ${esc(t.field)}</strong><small>${esc(t.purpose||purposes[0])}<br>${esc(t.egiId?(db.egis.find(e=>e.id===t.egiId)?db.egis.find(e=>e.id===t.egiId).name+' / '+db.egis.find(e=>e.id===t.egiId).color:t.name):'エギ未使用')}${t.egiId?' / '+t.count+'杯':''}<br>目視：${esc(t.seen||'未確認')}${t.seen==='あり'?'<br>'+esc([t.species,t.number,t.size,...(Array.isArray(t.behavior)?t.behavior:[])].filter(Boolean).join(' / ')):''}<br>${esc(t.memo||'')}</small><button data-trip-delete="${esc(t.id)}">削除</button></div>`).join('');}
+function renderTrips(){const trips=db.trips||[],sel=$('trip-egi'),prev=sel.value;sel.innerHTML='<option value="">なし（エギ未使用）</option>'+db.egis.map(e=>`<option value="${esc(e.id)}">${esc(e.name+' / '+e.color)}</option>`).join('');sel.value=db.egis.some(e=>e.id===prev)?prev:'';syncTrip();const groups=new Map();for(const t of trips){if(!t.egiId||t.purpose===purposes[1])continue;const g=groups.get(t.egiId)||{n:0,hit:0,name:t.name};g.n++;if(t.count>0)g.hit++;groups.set(t.egiId,g);} $('trip-stats').innerHTML=[...groups].map(([id,g])=>`<p>${esc(db.egis.find(e=>e.id===id)?.color||g.name)}：${g.hit}/${g.n}釣行 (${(100*g.hit/g.n).toFixed(1)}%)</p>`).join('')+'<p class="note">エギ使用釣行のみ集計。投数あたりのヒット率ではありません。</p>'; $('trip-research').textContent=`調査記録 ${trips.filter(t=>t.purpose===purposes[1]||t.purpose===purposes[2]).length}件 / 目視あり ${trips.filter(t=>t.seen==='あり').length}件`; $('trip-list').innerHTML=[...trips].sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||'')).map(t=>`<div class="lab-item"><strong>${esc(t.date)} ${esc(t.time||'')} / ${esc(t.field)}</strong><small>${esc(t.purpose||purposes[0])}<br>${esc(t.egiId?(db.egis.find(e=>e.id===t.egiId)?db.egis.find(e=>e.id===t.egiId).name+' / '+db.egis.find(e=>e.id===t.egiId).color:t.name):'エギ未使用')}${t.egiId?' / '+t.count+'杯':''}<br>目視：${esc(t.seen||'未確認')}${t.seen==='あり'?'<br>'+esc([t.species,t.number,t.size,...(Array.isArray(t.behavior)?t.behavior:[])].filter(Boolean).join(' / ')):''}<br>${TIDE_FEATURES?esc(tideSnapshotText(tideSaved(t)))+'<br>':''}${esc(t.memo||'')}</small><button data-trip-delete="${esc(t.id)}">削除</button></div>`).join('');}
 $('trip-date').value=today();$('trip-time').value=clock();for(const id of ['trip-purpose','trip-egi','trip-seen'])$(id).onchange=syncTrip;
-$('trip-form').onsubmit=e=>{e.preventDefault();const item=db.egis.find(x=>x.id===$('trip-egi').value),date=$('trip-date').value,field=$('trip-field').value.trim(),purpose=$('trip-purpose').value,time=$('trip-time').value,seen=$('trip-seen').value,count=item?Number($('trip-count').value):0,casts=item?(Number($('trip-casts').value)||null):null;if(!dateValue(date)||!field||!Number.isSafeInteger(count)||count<0)return;const trips=db.trips||[];if(item&&trips.some(t=>t.date===date&&t.field===field&&t.egiId===item.id)){alert('同日の同じフィールド・エギは登録済みです。');return;}const record={id:uid(),date,field,time,purpose,egiId:item?.id||'',name:item?item.name+' / '+item.color:'なし',count,casts,seen,species:seen==='あり'?$('trip-species').value:'不明',number:seen==='あり'?$('trip-number').value:'不明',size:seen==='あり'?$('trip-size').value:'不明',behavior:seen==='あり'?[...document.querySelectorAll('[name="trip-behavior"]:checked')].map(x=>x.value):[],memo:$('trip-memo').value.trim()};if(commit({...db,trips:[...trips,record]})){renderTrips();$('trip-memo').value='';alert('記録を登録しました！');}};
-$('trip-list').onclick=e=>{const id=e.target.dataset.tripDelete;if(id&&confirm('釣行記録を削除しますか？')&&commit({...db,trips:(db.trips||[]).filter(t=>t.id!==id)}))renderTrips();};
+$('trip-form').onsubmit=e=>{e.preventDefault();const item=db.egis.find(x=>x.id===$('trip-egi').value),date=$('trip-date').value,field=$('trip-field').value.trim(),purpose=$('trip-purpose').value,time=$('trip-time').value,seen=$('trip-seen').value,count=item?Number($('trip-count').value):0,casts=item?(Number($('trip-casts').value)||null):null;if(!dateValue(date)||!field||!Number.isSafeInteger(count)||count<0)return;const trips=db.trips||[];if(item&&trips.some(t=>t.date===date&&t.field===field&&t.egiId===item.id)){alert('同日の同じフィールド・エギは登録済みです。');return;}const record={id:uid(),date,field,time,purpose,egiId:item?.id||'',name:item?item.name+' / '+item.color:'なし',count,casts,seen,species:seen==='あり'?$('trip-species').value:'不明',number:seen==='あり'?$('trip-number').value:'不明',size:seen==='あり'?$('trip-size').value:'不明',behavior:seen==='あり'?[...document.querySelectorAll('[name="trip-behavior"]:checked')].map(x=>x.value):[],memo:$('trip-memo').value.trim()};if(TIDE_FEATURES)record.tide=tideSnapshot(date,time,tripTideSelected());if(commit({...db,trips:[...trips,record]})){renderTrips();$('trip-memo').value='';if(TIDE_FEATURES){syncTripTide();renderTideAnalysis();}alert('記録を登録しました！');}};
+$('trip-list').onclick=e=>{const id=e.target.dataset.tripDelete;if(id&&confirm('釣行記録を削除しますか？')&&commit({...db,trips:(db.trips||[]).filter(t=>t.id!==id)})){renderTrips();if(TIDE_FEATURES)renderTideAnalysis();}};
 const baseRender=render;render=function(){baseRender();renderTrips();};
 const baseShow=showPage;showPage=function(id){baseShow(id);autoButton.hidden=id!=='selector';};
 style.textContent+=' #lab-calendar,#lab-today{height:48px;margin-top:0;box-sizing:border-box}';
@@ -210,7 +278,7 @@ const regions=[
  {id:'ashikita',name:'芦北',pref:'熊本県',district:'九州',lat:32.45,lon:130.48,seaLat:32.45,seaLon:130.44,x:72,y:66},
  {id:'minamata',name:'水俣',pref:'熊本県',district:'九州',lat:32.21,lon:130.40,seaLat:32.22,seaLon:130.34,x:59,y:87}
 ];
-const forecastKey='eging-lab-forecast-v130';
+const forecastKey=TEST?'eging-lab-test-forecast-v130':'eging-lab-forecast-v130';
 let prefs={region:'ryugatake'},wx={},marine={},loadedAt=0,fcState='未取得',marineState='未取得',loading=false,lastAttempt=0,activePage='home',fcMode='map',chosenDate=today(),chosenHour=new Date().getHours(),dayPinned=false,conditionMode='auto',manualFields=new Set(),linkedLabel='';
 try{const p=JSON.parse(localStorage.getItem(forecastKey)||'null');if(p&&regions.some(r=>r.id===p.region))prefs.region=p.region;}catch(e){}
 const region=()=>regions.find(r=>r.id===prefs.region)||regions[3];
@@ -262,16 +330,413 @@ for(const id of ['season','time','weather','moon'])$(id).addEventListener('chang
 autoButton.textContent='AUTO / 現在の条件に戻す';autoButton.onclick=()=>{conditionMode='auto';manualFields.clear();applyAuto();};
 document.addEventListener('condition-reset',()=>{conditionMode='auto';manualFields.clear();applyAuto();});
 function linkForecast(){const r=region(),w=at(wx[r.id],chosenDate,chosenHour),c=weatherChoice(w.weather_code);if(!c||!loadedAt||Date.now()-loadedAt>=6*3600000){alert('有効な天気予報がありません。更新してください。');return;}conditionMode='forecast';manualFields.clear();linkedLabel=r.name+' / '+chosenDate+' '+String(chosenHour).padStart(2,'0')+':00';$('season').value=season(chosenDate);$('time').value=band(chosenDate,chosenHour,0,r.id);$('weather').value=c;$('moon').value=moonChoice(moonAge(chosenDate,chosenHour));update();renderCondition();showPage('selector');}
-function chooseRegion(id){if(!regions.some(r=>r.id===id))return;if(prefs.region!==id)alertStates.clear();prefs.region=id;try{localStorage.setItem(forecastKey,JSON.stringify(prefs));}catch(e){}if(conditionMode==='auto')applyAuto();renderDashboard();}
+function chooseRegion(id){if(!regions.some(r=>r.id===id))return;if(prefs.region!==id)alertStates.clear();prefs.region=id;try{localStorage.setItem(forecastKey,JSON.stringify(prefs));}catch(e){}if(conditionMode==='auto')applyAuto();if(TIDE_FEATURES){syncTripTide();syncCatchTide();}renderDashboard();}
 const mapSVG='<svg viewBox="0 0 340 345" preserveAspectRatio="none" role="img" aria-label="熊本沿岸の概略図"><rect width="340" height="345" fill="#102635"/><path d="M130 0L170 26 187 43 219 32 244 0H340V345H169L182 310 160 294 177 270 204 254 216 227 210 195 227 166 214 139 186 121 158 120 132 135 119 124 145 105 180 73 164 42 140 23Z" fill="#354b49" stroke="#68807a" stroke-width="1.3"/><path d="M105 119L132 116 149 135 135 151 107 148 89 135Z M77 151L107 149 130 174 139 200 125 230 91 245 69 219 58 191Z M40 142L57 166 45 193 52 217 42 241 58 265 49 292 62 313 39 335 15 315 24 288 10 266 19 230 12 202 25 171Z" fill="#354b49" stroke="#68807a" stroke-width="1.3"/><text x="18" y="57" fill="#83a2b5" font-size="12">有明海</text><text x="146" y="185" fill="#83a2b5" font-size="12">八代海</text><text x="266" y="91" fill="#a4b4aa" font-size="13">熊本県</text></svg>';
 page('dashboard','<div id="dashboard-content"></div>');
 page('settings',`<h2>SETTINGS / 設定</h2><label>対象地方</label><select disabled><option>九州</option></select><label>都道府県</label><select disabled><option>熊本県</option></select><p class="note">現在対応：熊本県7エリア。地域ID・緯度経度で管理しているため、今後九州・全国へ追加可能です。</p><label>お気に入り地域</label><select id="settings-region">${regions.map(r=>'<option value="'+r.id+'">'+r.name+'</option>').join('')}</select><button data-open="backup">BACKUP / 保存・復元</button><h3>気象・海況データ</h3><p class="note"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。独自の加工・参考スコアを含みます。非商用利用向け。</p><p class="note">海況の値は近隣のモデル格子の参考値。港内・岸辺の実測ではありません。</p><p class="note"><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁の防災気象情報</a>　<a href="https://www6.kaiho.mlit.go.jp/keihou_chuihou.html" target="_blank" rel="noopener">海の安全情報</a></p>`);
 $('settings-region').onchange=()=>chooseRegion($('settings-region').value);$('settings-region').value=prefs.region;
+// TIDE BASIC: official astronomical tide tables, isolated from fishing log and safety logic.
+const tideStations={KU:'熊本',MS:'三角',HS:'本渡瀬戸',RH:'苓北',O5:'八代',O7:'水俣'};
+const tideYears=[2026,2027];
+const tideCurrentDate=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+const tideUrl=(code,year)=>(year===2026?'https://ds.data.jma.go.jp':'https://www.data.jma.go.jp')+'/kaiyou/data/db/tide/suisan/txt/'+year+'/'+code+'.txt';
+const tideCache=new Map();
+// Official dated subset for immediate test; no extrapolation outside these dates.
+const tideBundled={"KU/2026":" 72 19  7 41111201291364406407368304231169132135176242314371397381321232261223KU 83141220 939899999999999999 146  6142612899999999999999\n135 51 -3-12 29108206303381423420375303224157121128177250326385409386317261224KU 92642721 240999999999999999 240-14152011899999999999999\n221119 33-18-21 28114218318396434423369291208141110127184262340397414382261225KU1016436215241599999999999999 333-2616 911099999999999999\n306206103 20-24-16 41133239337409436413350267184124105133197278353403410261226KU11 2436223941399999999999999 422-27165410499999999999999\n368286186 89 15-16  5 71166268357414425388318235159112107146215293360398261227KU1142427232440299999999999999 5 7-16173610399999999999999\n393343260166 81 23  9 42114206298371409401352279202140108118164231301356261228KU1219411999999999999999999999 548  8181610799999999999999\n381365311234153 85 46 48 91162245322374391367312243177129113132179240299261229KU 0 7381125439199999999999999 627 42185711399999999999999\n341354333283217153104 82 96141206275332365364332277216162128121143186237261230KU 053354132936999999999999999 7 7 82194412099999999999999\n287319326306265213165132123142184238293333350339303252199155128125144181261231KU 14532714 635099999999999999 750123203912399999999999999","MS/2026":" 56 10  0 33100185269336370366328270206152122127167229293342361339280198261223MS 823373195836199999999999999 144 -2142211999999999999999\n112 37-11-18 21 97189280351385377334269200142112122169237305355370341276261224MS 918387205237099999999999999 239-21151511199999999999999\n188 98 22-25-26 21103201295365394378328259186128104122176248317365373338261225MS10 8394214237699999999999999 331-3216 510399999999999999\n265175 85 10-29-21 35122222313375394368310237166114 99128188262329369368261226MS1053394222937599999999999999 420-321650 9899999999999999\n324248159 73  7-21 -1 64154250332379382344281209143103101140204275335364261227MS1133386231436599999999999999 5 5-211732 9799999999999999\n352301225142 66 15  3 36105192279344372358311247180125 99110155218282330261228MS12 9372235734799999999999999 546  11812 9899999999999999\n347326273203131 71 37 41 82151230300345353327276215157116103122167225279261229MS1244355999999999999999999999 625 34185410399999999999999\n314321297249190133 89 71 86130192256308334328295246192144114109131172220261230MS 043322131933699999999999999 7 4 71194110899999999999999\n265292294272234188145117110129170222272307319305271224176137113111130166261231MS 135297135731999999999999999 746109203610999999999999999","HS/2026":" 50 11  5 37 99174245301330325292243191146122131169222272308317293240169261223HS 821332194831799999999999999 140  3141512199999999999999\n 95 32 -9-11 28 97179256315343334296242185137115128172229282318324295235261224HS 915344204232699999999999999 234-1515 811599999999999999\n160 82 17-21-18 29105190270327349334290232172125109129179239292325326291261225HS10 5350213233099999999999999 326-26155710899999999999999\n226148 71  7-25-12 42122208284335347323274214155114106135189249299327321261226HS1049348222032999999999999999 414-26164310499999999999999\n279212135 62  6-15  8 69150231298335335303250191137105108144200257301320261227HS113034023 532099999999999999 459-15172610299999999999999\n306260194123 59 16  9 43106182253305327314275222168123103115155208258294261228HS12 7327235030499999999999999 541  718 810299999999999999\n303283237178118 67 39 45 85146212269304310287246196149115105123162209251261229HS1241311999999999999999999999 620 37185110499999999999999\n277280258218169122 86 72 87127181234275294289262221177137111108127162202261230HS 037282131629599999999999999 7 0 72194010699999999999999\n237257258239207170135112108126162207247274282270241203162128108106123154261231HS 131260135328299999999999999 741107203510499999999999999","RH/2026":" -3-11 10 58124190242270272251212167130109110133174219253263247204142 72261223RH 736274185426399999999999999 048-12132810799999999999999\n 12-24-28  1 59133204257283281254209160121102107136183231264270248198129261224RH 826286194327199999999999999 138-30141910199999999999999\n 55 -4-36-35  2 68147218267289281248198148111 96106142193242271272244189261225RH 914290203327599999999999999 227-4015 7 9699999999999999\n116 44-12-38-29 14 84163230273287273234183135102 92109149202247270266234261226RH10 0287212127299999999999999 316-391553 9299999999999999\n177106 38 -9-27-12 37107180238271277256215165122 95 91113156206245262253261227RH1043278221026299999999999999 4 3-271639 9099999999999999\n219164 99 42  4 -5 17 67133196242264261235193148111 91 93118159203235246261228RH112326523 124699999999999999 448 -51726 8999999999999999\n235202153 99 54 28 27 52100157207239251241213174134104 90 95120157193218261229RH12 2251235622599999999999999 533 241814 8999999999999999\n225215187148107 74 58 63 89130175211232235221194158125100 89 96118148177261230RH1241236999999999999999999999 617 5719 8 8999999999999999\n198205198178150121 99 90 98121154187212224221205179147117 95 86 92110135261231RH 1 1205132022599999999999999 7 3 9020 8 8699999999999999","O5/2026":" 56 12  1 32 97179258322356352314259200151122128169229288330345323265187261223O5 824359195634599999999999999 147  0142112099999999999999\n107 38 -8-17 20 94184269337371362318257194141113124172237298342354326261261224O5 918372205035599999999999999 242-19151511299999999999999\n177 94 23-23-26 20101195284350379362311246181128105124179248309351357322261225O510 7379214036099999999999999 334-3116 410599999999999999\n251165 82 13-28-22 34120215301360377350293227163115101130191260319354352261226O51052378222835899999999999999 423-32164910099999999999999\n308234150 72  9-20 -1 63151241318363365326267202143105103142204270322348261227O51132369231234899999999999999 5 8-201732 9999999999999999\n335286213136 67 17  3 35104188268328355341295236176127101112156216274316261228O512 9355235633099999999999999 549  3181410099999999999999\n330310259194128 73 39 41 81148223287329337311263208156118104122166220268261229O51243338999999999999999999999 628 35185610499999999999999\n300305282237182130 90 72 85128187248295319313282236187144115109129168214261230O5 042307131932099999999999999 7 6 72194410899999999999999\n254278280260223182143116109128167217263295305292260217173135112109127161261231O5 134282135530599999999999999 747109203810899999999999999","O7/2026":" 44  5 -1 31 94169240296325320285236186143120129168222271305313289234162261223O7 821327194731499999999999999 141 -3141411999999999999999\n 89 26-14-17 22 93175251310338328289235180135113127172230281314320290229261224O7 914339204132299999999999999 235-2115 711399999999999999\n152 76 12-27-25 23100186265322345328283226168122106128179239290322322285261225O710 3345213232799999999999999 327-32155610699999999999999\n219140 64  1-33-20 36118204281331344317266207149108101132188248297324317261226O71047344221932699999999999999 415-341641 9999999999999999\n273204127 54 -3-25 -1 63145228295333331295241182129 97101141198255299317261227O7112733723 431899999999999999 5 0-251724 9499999999999999\n302253185114 50  5 -2 33100178250304325309266212157112 92107150205256292261228O712 4325234830299999999999999 541 -418 5 9299999999999999\n301278230169107 56 27 34 76140208266302307281236185137102 93114156206249261229O71238309999999999999999999999 620 251848 9399999999999999\n275277253210160111 75 61 76119175230272291284254211165125 99 97118156198261230O7 035280131329299999999999999 659 611936 9599999999999999\n234253253233199161126102 98117155201242270277264233194152118 97 96115147261231O7 128256135127899999999999999 741 972033 9499999999999999","KU/2027":"22526729530429226422619116615917420725029232133232028824319615512812113527 1 1KU 256304145833299999999999999 849159215012199999999999999\n16720824828029629427624721719318319121524928531132231328424219415112010927 1 2KU 42429716 33229999999999999910 518323 110999999999999999\n11914919123727730331029827223920819018920723927530632231729024519214210527 1 3KU 5523101717323999999999999991133187999999999999999999999\n 9010113418323828732033232028924820818217719523027431233232829624418212527 1 4KU 659332182033499999999999999 0 6 90124417699999999999999\n 85 70 8612818625030634335233429324319616616218623128332634833829823516427 1 5KU 750353191334899999999999999 059 70133816099999999999999\n102 63 54 7913220127233036436633628522617514715118624230134636334329021627 1 6KU 833369195836399999999999999 145 53142314499999999999999","MS/2027":"20824526927526123420116914814415919123227029530228825821617313611210712127 1 1MS 247275145030299999999999999 844143214710699999999999999\n152190227254267264246221194174166175199231263286293282254214170131104 9427 1 2MS 41726815552939999999999999910 01662258 9499999999999999\n105134174216252275279267243214188172173191221254281293286258215167122 8927 1 3MS 54628017 8294999999999999991127171999999999999999999999\n 77 8812016621726229130028725822218716516318121425428630229426221315710627 1 4MS 652300181130299999999999999 0 2 77123816199999999999999\n 70 58 7411417022928131231829926221717615115017421626330031530126120314027 1 5MS 74331919 331599999999999999 056 58133214799999999999999\n 85 50 44 6811918425030333132930025320115713514117622728031732730425318627 1 6MS 826334194832899999999999999 143 42141713399999999999999","HS/2027":"18921923824223120918215714013815318121524626526925623019415712510410011327 1 1HS 246242144426999999999999999 837137214410099999999999999\n140173204226237235221200179163158167188216241258262250225190152118 95 8827 1 2HS 419238154626299999999999999 9511582254 8899999999999999\n 99125159195226245249239219195175164167183209235255262252226189147109 8227 1 3HS 54724916562629999999999999911191632359 7299999999999999\n 72 83113154198235260267256232202175158158175204235259268257228185138 9527 1 4HS 6512671759268999999999999991231156999999999999999999999\n 66 56 7210815820925227828226623419716514614817120624326927726222617712327 1 5HS 741283185227799999999999999 053 56132514499999999999999\n 77 48 44 6711317122827129429126622618414913314217421625728228626321816127 1 6HS 823296193828799999999999999 140 4214 913399999999999999","RH/2027":"160179190189178160140124118124141164188206214210195171142113 92 81 84 9827 1 1RH 226191141221499999999999999 8 11182119 8199999999999999\n120145167183189185174159145138140150167186201208205191167137108 84 71 7127 1 2RH 4 7189151320999999999999999 9191382229 6999999999999999\n 84108137165187198199189174157146142148163181199208206192166133 99 72 5727 1 3RH 53320016222099999999999999910521422328 5599999999999999\n 57 73103138173199213213201180159142136141158181202214211194163124 85 5527 1 4RH 63021517212159999999999999912 2136999999999999999999999\n 40 45 68106149189217229224205177150131126136158187212223217193154108 6527 1 5RH 712229181022499999999999999 016 40125112599999999999999\n 36 26 39 72119168209234240227199165135118117135166200225233220186139 8727 1 6RH 747240185223399999999999999 056 26133111599999999999999","O5/2027":"20123525726225022519416614614215718822726228529027724820916813311010511827 1 1O5 247262144729199999999999999 843142214810499999999999999\n148184218244256253237213189170164173196227257277282271244205164127101 9227 1 2O5 419257155128399999999999999 9571642258 9299999999999999\n103131169209242264269257234207183170172190219249273283274246206160118 8827 1 3O5 54726917 3283999999999999991123169999999999999999999999\n 76 8611716221025228028827524821418316316218021324927829028124920315010327 1 4O5 65228818 529099999999999999 0 3 76123416099999999999999\n 70 58 7311116522227030030628725120917215015017521525828930128724819313527 1 5O5 743307185830199999999999999 058 58132914799999999999999\n 84 51 44 6711517824129131831628724219315413414217722627330531228924017727 1 6O5 826321194431399999999999999 145 43141313499999999999999","O7/2027":"183214232236224202175149133131145174209240259262249222186149116 96 9110527 1 1O7 243236144226399999999999999 8381302144 9199999999999999\n133166196219230228214194173157152160181209234251255244219184146112 88 8027 1 2O7 420230154725599999999999999 9551522256 8099999999999999\n 91117152187217237242233214191170159161177202227247254246221185143104 7627 1 3O7 55124217 0254999999999999991122158999999999999999999999\n 66 76105145189227252260251227198171154153169197227251260251223181134 9127 1 4O7 65626018 226099999999999999 0 1 66123415199999999999999\n 60 50 6410014920024327127626123019416114214316519923526126925622117211927 1 5O7 745277185526999999999999999 056 50132814099999999999999\n 73 43 37 6010516321926428728626122117914512913716720924827427825721315627 1 6O7 826290194027999999999999999 143 36141112899999999999999"};
+
+let tideMsg='',tideBusy=false,tideTask=0;
+function parseTideTable(raw,code,year){
+ const rows=new Map(),lines=String(raw).replace(/^\uFEFF/,'').split(/\r?\n/).filter(l=>l.trim()!=='');
+ if(!tideStations[code]||!tideYears.includes(year)||!lines.length||lines.length>366)throw Error('ファイル形式が違います');
+ const field=(s,min,max)=>{if(!/^-?\d+$/.test(s.trim()))throw Error('数値形式が違います');const n=Number(s.trim());if(n<min||n>max)throw Error('値の範囲が違います');return n;};
+ for(const l of lines){
+  if(l.length!==136||l.slice(78,80)!==code)throw Error('地点またはフォーマットが違います');
+  const y=2000+field(l.slice(72,74),0,99),m=field(l.slice(74,76),1,12),d=field(l.slice(76,78),1,31);
+  const date=[y,String(m).padStart(2,'0'),String(d).padStart(2,'0')].join('-');
+  if(y!==year||!dateValue(date)||rows.has(date))throw Error('年または日付が違います');
+  const hourly=Array.from({length:24},(_,i)=>field(l.slice(i*3,i*3+3),-99,998));
+  const events=[];
+  for(let i=0;i<8;i++){
+   const p=80+i*7,t=l.slice(p,p+4),v=l.slice(p+4,p+7);
+   if(t==='9999'&&v==='999')continue;
+   const hour=field(t.slice(0,2),0,23),minute=field(t.slice(2,4),0,59),height=field(v,-99,998);
+   events.push({type:i<4?'high':'low',hour,minute,height});
+  }
+  events.sort((a,b)=>a.hour*60+a.minute-b.hour*60-b.minute);
+  if(new Set(events.map(e=>e.hour*60+e.minute)).size!==events.length)throw Error('干満時刻が重複しています');
+  rows.set(date,{hourly,events});
+ }
+ return rows;
+}
+// TIDE LINK / V1.4.0 release.
+// National Astronomical Observatory of Japan, calendar (Japanese standard time).
+// Dates of the astronomical new moon: 2025 Dec (carry-in), 2026, 2027.
+const tideNewMoons=[
+ '2025-12-20T10:43','2026-01-19T04:52','2026-02-17T21:01','2026-03-19T10:23',
+ '2026-04-17T20:52','2026-05-17T05:01','2026-06-15T11:54','2026-07-14T18:44',
+ '2026-08-13T02:37','2026-09-11T12:27','2026-10-11T00:50','2026-11-09T16:02','2026-12-09T09:52',
+ '2027-01-08T05:24','2027-02-07T00:56','2027-03-08T18:29','2027-04-07T08:51',
+ '2027-05-06T19:59','2027-06-05T04:40','2027-07-04T12:02','2027-08-02T19:05',
+ '2027-09-01T02:41','2027-09-30T11:36','2027-10-29T22:37','2027-11-28T12:24','2027-12-28T05:12'
+];
+const tideGroups=['大潮','中潮','小潮','長潮','若潮'];
+const tideCalendarByDay=['','大潮','大潮','中潮','中潮','中潮','中潮','小潮','小潮','小潮','長潮','若潮','中潮','中潮','大潮','大潮','大潮','大潮','中潮','中潮','中潮','中潮','小潮','小潮','小潮','長潮','若潮','中潮','中潮','大潮','大潮'];
+const tideDayMs=86400000;
+function tideCalendar(date){
+ if(!dateValue(date)||date<'2026-01-01'||date>'2027-12-31')return null;
+ const moon=[...tideNewMoons].reverse().find(v=>v.slice(0,10)<=date);
+ if(!moon)return null;
+ const day=Math.round((Date.parse(date+'T00:00:00Z')-Date.parse(moon.slice(0,10)+'T00:00:00Z'))/tideDayMs)+1;
+ const noon=Date.parse(date+'T12:00:00+09:00');
+ const previous=[...tideNewMoons].reverse().find(v=>Date.parse(v+'+09:00')<=noon);
+ if(!tideCalendarByDay[day]||!previous)return null;
+ return {group:tideCalendarByDay[day],day,age:(noon-Date.parse(previous+'+09:00'))/tideDayMs};
+}
+function tideCalendarSource(date){
+ const year=Number(date.slice(0,4));
+ return year===2026?'https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou263.html':year===2027?'https://eco.mtk.nao.ac.jp/koyomi/yoko/2027/rekiyou273.html':'https://eco.mtk.nao.ac.jp/koyomi/yoko/';
+}
+function tideCalendarMarkup(date){
+ const c=tideCalendar(date);
+ const phase=c?['新月','三日月','上弦','満月前','満月','満月後','下弦','新月前'][Math.round(c.age/29.530588*8)%8]:'';
+ return c?'<div class="tide-cal"><div><small>潮回り（旧暦方式）</small><b>'+c.group+'</b></div><div><small>月齢（正午）</small><strong>'+c.age.toFixed(1)+'</strong> 日<small>月の状態（概算）：'+phase+'付近</small></div></div><p class="note tide-method">潮名：朔の日を1日目とした旧暦方式。実際の潮差や他の方式による潮名とは異なる場合があります。<a href="'+tideCalendarSource(date)+'" target="_blank" rel="noopener">国立天文台</a>・<a href="https://www.jha.or.jp/jp/shop/products/suiro/pdf/suiro139.pdf#page=58" target="_blank" rel="noopener">日本水路協会（旧暦潮名表）</a></p>':'<p class="note">潮回りは2026～2027年対応です。</p>';
+}
+// References are deliberately separate from forecast locations: never substitute a station as exact spot tide.
+const tideRegionDefaults={uto:'KU',misumi:'MS',kamiamakusa:'MS',ryugatake:'O5',ushibuka:'',ashikita:'O5',minamata:'O7'};
+const tideRefKey=TEST?'eging-lab-test-tide-reference-v137':'eging-lab-tide-reference-v137';
+let tideOverrides={};
+if(TIDE_FEATURES)try{
+ const x=JSON.parse(localStorage.getItem(tideRefKey)||'{}');
+ if(x&&typeof x==='object')for(const id of Object.keys(tideRegionDefaults))if(Object.hasOwn(x,id)&&(x[id]===''||Object.hasOwn(tideStations,x[id])))tideOverrides[id]=x[id];
+}catch(e){}
+function tideReference(rid=prefs.region){return Object.hasOwn(tideOverrides,rid)?tideOverrides[rid]:tideRegionDefaults[rid]||'';}
+function tideSetReference(code){
+ if(!TIDE_FEATURES||!(code===''||Object.hasOwn(tideStations,code)))return;
+ tideOverrides[prefs.region]=code;
+ try{localStorage.setItem(tideRefKey,JSON.stringify(tideOverrides));}catch(e){tideMsg='参考地点は今回の利用中のみ変更されます（保存不可）。';}
+ syncTripTide();syncCatchTide();
+}
+function tideEntry(code,date){return tideCache.get(code+'/'+date.slice(0,4));}
+function tideRow(code,date){return tideEntry(code,date)?.rows.get(date)||null;}
+function tideShift(date,days){return new Date(Date.parse(date+'T00:00:00Z')+days*tideDayMs).toISOString().slice(0,10);}
+const tidePad=n=>String(n).padStart(2,'0');
+function tideClock(ev){return tidePad(ev.hour)+':'+tidePad(ev.minute);}
+function tideNextEvents(code,now=new Date()){
+ const date=new Date(+now+9*3600000).toISOString().slice(0,10),out={date,high:null,low:null};
+ if(!code||!tideRow(code,date))return out;
+ // Never jump over an unavailable day; look at today, then tomorrow.
+ for(let i=0;i<2;i++){
+  const d=tideShift(date,i),row=tideRow(code,d);if(!row)break;
+  for(const e of row.events){
+   const at=Date.parse(d+'T'+tideClock(e)+':00+09:00');
+   if(at>=+now&&!out[e.type])out[e.type]={...e,date:d};
+  }
+ }
+ return out;
+}
+function tideHomeMarkup(r){
+ const code=tideReference(r.id),next=tideNextEvents(code),cal=tideCalendar(next.date);
+ const show=e=>e?'<b>'+(e.date===next.date?'':'明日 ')+tideClock(e)+'</b><small>'+e.height+' cm</small>':'<b>—</b><small>未取得／該当なし</small>';
+ return '<div class="tide-home"><div class="tide-homehead"><small>潮汐 / 参考：'+(code?esc(tideStations[code]):'未設定')+'</small><span class="tide-badge">'+(cal?cal.group:'未対応')+'</span></div><div class="tide-homegrid"><div><small>次の満潮</small>'+show(next.high)+'</div><div><small>次の干潮</small>'+show(next.low)+'</div></div><small class="tide-home-note">天文潮位・JST／潮名は旧暦方式。釣り場の実測値ではありません。'+(code?'':'潮汐表で参考地点を設定できます。')+'</small></div>';
+}
+function tideSyncForecast(date){
+ const code=tideReference();$('tide-station').value=code;
+ const d=dateValue(date);
+ $('tide-date').value=d&&d>='2026-01-01'&&d<='2027-12-31'?d:'';
+ tideTask++;tideBusy=false;tideMsg='';$('tide-file').value='';
+}
+function tideLinkStatus(){
+ const current=tideReference(),selected=$('tide-station').value;
+ $('tide-linked').textContent='予報エリア：'+region().name+' → 参考地点：'+(current?tideStations[current]:'未設定')+(selected!==current?'（閲覧中の地点とは別）':'');
+ $('tide-ref-save').disabled=!selected||selected===current;
+ $('tide-ref-reset').disabled=!Object.hasOwn(tideOverrides,prefs.region);
+}
+function tideEstimate(code,date,time){
+ if(!Object.hasOwn(tideStations,code)||!dateValue(date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return null;
+ const row=tideRow(code,date);if(!row)return null;
+ const [hour,minute]=time.split(':').map(Number);
+ const event=row.events.find(e=>e.hour===hour&&e.minute===minute);
+ if(event)return {height:event.height,kind:'event'};
+ const a=row.hourly[hour];if(!Number.isFinite(a))return null;
+ if(!minute)return {height:a,kind:'hourly'};
+ const b=hour===23?tideRow(code,tideShift(date,1))?.hourly[0]:row.hourly[hour+1];
+ if(!Number.isFinite(b))return null;
+ return {height:Math.round(a+(b-a)*minute/60),kind:'linear'};
+}
+function tideSnapshot(date,time,code){
+ const c=tideCalendar(date),station=Object.hasOwn(tideStations,code)?code:'',estimate=station?tideEstimate(station,date,time):null;
+ return {version:1,date,time:time||'',group:c?.group||'',station,height:estimate?.height??null,kind:estimate?.kind||'',source:estimate?'JMA':'',method:'lunar-day-v1'};
+}
+// Old logs have no tide property; malformed optional metadata is ignored without changing the base record.
+function tideSaved(t){
+ const x=t?.tide;
+ if(!x||x.version!==1||x.date!==t.date||x.time!==(t.time||'')||x.method!=='lunar-day-v1')return null;
+ if(!dateValue(x.date)||x.group!==(tideCalendar(x.date)?.group||'')||!(x.station===''||Object.hasOwn(tideStations,x.station)))return null;
+ if(x.height===null){if(x.kind!==''||x.source!=='')return null;}
+ else if(!x.station||!Number.isInteger(x.height)||x.height< -99||x.height>998||!['event','hourly','linear'].includes(x.kind)||x.source!=='JMA')return null;
+ return x;
+}
+function tideSnapshotText(x){
+ if(!x)return '潮汐：未記録';
+ const group=x.group||'潮回り未対応',station=x.station?tideStations[x.station]:'地点未選択';
+ return '潮回り：'+group+'（旧暦方式） / 参考：'+station+(x.height!==null?' / '+(x.kind==='linear'?'約':'')+x.height+'cm（'+(x.kind==='linear'?'毎時値から補間':'天文潮位予測値')+'）':' / 潮位未取得');
+}
+function tripTideSelected(){
+ const value=$('trip-tide-station')?.value;
+ return value==='auto'?tideReference():value||'';
+}
+function syncTripTide(){
+ if(!TIDE_FEATURES||!$('trip-tide-station'))return;
+ const date=$('trip-date').value,time=$('trip-time').value,code=tripTideSelected(),x=tideSnapshot(date,time,code);
+ $('trip-tide-auto-label').textContent='予報連動（'+region().name+' → '+(tideReference()?tideStations[tideReference()]:'未設定')+'）';
+ $('trip-tide-preview').textContent=dateValue(date)?tideSnapshotText(x):'釣行日を入力してください。';
+ $('trip-tide-detail').disabled=!dateValue(date)||!code||!tideYears.includes(Number(date.slice(0,4)));
+}
+function setupTripTide(){
+ const field=$('trip-field');const box=document.createElement('div');box.id='trip-tide-panel';box.className='tide-logpanel';
+ box.innerHTML='<h3>潮汐情報 / 自動記録</h3><label for="trip-tide-station">潮位の参考地点（任意）</label><select id="trip-tide-station"><option id="trip-tide-auto-label" value="auto">予報連動</option><option value="">地点を選択しない</option>'+Object.entries(tideStations).map(([c,n])=>'<option value="'+c+'">'+n+'</option>').join('')+'</select><p id="trip-tide-preview" class="note" aria-live="polite"></p><p class="note">釣行日で潮回りを自動計算。時刻と参考地点のデータがあれば予測潮位も保存します。フィールドと異なる場所なら参考地点を変更してください。</p><button type="button" id="trip-tide-detail">選択した日の潮汐表を見る</button>';
+ field.after(box);
+ for(const id of ['trip-date','trip-time','trip-tide-station'])for(const event of ['input','change'])$(id).addEventListener(event,syncTripTide);
+ $('trip-tide-detail').onclick=()=>{
+  const code=tripTideSelected(),date=$('trip-date').value;
+  showPage('tide');$('tide-station').value=code;$('tide-date').value=date;
+  tideTask++;tideBusy=false;tideMsg='';$('tide-file').value='';renderTide();
+ };
+ const analysis=$('lab-analysis'),card=document.createElement('section');card.className='tide-analysis';
+ card.innerHTML='<h2>潮回り別釣果 / FISHING LOG</h2><div id="tide-analysis"></div><p class="note">エギ使用の記録単位（同一釣行で複数エギを使う場合は複数記録）。CATCH LOGとは重複集計しません。魚種フィルター対象外。因果関係・釣果予測ではありません。</p>';
+ analysis.append(card);syncTripTide();
+}
+function tideAggregate(trips){
+ const stats=Object.fromEntries(tideGroups.map(g=>[g,{n:0,hit:0,catches:0}]));
+ let skipped=0,total=0;
+ for(const t of trips){
+  if(!t||!t.egiId||t.purpose==='現地調査・下見'||!Number.isSafeInteger(t.count)||t.count<0)continue;
+  const x=tideSaved(t);if(!x||!tideGroups.includes(x.group)){skipped++;continue;}
+  const g=stats[x.group];g.n++;g.hit+=t.count>0?1:0;g.catches+=t.count;total++;
+ }
+ return {stats,skipped,total};
+}
+function renderTideAnalysis(){
+ const el=$('tide-analysis');if(!el)return;
+ const {stats,skipped,total}=tideAggregate(db.trips||[]);
+ const rows=tideGroups.map(g=>{const a=stats[g];return '<tr><th scope="row">'+g+'</th><td>'+a.n+'</td><td>'+a.catches+'</td><td>'+(a.n?Math.round(a.hit/a.n*100)+'% ('+a.hit+'/'+a.n+')':'—')+'</td></tr>';}).join('');
+ el.innerHTML='<p class="note">対象 '+total+'件 / 潮回り未記録 '+skipped+'件</p><div class="tide-analysis-table"><table><thead><tr><th>潮回り</th><th>使用記録</th><th>杯数</th><th>釣果あり割合</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="note">'+(total?'各区分の記録数が少ない場合は割合が大きく変動します。':'対象記録がまだありません。FISHING LOGに釣果0杯も含めて登録してください。')+'</p>';
+}
+
+// V1.3.8 CATCH TIDE: save the dated JMA curve with the catch, not just a label.
+// Existing trip-tide snapshots remain unchanged; catch time means hitTime, NOT time-band.
+function catchTideTime(time){return /^([01]\d|2[0-3]):[0-5]\d$/.test(time||'')?time:'';}
+function catchTideCurve(code,date){
+ if(!Object.hasOwn(tideStations,code)||!dateValue(date))return null;
+ const row=tideRow(code,date);if(!row)return null;
+ const next=tideRow(code,tideShift(date,1))?.hourly[0];
+ return {version:1,source:'JMA',station:code,date,hourly:[...row.hourly],nextStart:Number.isFinite(next)?next:null,events:row.events.map(e=>({type:e.type,hour:e.hour,minute:e.minute,height:e.height}))};
+}
+const catchTideHeightValid=n=>Number.isInteger(n)&&n>=-99&&n<=998;
+function catchTideCurveValid(curve,code,date){
+ if(!curve||curve.version!==1||curve.source!=='JMA'||curve.station!==code||curve.date!==date||!Object.hasOwn(tideStations,code))return false;
+ if(!Array.isArray(curve.hourly)||curve.hourly.length!==24||!curve.hourly.every(catchTideHeightValid)||!(curve.nextStart===null||catchTideHeightValid(curve.nextStart)))return false;
+ if(!Array.isArray(curve.events)||curve.events.length>8||!curve.events.every(e=>e&&['high','low'].includes(e.type)&&Number.isInteger(e.hour)&&e.hour>=0&&e.hour<24&&Number.isInteger(e.minute)&&e.minute>=0&&e.minute<60&&catchTideHeightValid(e.height)))return false;
+ return new Set(curve.events.map(e=>e.hour*60+e.minute)).size===curve.events.length;
+}
+function catchTideSaved(c){
+ if(!c)return null;
+ const x=tideSaved({date:c.date,time:c.hitTime||'',tide:c.tide});if(!x)return null;
+ const curve=catchTideCurveValid(x.curve,x.station,x.date)?x.curve:null;
+ return {...x,curve};
+}
+function catchTideEstimateCurve(curve,time){
+ if(!curve||!catchTideTime(time))return null;
+ const [h,m]=time.split(':').map(Number),event=curve.events.find(e=>e.hour===h&&e.minute===m);
+ if(event)return {height:event.height,kind:'event'};
+ const a=curve.hourly[h];if(!m)return {height:a,kind:'hourly'};
+ const b=h===23?curve.nextStart:curve.hourly[h+1];
+ return Number.isFinite(a)&&Number.isFinite(b)?{height:Math.round(a+(b-a)*m/60),kind:'linear'}:null;
+}
+function catchTideSnapshot(date,time,code,old){
+ time=catchTideTime(time);code=Object.hasOwn(tideStations,code)?code:'';
+ const saved=catchTideSaved(old),same=saved&&saved.date===date&&saved.station===code;
+ // Preserve the original dated series for retrospective edits, even if annual data are no longer loaded.
+ const curve=(same?saved.curve:null)||catchTideCurve(code,date);
+ if(same&&saved.time===time&&!curve&&saved.height!==null)return {...saved,curve:null};
+ const c=tideCalendar(date),estimate=catchTideEstimateCurve(curve,time);
+ return {version:1,date,time,group:c?.group||'',station:code,height:estimate?.height??null,kind:estimate?.kind||'',source:estimate?'JMA':'',method:'lunar-day-v1',curve};
+}
+function catchTideSelected(){
+ const s=$('catch-tide-station')?.value;
+ return s==='auto'?tideReference():s||'';
+}
+function catchTideDraft(){
+ const date=dateValue($('lab-date').value),time=catchTideTime($('lab-hit-time').value.trim());
+ return catchTideSnapshot(date,time,catchTideSelected(),db.catches.find(c=>c.id===editingCatch));
+}
+function catchTideSummary(x){
+ const group=x.group?x.group+'（旧暦方式）':'潮回り未対応',place=x.station?tideStations[x.station]:'地点未選択';
+ let height=x.height===null?'潮位未取得':(x.kind==='linear'?'約':'')+x.height+' cm';
+ if(x.height!==null)height+='（'+(x.kind==='linear'?'毎時値から補間':'天文潮位予測値')+'）';
+ return group+' / 参考：'+place+' / '+(x.time?'HIT '+x.time+' / ':'ヒット時刻未入力 / ')+height;
+}
+function catchTideGraphLabel(x){
+ return (x.station?tideStations[x.station]:'参考地点未選択')+' '+x.date+' の予測潮位グラフ。'+(x.time?'ヒット時刻 '+x.time+'、'+(x.height===null?'潮位未取得':x.height+'センチメートル'):'ヒット時刻未入力');
+}
+function catchTideGraphHtml(x,id=''){
+ if(!x.curve)return '';
+ return '<div class="catch-tide-plot"><canvas '+(id?'id="'+id+'" ':'')+'class="catch-tide-canvas" role="img" aria-label="'+esc(catchTideGraphLabel(x))+'"></canvas></div><div class="catch-tide-legend"><span>● 潮位予測</span><span>▲ 満潮</span><span>▼ 干潮</span><span class="hit">│ HIT</span></div>';
+}
+function drawCatchTide(canvas,x){
+ if(!canvas||!x.curve)return;
+ const curve=x.curve,w=Math.max(140,canvas.clientWidth||300),h=176,dpr=Math.min(2,window.devicePixelRatio||1);
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ ctx.scale(dpr,dpr);ctx.font='10px Arial,sans-serif';ctx.lineWidth=1;
+ const points=curve.hourly.map((v,i)=>[i,v]);if(curve.nextStart!==null)points.push([24,curve.nextStart]);
+ const values=[...points.map(p=>p[1]),...curve.events.map(e=>e.height)];if(x.height!==null)values.push(x.height);
+ const lo=Math.floor(Math.min(...values)/50)*50,hi=Math.max(lo+50,Math.ceil(Math.max(...values)/50)*50);
+ const l=37,r=w-17,t=16,b=h-25,xp=hr=>l+(r-l)*hr/24,yp=v=>b-(b-t)*(v-lo)/(hi-lo);
+ const start=(xx,yy)=>{ctx.beginPath();ctx.moveTo(xx,yy);};
+ ctx.fillStyle='#a6bccd';ctx.fillText('cm',3,7);ctx.textAlign='right';ctx.textBaseline='middle';
+ for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,yy=yp(v);ctx.strokeStyle='#30475b';start(l,yy);ctx.lineTo(r,yy);ctx.stroke();ctx.fillText(Math.round(v),l-4,yy);}
+ ctx.textAlign='center';ctx.textBaseline='top';for(const hr of [0,6,12,18,24])ctx.fillText(hr+'時',xp(hr),b+7);
+ // Only connect official hourly predictions. Do not invent a 24:00 point if the next day's 00:00 is missing.
+ start(xp(points[0][0]),b);for(const [a,v] of points)ctx.lineTo(xp(a),yp(v));ctx.lineTo(xp(points.at(-1)[0]),b);ctx.closePath();ctx.fillStyle='#244657';ctx.fill();
+ start(xp(0),yp(points[0][1]));for(const [a,v] of points.slice(1))ctx.lineTo(xp(a),yp(v));ctx.strokeStyle='#84d9e5';ctx.lineWidth=2.5;ctx.stroke();
+ for(const e of curve.events){const xx=xp(e.hour+e.minute/60),yy=yp(e.height),dir=e.type==='high'?-1:1;ctx.beginPath();ctx.moveTo(xx,yy+dir*5);ctx.lineTo(xx-4,yy-dir*3);ctx.lineTo(xx+4,yy-dir*3);ctx.closePath();ctx.fillStyle=e.type==='high'?'#a8d7e4':'#80c9f0';ctx.fill();}
+ if(catchTideTime(x.time)){
+  const [hh,mm]=x.time.split(':').map(Number),xx=xp(hh+mm/60);
+  ctx.strokeStyle='#e4c47c';ctx.lineWidth=1.5;ctx.setLineDash([4,3]);start(xx,t);ctx.lineTo(xx,b);ctx.stroke();ctx.setLineDash([]);
+  if(x.height!==null){ctx.beginPath();ctx.arc(xx,yp(x.height),4.5,0,Math.PI*2);ctx.fillStyle='#e4c47c';ctx.fill();ctx.strokeStyle='#142332';ctx.lineWidth=1;ctx.stroke();}
+  ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillStyle='#e4c47c';ctx.fillText('HIT',Math.min(r-10,Math.max(l+10,xx)),t-2);
+ }
+}
+function catchTideHistoryMarkup(c){
+ const x=catchTideSaved(c);
+ if(!x)return '<p class="note catch-tide-historynote">潮汐：未記録</p>';
+ return '<div class="catch-tide-historynote"><p class="note">'+esc(catchTideSummary(x))+'</p>'+(x.curve?'<details class="catch-tide-history" data-catch-tide="'+esc(c.id)+'"><summary>潮位グラフ / ヒット時刻</summary>'+catchTideGraphHtml(x)+'<p class="note">保存時の気象庁天文潮位（予測値）。実測値や水深ではありません。'+(x.curve.nextStart===null?'24時の予測値は未取得。':'')+'</p></details>':'<p class="note">潮位グラフ未保存</p>')+'</div>';
+}
+function refreshCatchTideHistory(root=$('lab-catch-list')){
+ if(!root)return;
+ for(const details of root.querySelectorAll('.catch-tide-history[open]')){
+  const c=db.catches.find(c=>c.id===details.dataset.catchTide),x=catchTideSaved(c);
+  if(x?.curve)drawCatchTide(details.querySelector('canvas'),x);
+ }
+}
+function syncCatchTide(){
+ if(!TIDE_FEATURES||!$('catch-tide-station'))return;
+ const date=dateValue($('lab-date').value),ele=$('catch-tide-preview'),graph=$('catch-tide-graph'),x=catchTideDraft();
+ $('catch-tide-auto').textContent='予報連動（'+region().name+' → '+(tideReference()?tideStations[tideReference()]:'未設定')+'）';
+ ele.textContent=date?catchTideSummary(x):'釣行日を入力してください。';
+ $('catch-tide-detail').disabled=!date||!x.station||!tideYears.includes(Number(date.slice(0,4)));
+ const raw=$('lab-hit-time').value.trim(),invalid=raw!==''&&!catchTideTime(raw);
+ $('catch-tide-status').textContent=invalid?'ヒット時刻は24時間表記（例 05:42）で入力してください。':!date?'':x.curve?(x.curve.nextStart===null?'翌日0時のデータなし。曲線は23時まで。':'毎時の予測潮位を結んだ線。')+(x.time?' 黄色の縦線：ヒット時刻。':' ヒット時刻を入力すると黄色のマークが表示されます。'):x.station?'この日の潮位が未取得です。潮汐表から公式データを取得できます。':'参考地点を選択すると潮位グラフを利用できます。';
+ if(x.curve){graph.innerHTML=catchTideGraphHtml(x,'catch-tide-canvas');drawCatchTide($('catch-tide-canvas'),x);}else graph.innerHTML='<div class="tide-empty">潮位グラフなし</div>';
+}
+function loadCatchTideEdit(c){
+ const select=$('catch-tide-station');if(!select)return;
+ const x=catchTideSaved(c);
+ // Unknown historic spot: never silently attach today's forecast station to an old record.
+ select.value=x?.station||'';syncCatchTide();
+}
+function setupCatchTide(){
+ const box=document.createElement('div');box.id='catch-tide-panel';box.className='tide-logpanel';
+ box.innerHTML='<h3>潮汐情報 / HIT TIDE</h3><label for="catch-tide-station">潮位の参考地点（任意）</label><select id="catch-tide-station"><option value="auto" id="catch-tide-auto">予報連動</option><option value="">地点を選択しない</option>'+Object.entries(tideStations).map(([c,n])=>'<option value="'+c+'">'+n+'</option>').join('')+'</select><p id="catch-tide-preview" class="note" aria-live="polite"></p><div id="catch-tide-graph"></div><p id="catch-tide-status" class="note"></p><p class="note">気象庁の天文潮位（予測値）・日本時間。潮位は参考地点の潮位表基準面からの高さで、実測値・水深ではありません。潮回りは旧暦方式。釣り場と異なる場合は参考地点を選び直してください。</p><button type="button" id="catch-tide-detail">選択した日の潮汐表を見る</button>';
+ $('lab-hit-time').after(box);
+ for(const id of ['lab-date','lab-hit-time','catch-tide-station'])for(const event of ['input','change'])$(id).addEventListener(event,syncCatchTide);
+ $('catch-tide-detail').onclick=()=>{
+  const x=catchTideDraft();if(!x.station||!x.date)return;
+  showPage('tide');$('tide-station').value=x.station;$('tide-date').value=x.date;
+  tideTask++;tideBusy=false;tideMsg='';$('tide-file').value='';renderTide();
+ };
+ $('lab-catch-list').addEventListener('toggle',e=>{if(e.target.matches('.catch-tide-history[open]'))refreshCatchTideHistory($('lab-catch-list'));},true);
+ window.addEventListener('resize',()=>{if(activePage==='catch'){syncCatchTide();refreshCatchTideHistory();}});
+ syncCatchTide();
+}
+
+function setupTide(){
+ for(const [key,raw] of Object.entries(tideBundled)){const [code,year]=key.split('/');try{tideCache.set(key,{mode:'内蔵の公式データ（期間限定）',rows:parseTideTable(raw,code,Number(year))});}catch(e){console.warn('Tide bundled data invalid',key);}}
+ page('tide',`<div class="fc-title"><h2 style="margin:0">TIDE BASIC / 潮汐表</h2>${TEST?'<small>TEST</small>':''}</div>
+ <p class="note">気象庁の天文潮位（予測値）・日本時間。内蔵データ：2026/12/23～2027/1/6。それ以外の対応日は公式データ取得またはファイル読み込みが必要です。</p>
+ <div class="tide-link-panel"><p id="tide-linked" class="note"></p><div class="lab-grid"><button type="button" id="tide-sync">予報に合わせる</button><button type="button" id="tide-ref-reset">参考地点を初期値に戻す</button></div><button type="button" id="tide-ref-save">閲覧中の地点を予報の参考地点に設定</button><p class="note">参考地点は暫定の対応付けです。予報地点そのものの潮位ではありません。牛深は初期未設定です。</p></div>
+ <div class="fc-select"><div><label for="tide-station">潮位表掲載地点</label><select id="tide-station"><option value="">地点を選択</option>${Object.entries(tideStations).map(([c,n])=>'<option value="'+c+'">'+n+'</option>').join('')}</select></div><div><label for="tide-date">日付（JST）</label><input id="tide-date" type="date" min="2026-01-01" max="2027-12-31"></div></div>
+ <div class="tide-days"><button type="button" id="tide-prev" aria-label="前日">‹ 前日</button><button type="button" id="tide-today">今日</button><button type="button" id="tide-next" aria-label="翌日">翌日 ›</button></div>
+ <div id="tide-calendar"></div><p class="note" id="tide-status" role="status"></p>
+ <div id="tide-view"></div>
+ <button type="button" id="tide-fetch">公式データを取得</button>
+ <details id="tide-manual"><summary>取得できない場合 / 公式ファイルを読み込む</summary>
+ <p class="note">選択した地点・年のテキストファイルを開き、端末に保存してから選択してください。</p>
+ <a id="tide-download" target="_blank" rel="noopener noreferrer">気象庁の公式TXTを開く</a>
+ <label for="tide-file">読み込むTXT</label><input id="tide-file" type="file" accept=".txt,text/plain">
+ <button type="button" id="tide-import">公式ファイルを読み込む</button>
+ </details>
+ <button type="button" id="tide-example" ${TEST?'':'hidden'}>公式データの表示例（熊本・2027/1/1）</button>
+ <p class="note">掲載地点と実際の海岸・釣り場の潮位は異なります。潮位は地点ごとの潮位表基準面からの高さ（cm）。実測値・水深・安全判定ではありません。気象による変動も含まれません。<br>出典：<a id="tide-source" target="_blank" rel="noopener noreferrer">気象庁の潮位表</a>を加工して表示。</p>
+ <button type="button" id="tide-return" data-open="forecast">予報画面へ戻る</button>`);
+ tideSyncForecast(tideCurrentDate());
+ const change=()=>{tideTask++;tideBusy=false;tideMsg='';$('tide-file').value='';renderTide();};
+ $('tide-date').onchange=change;$('tide-station').onchange=change;
+ $('tide-sync').onclick=()=>{tideSyncForecast(chosenDate);renderTide();};
+ $('tide-ref-save').onclick=()=>{tideSetReference($('tide-station').value);renderTide();};
+ $('tide-ref-reset').onclick=()=>{delete tideOverrides[prefs.region];try{localStorage.setItem(tideRefKey,JSON.stringify(tideOverrides));}catch(e){}tideSyncForecast($('tide-date').value);syncTripTide();syncCatchTide();renderTide();};
+ function shift(n){const d=$('tide-date').value;if(!dateValue(d))return;const next=new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);if(next<'2026-01-01'||next>'2027-12-31')return;$('tide-date').value=next;change();}
+ $('tide-prev').onclick=()=>shift(-1);$('tide-next').onclick=()=>shift(1);
+ $('tide-today').onclick=()=>{const d=tideCurrentDate();if(d<'2026-01-01'||d>'2027-12-31')return;$('tide-date').value=d;change();};
+ $('tide-fetch').onclick=()=>loadTide(false);
+ $('tide-import').onclick=()=>loadTide(true);
+ $('tide-example').onclick=()=>{
+   change();$('tide-station').value='KU';$('tide-date').value='2027-01-01';
+   const key='KU/2027';
+   if(!tideCache.get(key)?.rows.has('2027-01-01'))tideCache.set(key,{mode:'内蔵の公式データ（期間限定）',rows:parseTideTable(tideBundled[key],'KU',2027)});
+   renderTide();
+ };
+}
+function tideSelection(){const code=$('tide-station').value,date=$('tide-date').value,year=Number(date.slice(0,4));return {code,date,year,key:code+'/'+year,valid:!!tideStations[code]&&!!dateValue(date)&&tideYears.includes(year)};}
+async function loadTide(manual){
+ const s=tideSelection();if(!s.valid||tideBusy)return;
+ const f=$('tide-file').files[0];if(manual&&(!f||f.size>100000)){tideMsg='公式のTXTファイル（100KB以下）を選択してください。';renderTide();return;}
+ const task=++tideTask;tideBusy=true;tideMsg=manual?'読み込み中…':'公式データ取得中…';renderTide();
+ const c=new AbortController(),timeout=setTimeout(()=>c.abort(),9000);
+ try{
+  let raw;if(manual){raw=await f.text();}else{const res=await fetch(tideUrl(s.code,s.year),{signal:c.signal,cache:'no-store',credentials:'omit'});if(!res.ok)throw Error('HTTP');raw=await res.text();if(raw.length>100000)throw Error('format');}
+  const rows=parseTideTable(raw,s.code,s.year);
+  if(task!==tideTask)return;
+  tideCache.set(s.key,{rows,mode:manual?'端末から読み込み':'気象庁から取得'});tideMsg='';
+ }catch(e){if(task!==tideTask)return;tideMsg=manual?'読み込み失敗：地点・年・ファイル形式を確認してください。':'自動取得できません。下の公式TXT読み込みをお試しください。';$('tide-manual').open=true;}
+ finally{clearTimeout(timeout);if(task===tideTask){tideBusy=false;renderTide();syncTripTide();syncCatchTide();if(activePage==='home'||activePage==='forecast')renderDashboard();}}
+}
+function renderTide(){
+ const s=tideSelection(),entry=tideCache.get(s.key),row=s.valid?entry?.rows.get(s.date):null;
+ const url=s.valid?tideUrl(s.code,s.year):'https://ds.data.jma.go.jp/gmd/kaiyou/db/tide/suisan/';
+ $('tide-download').href=url;$('tide-source').href=url;$('tide-fetch').disabled=!s.valid||tideBusy;$('tide-import').disabled=!s.valid||tideBusy;
+ $('tide-prev').disabled=!s.valid||s.date==='2026-01-01';$('tide-next').disabled=!s.valid||s.date==='2027-12-31';
+ $('tide-today').disabled=tideCurrentDate()<'2026-01-01'||tideCurrentDate()>'2027-12-31';
+ $('tide-status').textContent=(tideMsg?tideMsg+' / ':'')+(row?entry.mode+'・天文潮位':'未表示：選択日のデータが未取得')+(entry?'（'+entry.rows.size+'日分）':'');
+ tideLinkStatus();$('tide-calendar').innerHTML=tideCalendarMarkup(s.date);
+ const root=$('tide-view');
+ if(!s.valid){root.textContent=!s.code?'潮位表掲載地点を選択してください。':'2026年または2027年の日付を選択してください。';return;}
+ if(!row){root.innerHTML='<div class="tide-empty">潮位データはまだありません。<br><small>公式データを取得するか、公式ファイルを読み込んでください。</small></div>';return;}
+ const events=row.events;
+ root.innerHTML='<h3>'+esc(tideStations[s.code])+' / '+s.date.replaceAll('-','/')+'</h3><div class="tide-graph"><canvas id="tide-canvas" aria-label="毎時の予測潮位グラフ" role="img"></canvas></div><div class="tide-key"><span>● 毎時潮位</span><span>▲ 満潮</span><span>▼ 干潮</span></div><div class="tide-events">'+(events.length?events.map(e=>'<div class="tide-event '+e.type+'"><span>'+(e.type==='high'?'▲ 満潮':'▼ 干潮')+'</span><b>'+String(e.hour).padStart(2,'0')+':'+String(e.minute).padStart(2,'0')+'</b><strong>'+e.height+' <small>cm</small></strong></div>').join(''):'<p class="note">この日に予測された満潮・干潮はありません。</p>')+'</div><details><summary>毎時の潮位（24時間）</summary><div class="tide-hour-table">'+row.hourly.map((v,i)=>'<div><span>'+String(i).padStart(2,'0')+':00</span><b>'+v+' cm</b></div>').join('')+'</div></details>';
+ drawTide(row);
+}
+function drawTide(row){
+ const canvas=$('tide-canvas');if(!canvas)return;const w=Math.max(240,canvas.clientWidth||300),h=190,dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ const ctx=canvas.getContext('2d');if(!ctx)return;ctx.scale(dpr,dpr);ctx.font='11px Arial,sans-serif';
+ const all=[...row.hourly,...row.events.map(e=>e.height)],min=Math.floor(Math.min(...all)/50)*50,max=Math.max(min+50,Math.ceil(Math.max(...all)/50)*50);
+ const left=40,right=w-15,top=12,bottom=h-28,x=t=>left+(right-left)*t/24,y=v=>bottom-(bottom-top)*(v-min)/(max-min);
+ ctx.fillStyle='#a6bccd';ctx.textAlign='right';ctx.textBaseline='middle';
+ for(let i=0;i<=4;i++){const v=min+(max-min)*i/4,yy=y(v);ctx.strokeStyle='#30475b';ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();ctx.fillText(Math.round(v),left-6,yy);}
+ ctx.textAlign='center';ctx.textBaseline='top';for(const hr of [0,6,12,18,24])ctx.fillText(hr+'時',x(hr),bottom+7);
+ ctx.fillStyle='#9ac5da';ctx.textAlign='left';ctx.fillText('cm',3,0);
+ ctx.beginPath();row.hourly.forEach((v,i)=>i===0?ctx.moveTo(x(i),y(v)):ctx.lineTo(x(i),y(v)));ctx.strokeStyle='#84d9e5';ctx.lineWidth=2;ctx.stroke();
+ row.hourly.forEach((v,i)=>{ctx.beginPath();ctx.arc(x(i),y(v),1.7,0,Math.PI*2);ctx.fillStyle='#84d9e5';ctx.fill();});
+ for(const e of row.events){const xx=x(e.hour+e.minute/60),yy=y(e.height),dir=e.type==='high'?-1:1;ctx.beginPath();ctx.moveTo(xx,yy+dir*5);ctx.lineTo(xx-4,yy-dir*3);ctx.lineTo(xx+4,yy-dir*3);ctx.closePath();ctx.fillStyle=e.type==='high'?'#e4c47c':'#80c9f0';ctx.fill();}
+}
+if(TIDE_FEATURES){setupTide();setupTripTide();setupCatchTide();window.addEventListener('resize',()=>{if(activePage==='tide'){const s=tideSelection(),row=tideCache.get(s.key)?.rows.get(s.date);if(row)drawTide(row);}});}
+
 const navBottom=document.createElement('nav');navBottom.className='bottom-nav';navBottom.setAttribute('aria-label','メインメニュー');navBottom.innerHTML=[['home','HOME','home'],['forecast','予報','forecast'],['selector','エギ','egi'],['catch','記録','log'],['analysis','分析','analysis']].map(([id,label,g])=>'<button type="button" data-open="'+id+'">'+icon(g)+'<span>'+label+'</span></button>').join('');document.body.append(navBottom);
 const subnav=document.createElement('div');subnav.className='subnav';nav.after(subnav);subnav.hidden=true;
 autoButton.before(subnav); // subnav remains above condition button
 const priorShow=showPage;
-showPage=function(id){activePage=id;const dashboard=id==='home'||id==='forecast';priorShow(dashboard?'dashboard':id);autoButton.hidden=id!=='selector';const group=['selector','roulette','box'].includes(id)?'selector':['catch','trip'].includes(id)?'catch':id;navBottom.querySelectorAll('button').forEach(b=>{const active=b.dataset.open===group;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});const tabs=group==='selector'?[['selector','COLOR'],['roulette','ROULETTE'],['box','EGI BOX']]:group==='catch'?[['catch','CATCH LOG'],['trip','FISHING LOG']]:[];subnav.hidden=!tabs.length;subnav.innerHTML=tabs.map(([v,n])=>'<button class="'+(id===v?'active':'')+'" data-open="'+v+'">'+n+'</button>').join('');if(id==='selector'){applyAuto();renderCondition();}if(id==='settings')$('settings-region').value=prefs.region;if(dashboard){renderDashboard();refreshForecast();}window.scrollTo({top:0,behavior:'instant'});};
+showPage=function(id){const oldPage=activePage;if(id==='tide'&&!TIDE_FEATURES)id='forecast';activePage=id;const dashboard=id==='home'||id==='forecast';priorShow(dashboard?'dashboard':id);autoButton.hidden=id!=='selector';const group=['selector','roulette','box'].includes(id)?'selector':['catch','trip'].includes(id)?'catch':id==='tide'?'forecast':id;navBottom.querySelectorAll('button').forEach(b=>{const active=b.dataset.open===group;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});const tabs=group==='selector'?[['selector','COLOR'],['roulette','ROULETTE'],['box','EGI BOX']]:group==='catch'?[['catch','CATCH LOG'],['trip','FISHING LOG']]:group==='forecast'&&TIDE_FEATURES?[['forecast','予報'],['tide','潮汐表']]:[];subnav.hidden=!tabs.length;subnav.innerHTML=tabs.map(([v,n])=>'<button class="'+(id===v?'active':'')+'" data-open="'+v+'">'+n+'</button>').join('');if(id==='selector'){applyAuto();renderCondition();}if(id==='settings')$('settings-region').value=prefs.region;if(id==='tide'&&TIDE_FEATURES){const ret=$('tide-return');if(oldPage!=='tide'){ret.dataset.open=['catch','trip'].includes(oldPage)?oldPage:'forecast';ret.textContent=oldPage==='catch'?'CATCH LOGへ戻る':oldPage==='trip'?'FISHING LOGへ戻る':'予報画面へ戻る';}if(oldPage==='home'||oldPage==='forecast')tideSyncForecast(oldPage==='home'?tideCurrentDate():chosenDate);renderTide();}if(id==='trip'&&TIDE_FEATURES)syncTripTide();if(id==='catch'&&TIDE_FEATURES){syncCatchTide();refreshCatchTideHistory();}if(dashboard){renderDashboard();refreshForecast();}window.scrollTo({top:0,behavior:'instant'});};
 $('dashboard-settings').onclick=()=>showPage('settings');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)showPage(b.dataset.open);});
 function metrics(data){return '<div class="metrics">'+data.map(([l,v])=>'<div><small>'+esc(l)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>';}
@@ -282,8 +747,9 @@ function renderDashboard(){
  let h='<div class="fc-title"><h2 style="margin:0">九州 / 熊本県</h2><button data-open="settings">地域設定</button></div>';
  h+='<p class="note" style="margin:8px 0">データ：'+esc(fcState)+(loadedAt?' / '+esc(new Date(loadedAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',hour12:false})):'')+' <button type="button" data-fc="refresh" style="width:auto;margin:0 0 0 4px;padding:4px 8px;font-size:11px" '+(loading?'disabled':'')+'>更新</button></p>';
  h+=safetyAlerts(r,w,m);
- if(isHome){h+='<div class="weather-card"><small>TODAY’S WEATHER / '+esc(r.name)+'</small><div class="weather-main"><div class="wx-icon">'+weatherIcon(now.weather_code)+'</div><div class="temp">'+fmt(now.temperature_2m,'℃',0)+'</div><div class="wx-detail"><b>'+weatherName(now.weather_code)+'</b><br>最高 '+fmt(td.temperature_2m_max,'°',0)+' / 最低 '+fmt(td.temperature_2m_min,'°',0)+'<br>降水確率最大 '+fmt(td.precipitation_probability_max,'%',0)+'</div></div>'+metrics([['風速',fmt(now.wind_speed_10m,'m/s')],['湿度',fmt(now.relative_humidity_2m,'%',0)],['日の入り',td.sunset?.slice(11)||'—']])+'</div>';}
+ if(isHome){h+='<div class="weather-card"><small>TODAY’S WEATHER / '+esc(r.name)+'</small><div class="weather-main"><div class="wx-icon">'+weatherIcon(now.weather_code)+'</div><div class="temp">'+fmt(now.temperature_2m,'℃',0)+'</div><div class="wx-detail"><b>'+weatherName(now.weather_code)+'</b><br>最高 '+fmt(td.temperature_2m_max,'°',0)+' / 最低 '+fmt(td.temperature_2m_min,'°',0)+'<br>降水確率最大 '+fmt(td.precipitation_probability_max,'%',0)+'</div></div>'+metrics([['風速',fmt(now.wind_speed_10m,'m/s')],['湿度',fmt(now.relative_humidity_2m,'%',0)],['日の入り',td.sunset?.slice(11)||'—']])+(TIDE_FEATURES?tideHomeMarkup(r):'')+'</div>';}
  if(isHome){h+='<h2 style="margin-top:18px">QUICK ACCESS</h2><div class="quick-grid">'+[['selector','COLOR SELECTOR','カラー選択','egi'],['roulette','EGI ROULETTE','抽選','egi'],['box','EGI BOX','手持ちエギ','egi'],['catch','CATCH LOG','釣果登録','log'],['trip','FISHING LOG','釣行・現地調査','log'],['analysis','DATA ANALYSIS','分析','analysis']].map(([id,n,j,g])=>'<button data-open="'+id+'">'+icon(g)+'<span>'+n+'<small>'+j+'</small></span></button>').join('')+'</div>';}
+ if(TIDE_FEATURES)h+='<button type="button" data-open="tide" style="margin:0 0 14px;border-color:var(--blue)">TIDE BASIC / 潮汐表</button>';
  h+='<div class="fc-title"><h2 style="margin:0">EGING FORECAST</h2><small>参考スコア</small></div><div class="fc-tabs">'+[['map','MAP'],['list','LIST'],['weekly','WEEKLY']].map(([v,t])=>'<button data-mode="'+v+'" class="'+(fcMode===v?'active':'')+'">'+t+'</button>').join('')+'</div>';
  if(fcMode==='map'){
  h+='<div class="map-wrap">'+mapSVG+regions.map(a=>{const s=score(a.id,chosenDate,chosenHour),pw=at(wx[a.id],chosenDate,chosenHour),pm=at(marine[a.id],chosenDate,chosenHour);return '<button type="button" class="map-pin '+(a.id===r.id?'active':'')+'" data-region="'+a.id+'" style="left:'+a.x+'%;top:'+a.y+'%" aria-label="'+a.name+' '+(s?s+'/5':'未取得')+'"><div class="wind-pair">'+squid(s,s?16+s*4:18)+windArrow(pw)+mapMetrics(pw,pm)+'</div><span class="pin-name">'+a.name+' '+(s||'—')+'</span></button>';}).join('')+'</div><div class="legend">'+scoreColors.map((c,i)=>'<span>'+squid(i+1,12+i*3)+(i+1)+'</span>').join('')+'</div><small>地図は概略図。選択時刻：'+dateLabel+'。風速・波高は予報値（海況は参考値）。小・灰 1 → 大・赤 5。釣果確率・安全判定ではありません。</small>';
@@ -309,6 +775,11 @@ $('dashboard-content').addEventListener('change',e=>{if(e.target.id==='fc-region
 function onResume(){if(document.hidden)return;if(!dayPinned){chosenDate=today();chosenHour=new Date().getHours();}applyAuto();if(activePage==='home'||activePage==='forecast'){renderDashboard();refreshForecast();}}
 document.addEventListener('visibilitychange',onResume);window.addEventListener('pageshow',onResume);setInterval(onResume,60000);
 const finalRender=render;render=function(){finalRender();if(activePage==='home'||activePage==='forecast')renderDashboard();};
+if(TEST){
+ const tools=document.createElement('div');tools.className='notice';tools.innerHTML='<strong>TEST BUILD / テスト専用操作</strong><p>本番データは読み込みません。サンプルは架空の記録です。</p><button type="button" id="test-sample">サンプルデータ追加</button><button type="button" id="test-reset">テストデータのみ初期化</button><a href="./index.html" style="display:block;text-align:center;margin-top:12px;padding:12px;border:1px solid #e4c47c;border-radius:10px;color:#e4c47c;text-decoration:none">本番環境へ戻る</a>'; $('lab-settings').append(tools);
+ $('test-sample').onclick=()=>{if(locked)return alert('先にテストデータを初期化してください。');if(db.egis.some(e=>e.id==='test-sample-egi'))return alert('サンプル登録済みです。');const egi={id:'test-sample-egi',maker:'TEST',name:'サンプルエギ',color:'サンプル橙',family:'オレンジ',base:'金',size:'3.5',type:'ノーマル',memo:'架空のデータ'};const c={id:uid(),date:today(),field:'架空フィールド',time:'日中',water:'不明',memo:'テスト専用',egi:{...egi},count:2,weight:500,species:'アオリイカ'};const t={id:uid(),date:today(),field:'架空フィールド',egiId:egi.id,name:egi.name,count:2,purpose:'通常釣行'};if(commit({...db,egis:[...db.egis,egi],catches:[...db.catches,c],trips:[...(db.trips||[]),t]}))render();};
+ $('test-reset').onclick=()=>{if(!confirm('テスト専用の記録と地域設定を削除しますか？ 本番データは変更しません。'))return;try{localStorage.removeItem(KEY);localStorage.removeItem(forecastKey);localStorage.removeItem(tideRefKey);location.reload();}catch(e){alert('初期化できませんでした。');}};
+}
 resetEgi();resetCatch();render();applyAuto();showPage('home');
 
 
@@ -328,10 +799,4 @@ const grades={Watch:1,Warning:2,MajorWarning:3};let last=null,busy=false,tsAt=0;
 function parseTsunami(a){if(!Array.isArray(a))throw Error('format');if(!a.length)return null;const x=a[0];if(x.code!==552||typeof x.cancelled!=='boolean'||typeof x.issue?.time!=='string'||!Array.isArray(x.areas))throw Error('format');if(x.cancelled){if(x.areas.length)throw Error('format');return {cancelled:true,time:x.issue.time};}if(!x.areas.length||x.areas.some(y=>typeof y.name!=='string'||!grades[y.grade]))throw Error('format');return {cancelled:false,time:x.issue.time,areas:x.areas};}
 function paint(state){if(state!=='更新中')disasterState=state;const key=JSON.stringify([last,quakeKey,/失敗|未確認|未取得/.test(disasterState)]);if(key!==disasterKey){disasterKey=key;disasterSince=Date.now();disasterManual=null;}const active=last&&!last.cancelled;const areas=active?last.areas:[];const level=active?areas.reduce((a,b)=>grades[b.grade]>grades[a]?b.grade:a,'Watch'):'';panel.dataset.level=level;document.body.classList.toggle('tsunami-stop',!!active);title.textContent=active?({Watch:'津波注意報',Warning:'津波警報',MajorWarning:'大津波警報'}[level]+' / 国内発表情報・海岸から離れてください'):'地震・津波情報 / 公式情報を確認';msg.textContent=active?('対象予報区：'+areas.map(a=>a.name+'（'+({Watch:'注意報',Warning:'警報',MajorWarning:'大津波警報'}[a.grade])+'）').join('、')+'。対象地域の海岸付近では釣りを中止し、'+(level==='Watch'?'海から上がり海岸から離れてください。':'直ちに高台や津波避難ビルへ避難してください。')+'解除まで海岸に戻らないでください。'):last?.cancelled?'取得した最新の津波情報は解除報です。現在の安全を保証しません。':'現在の津波発表状況は公式情報で確認してください。';status.textContent=state+(tsAt?' / 津波情報取得：'+new Date(tsAt).toLocaleString('ja-JP'):'')+(last?' / 発表：'+last.time:'')+' / 全国表示（現在地との照合なし）';syncDisaster();}
 async function get(code){const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch('https://api.p2pquake.net/v2/history?codes='+code+'&limit=1',{cache:'no-store',signal:c.signal});if(!r.ok)throw Error('HTTP');return await r.json();}finally{clearTimeout(t);}}
-async function update(){if(busy||document.hidden)return;busy=true;refresh.disabled=true;paint('更新中');await Promise.all([get(552).then(a=>{const x=parseTsunami(a);if(x){last=x;tsAt=Date.now();paint('取得済み・公式情報も確認');}else paint('津波情報なし／現況未確認・公式情報を確認');}).catch(()=>paint('津波情報取得失敗・前回情報を保持／公式情報を確認')),get(551).then(a=>{const x=a?.[0];if(x?.code!==551||!x.earthquake)throw Error('format');const e=x.earthquake;const scale={10:'1',20:'2',30:'3',40:'4',45:'5弱',50:'5強',55:'6弱',60:'6強',70:'7'}[e.maxScale]||'不明';quakeKey=JSON.stringify([x.id,e.time,e.maxScale,e.hypocenter?.name]);quake.textContent='最新取得地震情報：'+(e.time||x.issue?.time||'時刻不明')+' / '+(e.hypocenter?.name||'震源不明')+' / 最大震度 '+scale+'。津波の有無は公式情報を確認。';}).catch(()=>{quakeKey='取得不可';quake.textContent='地震情報取得不可・公式情報を確認';})]);paint(disasterState);busy=false;refresh.disabled=false;}
-refresh.onclick=update;paint('未取得');update();setInterval(update,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});window.addEventListener('pageshow',update);
-})();
-</script>
-<button id="ul-top" type="button" aria-label="ページ上部へ戻る" hidden>↑</button><script>
-(()=>{const b=document.getElementById('ul-top');const sync=()=>{b.hidden=window.scrollY<400};window.addEventListener('scroll',sync,{passive:true});b.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));sync();})();
-</script></body></html>
+async function update()

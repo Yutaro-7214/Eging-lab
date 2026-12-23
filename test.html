@@ -129,6 +129,10 @@ footer{text-align:center;padding:12px}
 #ul-footer-top{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;margin:0 auto 12px;padding:10px 16px;color:var(--gold);border-color:var(--line)}
 #disaster-panel[data-collapsed="true"] .disaster-detail{display:none}
 #disaster-panel[data-collapsed="true"] #disaster-status{font-size:11px;overflow-wrap:anywhere}
+.bottom-nav [data-open="home"]{position:relative}
+body[data-tsunami-level="Watch"] .bottom-nav [data-open="home"]::after,body[data-tsunami-level="Warning"] .bottom-nav [data-open="home"]::after,body[data-tsunami-level="MajorWarning"] .bottom-nav [data-open="home"]::after{content:"";position:absolute;top:4px;right:15%;width:10px;height:10px;border:1px solid #112333;border-radius:50%;background:#ef4444}
+body[data-tsunami-level="Watch"] .bottom-nav [data-open="home"]::after{background:#f97316}
+#disaster-limited[hidden]{display:none!important}
 </style>
 </head>
 <body><main>
@@ -146,6 +150,7 @@ footer{text-align:center;padding:12px}
 <p class="note">海辺で強い揺れや長く続く揺れを感じたら、情報を待たず高い安全な場所へ避難してください。アプリ起動中のみ更新。緊急速報メールの代替ではありません。情報源：P2P地震情報（気象庁発表の二次配信）。</p>
 </div>
 </aside>
+<div id="disaster-limited" class="notice" hidden>一部の機能を一時停止中です。<button type="button" data-open="home">HOMEで確認</button></div>
 <section class="panel">
 <h2>01 / FIELD CONDITION</h2>
 <div id="condition-sync" class="note"></div>
@@ -167,7 +172,7 @@ footer{text-align:center;padding:12px}
 </main>
 <button id="ul-top" type="button" aria-label="ページ上部へ戻る" hidden>↑</button>
 <script>
-/* V1.4.2: independent navigation and disaster display, before the large app script. */
+/* V1.4.3: independent navigation and disaster display, before the large app script. */
 (()=>{
 'use strict';
 const top=document.getElementById('ul-top'),footerTop=document.getElementById('ul-footer-top');
@@ -206,7 +211,12 @@ function syncDisaster(){
  const active=!!(last&&!last.cancelled);
  const uncertain=/未取得|更新中|失敗|未確認/.test(tsState+' '+qState);
  const collapsed=!active&&(disasterManual??(!uncertain&&Date.now()-disasterSince>=60000));
- panel.hidden=(document.body.dataset.labPage||'home')!=='home'&&!active;
+ const page=document.body.dataset.labPage||'home';
+ panel.hidden=page!=='home';
+ document.body.dataset.tsunamiLevel=active?(panel.dataset.level||'Watch'):'';
+ document.getElementById('disaster-limited').hidden=!(active&&['forecast','selector','roulette'].includes(page));
+ const home=document.querySelector('.bottom-nav [data-open="home"]');
+ if(home){const label=active?'HOME / '+gradeName[panel.dataset.level]+'・詳細はホーム':'HOME';if(home.getAttribute('aria-label')!==label)home.setAttribute('aria-label',label);}
  panel.dataset.collapsed=String(collapsed);
  toggle.hidden=active;
  toggle.textContent=collapsed?'防災情報を表示':'確認済み・縮小';
@@ -281,7 +291,7 @@ function resetAll(){document.querySelectorAll("main > section:not(.lab-page) sel
 document.querySelectorAll("main > section:not(.lab-page) select").forEach(e=>e.addEventListener("change",update));update();
 </script>
 <script>
-/* EGING LAB V1.4.2 */
+/* EGING LAB V1.4.3 */
 (() => {
 'use strict';
 const TEST=location.pathname.split('/').pop().toLowerCase()==='test.html';
@@ -873,9 +883,9 @@ if(TEST){
  $('test-reset').onclick=()=>{if(!confirm('テスト専用の記録と地域設定を削除しますか？ 本番データは変更しません。'))return;try{localStorage.removeItem(KEY);localStorage.removeItem(forecastKey);localStorage.removeItem(tideRefKey);location.reload();}catch(e){alert('初期化できませんでした。');}};
 }
 resetEgi();resetCatch();render();applyAuto();showPage('home');
-header.querySelector('p').textContent=TEST?'VERSION / V1.4.2 TEST':'VERSION / V1.4.2';document.getElementById('boot-warning').hidden=true;
+header.querySelector('p').textContent=TEST?'VERSION / V1.4.3 TEST':'VERSION / V1.4.3';document.getElementById('boot-warning').hidden=true;
 
 })();
 </script>
 </body></html>
-<!-- EGING LAB V1.4.2 END -->
+<!-- EGING LAB V1.4.3 END -->

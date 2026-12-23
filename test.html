@@ -64,6 +64,28 @@ footer{text-align:center;padding:12px}
 .alert-toggle{width:auto;margin:6px 0 0;padding:5px 10px;font-size:12px}.safety-card[data-collapsed="true"] .alert-detail{display:none}#disaster-panel[data-collapsed="true"] .disaster-detail{display:none}#disaster-panel[data-collapsed="true"]{position:relative}#disaster-panel .alert-toggle{display:block}
 
 #ul-top{position:fixed;right:max(16px,calc((100vw - 600px)/2 + 16px));bottom:calc(78px + env(safe-area-inset-bottom));z-index:49;width:46px;height:46px;margin:0;padding:8px;border-radius:50%;background:#243b4e;color:var(--gold);box-shadow:0 2px 8px #0005} .ul-roadmap{margin-top:18px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#142332}.ul-roadmap summary{cursor:pointer;color:var(--gold);font-weight:bold}.ul-roadmap li{margin:8px 0;color:var(--muted)}
+/* TIDE BASIC (test only) */
+#lab-tide .fc-select input,#lab-tide .fc-select select{font-size:14px;padding:10px}
+#lab-tide .tide-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#lab-tide .tide-days button{font-size:13px;padding:8px 3px}
+#lab-tide .tide-empty{padding:26px 10px;border:1px dashed var(--line);border-radius:12px;text-align:center;background:#142332;color:var(--muted)}
+#lab-tide .tide-summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 14px;font-size:12px;color:var(--muted);margin-bottom:10px}
+#lab-tide .tide-summary b{color:#edf3f8}
+#lab-tide .tide-graph{padding:7px 2px;background:#142332;border:1px solid var(--line);border-radius:12px}
+#lab-tide canvas{display:block;width:100%;height:190px}
+#lab-tide .tide-key{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;font-size:11px;color:#84d9e5;margin:8px 0}
+#lab-tide .tide-key span:nth-child(2),#lab-tide .high span{color:var(--gold)}
+#lab-tide .tide-key span:nth-child(3),#lab-tide .low span{color:#80c9f0}
+#lab-tide .tide-events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#lab-tide .tide-event{background:#142332;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:3px}
+#lab-tide .tide-event b{font-size:22px;font-variant-numeric:tabular-nums}
+#lab-tide .tide-event strong{font-size:18px;font-weight:500}
+#lab-tide details{border-radius:10px;border:1px solid var(--line);padding:10px;margin:12px 0;background:#142332}
+#lab-tide summary{cursor:pointer;color:var(--blue);font-size:13px}
+#lab-tide .tide-hour-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:10px}
+#lab-tide .tide-hour-table div{display:flex;justify-content:space-between;gap:4px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12px}
+#lab-tide #tide-example{font-size:13px}
+#lab-tide input[type=file]{font-size:12px}
 </style>
 </head>
 <body><main>
@@ -133,7 +155,7 @@ const main=document.querySelector('main'),header=main.querySelector('header'),fo
 const night=[...main.querySelectorAll('section')].find(e=>e.querySelector('h2')?.textContent.includes('NIGHT CONDITION'));if(night&&!original.includes(night))original.push(night);
 const nav=document.createElement('nav');nav.className='lab-nav';nav.innerHTML=[['selector','COLOR SELECTOR'],['roulette','EGI ROULETTE'],['box','EGI BOX'],['catch','CATCH LOG'],['trip','FISHING LOG'],['analysis','DATA ANALYSIS'],['backup','BACKUP']].map(([id,n])=>`<button data-page="${id}">${n}</button>`).join('');header.after(nav);
 header.querySelector('div').innerHTML='<img src="./icon-192.png" alt="Eging Lab" width="76" height="76" style="border-radius:18px">';
-header.querySelector('p').textContent='VERSION / V1.3.5';
+header.querySelector('p').textContent=TEST?'VERSION / V1.3.6 TIDE TEST':'VERSION / V1.3.5';
 document.title=TEST?'EGING LAB / TEST BUILD':'EGING LAB';
 if(TEST){const badge=document.createElement('p');badge.textContent='TEST BUILD / テスト専用データ';badge.style.cssText='color:#ffc66d;background:#49351d;padding:4px 8px;border-radius:5px;font-weight:bold';header.querySelector('.header-info').append(badge);document.querySelector('link[rel=manifest]')?.remove();}
 for(const el of header.querySelectorAll('h1,h2')) el.textContent=el.textContent.replace(/YUTARO\s+/gi,'');
@@ -269,11 +291,121 @@ const mapSVG='<svg viewBox="0 0 340 345" preserveAspectRatio="none" role="img" a
 page('dashboard','<div id="dashboard-content"></div>');
 page('settings',`<h2>SETTINGS / 設定</h2><label>対象地方</label><select disabled><option>九州</option></select><label>都道府県</label><select disabled><option>熊本県</option></select><p class="note">現在対応：熊本県7エリア。地域ID・緯度経度で管理しているため、今後九州・全国へ追加可能です。</p><label>お気に入り地域</label><select id="settings-region">${regions.map(r=>'<option value="'+r.id+'">'+r.name+'</option>').join('')}</select><button data-open="backup">BACKUP / 保存・復元</button><h3>気象・海況データ</h3><p class="note"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。独自の加工・参考スコアを含みます。非商用利用向け。</p><p class="note">海況の値は近隣のモデル格子の参考値。港内・岸辺の実測ではありません。</p><p class="note"><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁の防災気象情報</a>　<a href="https://www6.kaiho.mlit.go.jp/keihou_chuihou.html" target="_blank" rel="noopener">海の安全情報</a></p>`);
 $('settings-region').onchange=()=>chooseRegion($('settings-region').value);$('settings-region').value=prefs.region;
+// TIDE BASIC: official astronomical tide tables, isolated from fishing log and safety logic.
+const tideStations={KU:'熊本',MS:'三角',HS:'本渡瀬戸',RH:'苓北',O5:'八代',O7:'水俣'};
+const tideYears=[2026,2027];
+const tideCurrentDate=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+const tideUrl=(code,year)=>(year===2026?'https://ds.data.jma.go.jp':'https://www.data.jma.go.jp')+'/kaiyou/data/db/tide/suisan/txt/'+year+'/'+code+'.txt';
+const tideCache=new Map();
+// Official dated subset for immediate test; no extrapolation outside these dates.
+const tideBundled={"KU/2026":" 72 19  7 41111201291364406407368304231169132135176242314371397381321232261223KU 83141220 939899999999999999 146  6142612899999999999999\n135 51 -3-12 29108206303381423420375303224157121128177250326385409386317261224KU 92642721 240999999999999999 240-14152011899999999999999\n221119 33-18-21 28114218318396434423369291208141110127184262340397414382261225KU1016436215241599999999999999 333-2616 911099999999999999\n306206103 20-24-16 41133239337409436413350267184124105133197278353403410261226KU11 2436223941399999999999999 422-27165410499999999999999\n368286186 89 15-16  5 71166268357414425388318235159112107146215293360398261227KU1142427232440299999999999999 5 7-16173610399999999999999\n393343260166 81 23  9 42114206298371409401352279202140108118164231301356261228KU1219411999999999999999999999 548  8181610799999999999999\n381365311234153 85 46 48 91162245322374391367312243177129113132179240299261229KU 0 7381125439199999999999999 627 42185711399999999999999\n341354333283217153104 82 96141206275332365364332277216162128121143186237261230KU 053354132936999999999999999 7 7 82194412099999999999999\n287319326306265213165132123142184238293333350339303252199155128125144181261231KU 14532714 635099999999999999 750123203912399999999999999","MS/2026":" 56 10  0 33100185269336370366328270206152122127167229293342361339280198261223MS 823373195836199999999999999 144 -2142211999999999999999\n112 37-11-18 21 97189280351385377334269200142112122169237305355370341276261224MS 918387205237099999999999999 239-21151511199999999999999\n188 98 22-25-26 21103201295365394378328259186128104122176248317365373338261225MS10 8394214237699999999999999 331-3216 510399999999999999\n265175 85 10-29-21 35122222313375394368310237166114 99128188262329369368261226MS1053394222937599999999999999 420-321650 9899999999999999\n324248159 73  7-21 -1 64154250332379382344281209143103101140204275335364261227MS1133386231436599999999999999 5 5-211732 9799999999999999\n352301225142 66 15  3 36105192279344372358311247180125 99110155218282330261228MS12 9372235734799999999999999 546  11812 9899999999999999\n347326273203131 71 37 41 82151230300345353327276215157116103122167225279261229MS1244355999999999999999999999 625 34185410399999999999999\n314321297249190133 89 71 86130192256308334328295246192144114109131172220261230MS 043322131933699999999999999 7 4 71194110899999999999999\n265292294272234188145117110129170222272307319305271224176137113111130166261231MS 135297135731999999999999999 746109203610999999999999999","HS/2026":" 50 11  5 37 99174245301330325292243191146122131169222272308317293240169261223HS 821332194831799999999999999 140  3141512199999999999999\n 95 32 -9-11 28 97179256315343334296242185137115128172229282318324295235261224HS 915344204232699999999999999 234-1515 811599999999999999\n160 82 17-21-18 29105190270327349334290232172125109129179239292325326291261225HS10 5350213233099999999999999 326-26155710899999999999999\n226148 71  7-25-12 42122208284335347323274214155114106135189249299327321261226HS1049348222032999999999999999 414-26164310499999999999999\n279212135 62  6-15  8 69150231298335335303250191137105108144200257301320261227HS113034023 532099999999999999 459-15172610299999999999999\n306260194123 59 16  9 43106182253305327314275222168123103115155208258294261228HS12 7327235030499999999999999 541  718 810299999999999999\n303283237178118 67 39 45 85146212269304310287246196149115105123162209251261229HS1241311999999999999999999999 620 37185110499999999999999\n277280258218169122 86 72 87127181234275294289262221177137111108127162202261230HS 037282131629599999999999999 7 0 72194010699999999999999\n237257258239207170135112108126162207247274282270241203162128108106123154261231HS 131260135328299999999999999 741107203510499999999999999","RH/2026":" -3-11 10 58124190242270272251212167130109110133174219253263247204142 72261223RH 736274185426399999999999999 048-12132810799999999999999\n 12-24-28  1 59133204257283281254209160121102107136183231264270248198129261224RH 826286194327199999999999999 138-30141910199999999999999\n 55 -4-36-35  2 68147218267289281248198148111 96106142193242271272244189261225RH 914290203327599999999999999 227-4015 7 9699999999999999\n116 44-12-38-29 14 84163230273287273234183135102 92109149202247270266234261226RH10 0287212127299999999999999 316-391553 9299999999999999\n177106 38 -9-27-12 37107180238271277256215165122 95 91113156206245262253261227RH1043278221026299999999999999 4 3-271639 9099999999999999\n219164 99 42  4 -5 17 67133196242264261235193148111 91 93118159203235246261228RH112326523 124699999999999999 448 -51726 8999999999999999\n235202153 99 54 28 27 52100157207239251241213174134104 90 95120157193218261229RH12 2251235622599999999999999 533 241814 8999999999999999\n225215187148107 74 58 63 89130175211232235221194158125100 89 96118148177261230RH1241236999999999999999999999 617 5719 8 8999999999999999\n198205198178150121 99 90 98121154187212224221205179147117 95 86 92110135261231RH 1 1205132022599999999999999 7 3 9020 8 8699999999999999","O5/2026":" 56 12  1 32 97179258322356352314259200151122128169229288330345323265187261223O5 824359195634599999999999999 147  0142112099999999999999\n107 38 -8-17 20 94184269337371362318257194141113124172237298342354326261261224O5 918372205035599999999999999 242-19151511299999999999999\n177 94 23-23-26 20101195284350379362311246181128105124179248309351357322261225O510 7379214036099999999999999 334-3116 410599999999999999\n251165 82 13-28-22 34120215301360377350293227163115101130191260319354352261226O51052378222835899999999999999 423-32164910099999999999999\n308234150 72  9-20 -1 63151241318363365326267202143105103142204270322348261227O51132369231234899999999999999 5 8-201732 9999999999999999\n335286213136 67 17  3 35104188268328355341295236176127101112156216274316261228O512 9355235633099999999999999 549  3181410099999999999999\n330310259194128 73 39 41 81148223287329337311263208156118104122166220268261229O51243338999999999999999999999 628 35185610499999999999999\n300305282237182130 90 72 85128187248295319313282236187144115109129168214261230O5 042307131932099999999999999 7 6 72194410899999999999999\n254278280260223182143116109128167217263295305292260217173135112109127161261231O5 134282135530599999999999999 747109203810899999999999999","O7/2026":" 44  5 -1 31 94169240296325320285236186143120129168222271305313289234162261223O7 821327194731499999999999999 141 -3141411999999999999999\n 89 26-14-17 22 93175251310338328289235180135113127172230281314320290229261224O7 914339204132299999999999999 235-2115 711399999999999999\n152 76 12-27-25 23100186265322345328283226168122106128179239290322322285261225O710 3345213232799999999999999 327-32155610699999999999999\n219140 64  1-33-20 36118204281331344317266207149108101132188248297324317261226O71047344221932699999999999999 415-341641 9999999999999999\n273204127 54 -3-25 -1 63145228295333331295241182129 97101141198255299317261227O7112733723 431899999999999999 5 0-251724 9499999999999999\n302253185114 50  5 -2 33100178250304325309266212157112 92107150205256292261228O712 4325234830299999999999999 541 -418 5 9299999999999999\n301278230169107 56 27 34 76140208266302307281236185137102 93114156206249261229O71238309999999999999999999999 620 251848 9399999999999999\n275277253210160111 75 61 76119175230272291284254211165125 99 97118156198261230O7 035280131329299999999999999 659 611936 9599999999999999\n234253253233199161126102 98117155201242270277264233194152118 97 96115147261231O7 128256135127899999999999999 741 972033 9499999999999999","KU/2027":"22526729530429226422619116615917420725029232133232028824319615512812113527 1 1KU 256304145833299999999999999 849159215012199999999999999\n16720824828029629427624721719318319121524928531132231328424219415112010927 1 2KU 42429716 33229999999999999910 518323 110999999999999999\n11914919123727730331029827223920819018920723927530632231729024519214210527 1 3KU 5523101717323999999999999991133187999999999999999999999\n 9010113418323828732033232028924820818217719523027431233232829624418212527 1 4KU 659332182033499999999999999 0 6 90124417699999999999999\n 85 70 8612818625030634335233429324319616616218623128332634833829823516427 1 5KU 750353191334899999999999999 059 70133816099999999999999\n102 63 54 7913220127233036436633628522617514715118624230134636334329021627 1 6KU 833369195836399999999999999 145 53142314499999999999999","MS/2027":"20824526927526123420116914814415919123227029530228825821617313611210712127 1 1MS 247275145030299999999999999 844143214710699999999999999\n152190227254267264246221194174166175199231263286293282254214170131104 9427 1 2MS 41726815552939999999999999910 01662258 9499999999999999\n105134174216252275279267243214188172173191221254281293286258215167122 8927 1 3MS 54628017 8294999999999999991127171999999999999999999999\n 77 8812016621726229130028725822218716516318121425428630229426221315710627 1 4MS 652300181130299999999999999 0 2 77123816199999999999999\n 70 58 7411417022928131231829926221717615115017421626330031530126120314027 1 5MS 74331919 331599999999999999 056 58133214799999999999999\n 85 50 44 6811918425030333132930025320115713514117622728031732730425318627 1 6MS 826334194832899999999999999 143 42141713399999999999999","HS/2027":"18921923824223120918215714013815318121524626526925623019415712510410011327 1 1HS 246242144426999999999999999 837137214410099999999999999\n140173204226237235221200179163158167188216241258262250225190152118 95 8827 1 2HS 419238154626299999999999999 9511582254 8899999999999999\n 99125159195226245249239219195175164167183209235255262252226189147109 8227 1 3HS 54724916562629999999999999911191632359 7299999999999999\n 72 83113154198235260267256232202175158158175204235259268257228185138 9527 1 4HS 6512671759268999999999999991231156999999999999999999999\n 66 56 7210815820925227828226623419716514614817120624326927726222617712327 1 5HS 741283185227799999999999999 053 56132514499999999999999\n 77 48 44 6711317122827129429126622618414913314217421625728228626321816127 1 6HS 823296193828799999999999999 140 4214 913399999999999999","RH/2027":"160179190189178160140124118124141164188206214210195171142113 92 81 84 9827 1 1RH 226191141221499999999999999 8 11182119 8199999999999999\n120145167183189185174159145138140150167186201208205191167137108 84 71 7127 1 2RH 4 7189151320999999999999999 9191382229 6999999999999999\n 84108137165187198199189174157146142148163181199208206192166133 99 72 5727 1 3RH 53320016222099999999999999910521422328 5599999999999999\n 57 73103138173199213213201180159142136141158181202214211194163124 85 5527 1 4RH 63021517212159999999999999912 2136999999999999999999999\n 40 45 68106149189217229224205177150131126136158187212223217193154108 6527 1 5RH 712229181022499999999999999 016 40125112599999999999999\n 36 26 39 72119168209234240227199165135118117135166200225233220186139 8727 1 6RH 747240185223399999999999999 056 26133111599999999999999","O5/2027":"20123525726225022519416614614215718822726228529027724820916813311010511827 1 1O5 247262144729199999999999999 843142214810499999999999999\n148184218244256253237213189170164173196227257277282271244205164127101 9227 1 2O5 419257155128399999999999999 9571642258 9299999999999999\n103131169209242264269257234207183170172190219249273283274246206160118 8827 1 3O5 54726917 3283999999999999991123169999999999999999999999\n 76 8611716221025228028827524821418316316218021324927829028124920315010327 1 4O5 65228818 529099999999999999 0 3 76123416099999999999999\n 70 58 7311116522227030030628725120917215015017521525828930128724819313527 1 5O5 743307185830199999999999999 058 58132914799999999999999\n 84 51 44 6711517824129131831628724219315413414217722627330531228924017727 1 6O5 826321194431399999999999999 145 43141313499999999999999","O7/2027":"183214232236224202175149133131145174209240259262249222186149116 96 9110527 1 1O7 243236144226399999999999999 8381302144 9199999999999999\n133166196219230228214194173157152160181209234251255244219184146112 88 8027 1 2O7 420230154725599999999999999 9551522256 8099999999999999\n 91117152187217237242233214191170159161177202227247254246221185143104 7627 1 3O7 55124217 0254999999999999991122158999999999999999999999\n 66 76105145189227252260251227198171154153169197227251260251223181134 9127 1 4O7 65626018 226099999999999999 0 1 66123415199999999999999\n 60 50 6410014920024327127626123019416114214316519923526126925622117211927 1 5O7 745277185526999999999999999 056 50132814099999999999999\n 73 43 37 6010516321926428728626122117914512913716720924827427825721315627 1 6O7 826290194027999999999999999 143 36141112899999999999999"};
+
+let tideMsg='',tideBusy=false,tideTask=0;
+function parseTideTable(raw,code,year){
+ const rows=new Map(),lines=String(raw).replace(/^\uFEFF/,'').split(/\r?\n/).filter(l=>l.trim()!=='');
+ if(!tideStations[code]||!tideYears.includes(year)||!lines.length||lines.length>366)throw Error('ファイル形式が違います');
+ const field=(s,min,max)=>{if(!/^-?\d+$/.test(s.trim()))throw Error('数値形式が違います');const n=Number(s.trim());if(n<min||n>max)throw Error('値の範囲が違います');return n;};
+ for(const l of lines){
+  if(l.length!==136||l.slice(78,80)!==code)throw Error('地点またはフォーマットが違います');
+  const y=2000+field(l.slice(72,74),0,99),m=field(l.slice(74,76),1,12),d=field(l.slice(76,78),1,31);
+  const date=[y,String(m).padStart(2,'0'),String(d).padStart(2,'0')].join('-');
+  if(y!==year||!dateValue(date)||rows.has(date))throw Error('年または日付が違います');
+  const hourly=Array.from({length:24},(_,i)=>field(l.slice(i*3,i*3+3),-99,998));
+  const events=[];
+  for(let i=0;i<8;i++){
+   const p=80+i*7,t=l.slice(p,p+4),v=l.slice(p+4,p+7);
+   if(t==='9999'&&v==='999')continue;
+   const hour=field(t.slice(0,2),0,23),minute=field(t.slice(2,4),0,59),height=field(v,-99,998);
+   events.push({type:i<4?'high':'low',hour,minute,height});
+  }
+  events.sort((a,b)=>a.hour*60+a.minute-b.hour*60-b.minute);
+  if(new Set(events.map(e=>e.hour*60+e.minute)).size!==events.length)throw Error('干満時刻が重複しています');
+  rows.set(date,{hourly,events});
+ }
+ return rows;
+}
+function setupTide(){
+ for(const [key,raw] of Object.entries(tideBundled)){const [code,year]=key.split('/');try{tideCache.set(key,{mode:'内蔵の公式データ（期間限定）',rows:parseTideTable(raw,code,Number(year))});}catch(e){console.warn('Tide bundled data invalid',key);}}
+ page('tide',`<div class="fc-title"><h2 style="margin:0">TIDE BASIC / 潮汐表</h2><small>TEST</small></div>
+ <p class="note">気象庁の天文潮位（予測値）・日本時間。テスト用に2026/12/23～2027/1/6の公式データを内蔵。</p>
+ <div class="fc-select"><div><label for="tide-station">潮位表掲載地点</label><select id="tide-station">${Object.entries(tideStations).map(([c,n])=>'<option value="'+c+'" '+(c==='MS'?'selected':'')+'>'+n+'</option>').join('')}</select></div><div><label for="tide-date">日付（JST）</label><input id="tide-date" type="date" min="2026-01-01" max="2027-12-31"></div></div>
+ <div class="tide-days"><button type="button" id="tide-prev" aria-label="前日">‹ 前日</button><button type="button" id="tide-today">今日</button><button type="button" id="tide-next" aria-label="翌日">翌日 ›</button></div>
+ <p class="note" id="tide-status" role="status"></p>
+ <div id="tide-view"></div>
+ <button type="button" id="tide-fetch">公式データを取得</button>
+ <details id="tide-manual"><summary>取得できない場合 / 公式ファイルを読み込む</summary>
+ <p class="note">選択した地点・年のテキストファイルを開き、端末に保存してから選択してください。</p>
+ <a id="tide-download" target="_blank" rel="noopener noreferrer">気象庁の公式TXTを開く</a>
+ <label for="tide-file">読み込むTXT</label><input id="tide-file" type="file" accept=".txt,text/plain">
+ <button type="button" id="tide-import">公式ファイルを読み込む</button>
+ </details>
+ <button type="button" id="tide-example">公式データの表示例（熊本・2027/1/1）</button>
+ <p class="note">掲載地点と実際の海岸・釣り場の潮位は異なります。潮位は地点ごとの潮位表基準面からの高さ（cm）。実測値・水深・安全判定ではありません。気象による変動も含まれません。<br>出典：<a id="tide-source" target="_blank" rel="noopener noreferrer">気象庁の潮位表</a>を加工して表示。</p>
+ <button type="button" data-open="forecast">予報画面へ戻る</button>`);
+ const current=tideCurrentDate();$('tide-date').value=current>='2026-01-01'&&current<='2027-12-31'?current:'2027-01-01';
+ const change=()=>{tideTask++;tideBusy=false;tideMsg='';$('tide-file').value='';renderTide();};
+ $('tide-date').onchange=change;$('tide-station').onchange=change;
+ function shift(n){const d=$('tide-date').value;if(!dateValue(d))return;const next=new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);if(next<'2026-01-01'||next>'2027-12-31')return;$('tide-date').value=next;change();}
+ $('tide-prev').onclick=()=>shift(-1);$('tide-next').onclick=()=>shift(1);
+ $('tide-today').onclick=()=>{const d=tideCurrentDate();if(d<'2026-01-01'||d>'2027-12-31')return;$('tide-date').value=d;change();};
+ $('tide-fetch').onclick=()=>loadTide(false);
+ $('tide-import').onclick=()=>loadTide(true);
+ $('tide-example').onclick=()=>{
+   change();$('tide-station').value='KU';$('tide-date').value='2027-01-01';
+   const key='KU/2027';
+   if(!tideCache.get(key)?.rows.has('2027-01-01'))tideCache.set(key,{mode:'内蔵の公式データ（期間限定）',rows:parseTideTable(tideBundled[key],'KU',2027)});
+   renderTide();
+ };
+}
+function tideSelection(){const code=$('tide-station').value,date=$('tide-date').value,year=Number(date.slice(0,4));return {code,date,year,key:code+'/'+year,valid:!!tideStations[code]&&!!dateValue(date)&&tideYears.includes(year)};}
+async function loadTide(manual){
+ const s=tideSelection();if(!s.valid||tideBusy)return;
+ const f=$('tide-file').files[0];if(manual&&(!f||f.size>100000)){tideMsg='公式のTXTファイル（100KB以下）を選択してください。';renderTide();return;}
+ const task=++tideTask;tideBusy=true;tideMsg=manual?'読み込み中…':'公式データ取得中…';renderTide();
+ const c=new AbortController(),timeout=setTimeout(()=>c.abort(),9000);
+ try{
+  let raw;if(manual){raw=await f.text();}else{const res=await fetch(tideUrl(s.code,s.year),{signal:c.signal,cache:'no-store',credentials:'omit'});if(!res.ok)throw Error('HTTP');raw=await res.text();if(raw.length>100000)throw Error('format');}
+  const rows=parseTideTable(raw,s.code,s.year);
+  if(task!==tideTask)return;
+  tideCache.set(s.key,{rows,mode:manual?'端末から読み込み':'気象庁から取得'});tideMsg='';
+ }catch(e){if(task!==tideTask)return;tideMsg=manual?'読み込み失敗：地点・年・ファイル形式を確認してください。':'自動取得できません。下の公式TXT読み込みをお試しください。';$('tide-manual').open=true;}
+ finally{clearTimeout(timeout);if(task===tideTask){tideBusy=false;renderTide();}}
+}
+function renderTide(){
+ const s=tideSelection(),entry=tideCache.get(s.key),row=s.valid?entry?.rows.get(s.date):null;
+ const url=s.valid?tideUrl(s.code,s.year):'https://ds.data.jma.go.jp/gmd/kaiyou/db/tide/suisan/';
+ $('tide-download').href=url;$('tide-source').href=url;$('tide-fetch').disabled=!s.valid||tideBusy;$('tide-import').disabled=!s.valid||tideBusy;
+ $('tide-prev').disabled=!s.valid||s.date==='2026-01-01';$('tide-next').disabled=!s.valid||s.date==='2027-12-31';
+ $('tide-today').disabled=tideCurrentDate()<'2026-01-01'||tideCurrentDate()>'2027-12-31';
+ $('tide-status').textContent=(tideMsg?tideMsg+' / ':'')+(row?entry.mode+'・天文潮位':'未表示：選択日のデータが未取得')+(entry?'（'+entry.rows.size+'日分）':'');
+ const root=$('tide-view');
+ if(!s.valid){root.textContent='2026年または2027年の日付を選択してください。';return;}
+ if(!row){root.innerHTML='<div class="tide-empty">潮位データはまだありません。<br><small>公式データを取得するか、表示例で確認できます。</small></div>';return;}
+ const age=moonAge(s.date,12),phase=['新月','三日月','上弦','満月前','満月','満月後','下弦','新月前'][Math.round(age/29.530588*8)%8];
+ const events=row.events;
+ root.innerHTML='<h3>'+esc(tideStations[s.code])+' / '+s.date.replaceAll('-','/')+'</h3><div class="tide-summary"><span>月齢（正午・概算） <b>'+age.toFixed(1)+'</b></span><span>月の状態（概算） <b>'+phase+'付近</b></span></div><div class="tide-graph"><canvas id="tide-canvas" aria-label="毎時の予測潮位グラフ" role="img"></canvas></div><div class="tide-key"><span>● 毎時潮位</span><span>▲ 満潮</span><span>▼ 干潮</span></div><div class="tide-events">'+(events.length?events.map(e=>'<div class="tide-event '+e.type+'"><span>'+(e.type==='high'?'▲ 満潮':'▼ 干潮')+'</span><b>'+String(e.hour).padStart(2,'0')+':'+String(e.minute).padStart(2,'0')+'</b><strong>'+e.height+' <small>cm</small></strong></div>').join(''):'<p class="note">この日に予測された満潮・干潮はありません。</p>')+'</div><details><summary>毎時の潮位（24時間）</summary><div class="tide-hour-table">'+row.hourly.map((v,i)=>'<div><span>'+String(i).padStart(2,'0')+':00</span><b>'+v+' cm</b></div>').join('')+'</div></details>';
+ drawTide(row);
+}
+function drawTide(row){
+ const canvas=$('tide-canvas');if(!canvas)return;const w=Math.max(240,canvas.clientWidth||300),h=190,dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ const ctx=canvas.getContext('2d');if(!ctx)return;ctx.scale(dpr,dpr);ctx.font='11px Arial,sans-serif';
+ const all=[...row.hourly,...row.events.map(e=>e.height)],min=Math.floor(Math.min(...all)/50)*50,max=Math.max(min+50,Math.ceil(Math.max(...all)/50)*50);
+ const left=40,right=w-15,top=12,bottom=h-28,x=t=>left+(right-left)*t/24,y=v=>bottom-(bottom-top)*(v-min)/(max-min);
+ ctx.fillStyle='#a6bccd';ctx.textAlign='right';ctx.textBaseline='middle';
+ for(let i=0;i<=4;i++){const v=min+(max-min)*i/4,yy=y(v);ctx.strokeStyle='#30475b';ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();ctx.fillText(Math.round(v),left-6,yy);}
+ ctx.textAlign='center';ctx.textBaseline='top';for(const hr of [0,6,12,18,24])ctx.fillText(hr+'時',x(hr),bottom+7);
+ ctx.fillStyle='#9ac5da';ctx.textAlign='left';ctx.fillText('cm',3,0);
+ ctx.beginPath();row.hourly.forEach((v,i)=>i===0?ctx.moveTo(x(i),y(v)):ctx.lineTo(x(i),y(v)));ctx.strokeStyle='#84d9e5';ctx.lineWidth=2;ctx.stroke();
+ row.hourly.forEach((v,i)=>{ctx.beginPath();ctx.arc(x(i),y(v),1.7,0,Math.PI*2);ctx.fillStyle='#84d9e5';ctx.fill();});
+ for(const e of row.events){const xx=x(e.hour+e.minute/60),yy=y(e.height),dir=e.type==='high'?-1:1;ctx.beginPath();ctx.moveTo(xx,yy+dir*5);ctx.lineTo(xx-4,yy-dir*3);ctx.lineTo(xx+4,yy-dir*3);ctx.closePath();ctx.fillStyle=e.type==='high'?'#e4c47c':'#80c9f0';ctx.fill();}
+}
+if(TEST){setupTide();window.addEventListener('resize',()=>{if(activePage==='tide'){const s=tideSelection(),row=tideCache.get(s.key)?.rows.get(s.date);if(row)drawTide(row);}});}
+
 const navBottom=document.createElement('nav');navBottom.className='bottom-nav';navBottom.setAttribute('aria-label','メインメニュー');navBottom.innerHTML=[['home','HOME','home'],['forecast','予報','forecast'],['selector','エギ','egi'],['catch','記録','log'],['analysis','分析','analysis']].map(([id,label,g])=>'<button type="button" data-open="'+id+'">'+icon(g)+'<span>'+label+'</span></button>').join('');document.body.append(navBottom);
 const subnav=document.createElement('div');subnav.className='subnav';nav.after(subnav);subnav.hidden=true;
 autoButton.before(subnav); // subnav remains above condition button
 const priorShow=showPage;
-showPage=function(id){activePage=id;const dashboard=id==='home'||id==='forecast';priorShow(dashboard?'dashboard':id);autoButton.hidden=id!=='selector';const group=['selector','roulette','box'].includes(id)?'selector':['catch','trip'].includes(id)?'catch':id;navBottom.querySelectorAll('button').forEach(b=>{const active=b.dataset.open===group;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});const tabs=group==='selector'?[['selector','COLOR'],['roulette','ROULETTE'],['box','EGI BOX']]:group==='catch'?[['catch','CATCH LOG'],['trip','FISHING LOG']]:[];subnav.hidden=!tabs.length;subnav.innerHTML=tabs.map(([v,n])=>'<button class="'+(id===v?'active':'')+'" data-open="'+v+'">'+n+'</button>').join('');if(id==='selector'){applyAuto();renderCondition();}if(id==='settings')$('settings-region').value=prefs.region;if(dashboard){renderDashboard();refreshForecast();}window.scrollTo({top:0,behavior:'instant'});};
+showPage=function(id){if(id==='tide'&&!TEST)id='forecast';activePage=id;const dashboard=id==='home'||id==='forecast';priorShow(dashboard?'dashboard':id);autoButton.hidden=id!=='selector';const group=['selector','roulette','box'].includes(id)?'selector':['catch','trip'].includes(id)?'catch':id==='tide'?'forecast':id;navBottom.querySelectorAll('button').forEach(b=>{const active=b.dataset.open===group;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});const tabs=group==='selector'?[['selector','COLOR'],['roulette','ROULETTE'],['box','EGI BOX']]:group==='catch'?[['catch','CATCH LOG'],['trip','FISHING LOG']]:group==='forecast'&&TEST?[['forecast','予報'],['tide','潮汐表']]:[];subnav.hidden=!tabs.length;subnav.innerHTML=tabs.map(([v,n])=>'<button class="'+(id===v?'active':'')+'" data-open="'+v+'">'+n+'</button>').join('');if(id==='selector'){applyAuto();renderCondition();}if(id==='settings')$('settings-region').value=prefs.region;if(id==='tide'&&TEST)renderTide();if(dashboard){renderDashboard();refreshForecast();}window.scrollTo({top:0,behavior:'instant'});};
 $('dashboard-settings').onclick=()=>showPage('settings');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)showPage(b.dataset.open);});
 function metrics(data){return '<div class="metrics">'+data.map(([l,v])=>'<div><small>'+esc(l)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>';}
@@ -286,6 +418,7 @@ function renderDashboard(){
  h+=safetyAlerts(r,w,m);
  if(isHome){h+='<div class="weather-card"><small>TODAY’S WEATHER / '+esc(r.name)+'</small><div class="weather-main"><div class="wx-icon">'+weatherIcon(now.weather_code)+'</div><div class="temp">'+fmt(now.temperature_2m,'℃',0)+'</div><div class="wx-detail"><b>'+weatherName(now.weather_code)+'</b><br>最高 '+fmt(td.temperature_2m_max,'°',0)+' / 最低 '+fmt(td.temperature_2m_min,'°',0)+'<br>降水確率最大 '+fmt(td.precipitation_probability_max,'%',0)+'</div></div>'+metrics([['風速',fmt(now.wind_speed_10m,'m/s')],['湿度',fmt(now.relative_humidity_2m,'%',0)],['日の入り',td.sunset?.slice(11)||'—']])+'</div>';}
  if(isHome){h+='<h2 style="margin-top:18px">QUICK ACCESS</h2><div class="quick-grid">'+[['selector','COLOR SELECTOR','カラー選択','egi'],['roulette','EGI ROULETTE','抽選','egi'],['box','EGI BOX','手持ちエギ','egi'],['catch','CATCH LOG','釣果登録','log'],['trip','FISHING LOG','釣行・現地調査','log'],['analysis','DATA ANALYSIS','分析','analysis']].map(([id,n,j,g])=>'<button data-open="'+id+'">'+icon(g)+'<span>'+n+'<small>'+j+'</small></span></button>').join('')+'</div>';}
+ if(TEST)h+='<button type="button" data-open="tide" style="margin:0 0 14px;border-color:var(--blue)">TIDE BASIC / 潮汐表</button>';
  h+='<div class="fc-title"><h2 style="margin:0">EGING FORECAST</h2><small>参考スコア</small></div><div class="fc-tabs">'+[['map','MAP'],['list','LIST'],['weekly','WEEKLY']].map(([v,t])=>'<button data-mode="'+v+'" class="'+(fcMode===v?'active':'')+'">'+t+'</button>').join('')+'</div>';
  if(fcMode==='map'){
  h+='<div class="map-wrap">'+mapSVG+regions.map(a=>{const s=score(a.id,chosenDate,chosenHour),pw=at(wx[a.id],chosenDate,chosenHour),pm=at(marine[a.id],chosenDate,chosenHour);return '<button type="button" class="map-pin '+(a.id===r.id?'active':'')+'" data-region="'+a.id+'" style="left:'+a.x+'%;top:'+a.y+'%" aria-label="'+a.name+' '+(s?s+'/5':'未取得')+'"><div class="wind-pair">'+squid(s,s?16+s*4:18)+windArrow(pw)+mapMetrics(pw,pm)+'</div><span class="pin-name">'+a.name+' '+(s||'—')+'</span></button>';}).join('')+'</div><div class="legend">'+scoreColors.map((c,i)=>'<span>'+squid(i+1,12+i*3)+(i+1)+'</span>').join('')+'</div><small>地図は概略図。選択時刻：'+dateLabel+'。風速・波高は予報値（海況は参考値）。小・灰 1 → 大・赤 5。釣果確率・安全判定ではありません。</small>';

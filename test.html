@@ -42,7 +42,7 @@ textarea{min-height:90px;resize:vertical}
 .lab-bar{height:9px;background:#101c29;border-radius:8px;overflow:hidden;margin:7px 0 16px}.lab-bar-fill{height:100%;border-radius:8px}.lab-empty{color:#92a9bd;text-align:center;padding:20px 0;font-size:14px}.lab-stat{text-align:center;padding:15px;background:#142332;border-radius:12px}.lab-stat strong{display:block;font-size:28px;color:var(--blue);margin-top:8px}
 .wheel{position:relative;width:100%;max-width:330px;aspect-ratio:1;margin:20px auto;border-radius:50%}.center{position:absolute;inset:25%;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.center strong{font-size:25px;margin:10px 0}.result{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.swatch{width:42px;height:42px;border-radius:10px;flex-shrink:0}.detail{padding:12px;margin-top:12px;background:#142332;border-radius:10px;line-height:1.8;font-size:14px}
 footer{text-align:center;padding:12px}
-.bottom-nav{position:fixed;z-index:50;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,600px);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#112333;border-top:1px solid #385367;box-shadow:0 -4px 22px #0004}
+.bottom-nav{position:fixed;z-index:50;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,600px);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#112333;border-top:1px solid #385367;box-shadow:0 -4px 22px #0004}
 .bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:0;padding:7px 2px;background:transparent;border:0;color:var(--muted);font-size:11px}.bottom-nav .active{color:var(--gold);background:#273b49}.bottom-nav svg{width:23px;height:23px}.subnav{display:flex;gap:6px;margin-bottom:13px}.subnav button{flex:1;margin:0;font-size:12px;padding:9px 3px}.subnav button.active,.fc-tabs button.active{border-color:var(--gold);color:var(--gold);background:#304658}
 .fc-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.fc-title button{width:auto;margin:0;font-size:12px;padding:7px 10px}.weather-card{padding:15px;border-radius:14px;background:#223d50;margin-bottom:14px}.weather-main{display:flex;align-items:center;gap:13px}.weather-main .wx-icon{font-size:45px;line-height:1}.weather-main .temp{font-size:40px;line-height:1.1;font-weight:700;letter-spacing:-2px}.weather-main .wx-detail{margin-left:auto;text-align:right;font-size:13px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.metrics>div{background:#142737;border-radius:8px;padding:9px 6px;text-align:center;min-width:0}.metrics b{display:block;font-size:15px;overflow-wrap:anywhere}.metrics small{font-size:10px}
 .fc-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}.fc-tabs button{font-size:12px;padding:9px 4px;margin:0}
@@ -146,10 +146,17 @@ footer{text-align:center;padding:12px}
 #ul-footer-top{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;margin:0 auto 12px;padding:10px 16px;color:var(--gold);border-color:var(--line)}
 #disaster-panel[data-collapsed="true"] .disaster-detail{display:none}
 #disaster-panel[data-collapsed="true"] #disaster-status{font-size:11px;overflow-wrap:anywhere}
-.bottom-nav [data-open="home"]{position:relative}
-body[data-tsunami-level="Watch"] .bottom-nav [data-open="home"]::after,body[data-tsunami-level="Warning"] .bottom-nav [data-open="home"]::after,body[data-tsunami-level="MajorWarning"] .bottom-nav [data-open="home"]::after{content:"";position:absolute;top:4px;right:15%;width:10px;height:10px;border:1px solid #112333;border-radius:50%;background:#ef4444}
-body[data-tsunami-level="Watch"] .bottom-nav [data-open="home"]::after{background:#f97316}
+.bottom-nav [data-open="forecast"]{position:relative}
+body[data-tsunami-level="Watch"] .bottom-nav [data-open="forecast"]::after,body[data-tsunami-level="Warning"] .bottom-nav [data-open="forecast"]::after,body[data-tsunami-level="MajorWarning"] .bottom-nav [data-open="forecast"]::after{content:"";position:absolute;top:4px;right:15%;width:10px;height:10px;border:1px solid #112333;border-radius:50%;background:#ef4444}
+body[data-tsunami-level="Watch"] .bottom-nav [data-open="forecast"]::after{background:#f97316}
 #disaster-limited[hidden]{display:none!important}
+/* The single forecast entry point owns the warning; no self-link is needed. */
+body[data-lab-page="forecast"] #disaster-limited button{display:none}
+.forecast-quick{border:1px solid var(--line);border-radius:12px;background:#142332;margin:0 0 14px;padding:10px 12px}
+.forecast-quick summary{cursor:pointer;color:var(--blue);font-size:13px;font-weight:600}
+.forecast-quick[open] summary{margin-bottom:10px}
+.forecast-quick .quick-grid button{min-height:48px;font-size:12px;min-width:0}
+.forecast-quick .quick-grid button span{min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body><main>
@@ -167,7 +174,7 @@ body[data-tsunami-level="Watch"] .bottom-nav [data-open="home"]::after{backgroun
 <p class="note">海辺で強い揺れや長く続く揺れを感じたら、情報を待たず高い安全な場所へ避難してください。アプリ起動中のみ更新。緊急速報メールの代替ではありません。情報源：P2P地震情報（気象庁発表の二次配信）。</p>
 </div>
 </aside>
-<div id="disaster-limited" class="notice" hidden>一部の機能を一時停止中です。<button type="button" data-open="home">HOMEで確認</button></div>
+<div id="disaster-limited" class="notice" hidden>一部の機能を一時停止中です。<button type="button" data-open="forecast">予報で確認</button></div>
 <section class="panel">
 <h2>01 / FIELD CONDITION</h2>
 <div id="condition-sync" class="note"></div>
@@ -189,7 +196,7 @@ body[data-tsunami-level="Watch"] .bottom-nav [data-open="home"]::after{backgroun
 </main>
 <button id="ul-top" type="button" aria-label="ページ上部へ戻る" hidden>↑</button>
 <script>
-/* V1.4.5: independent navigation and disaster display, before the large app script. */
+/* V1.4.6: independent navigation and disaster display, before the large app script. */
 (()=>{
 'use strict';
 const top=document.getElementById('ul-top'),footerTop=document.getElementById('ul-footer-top');
@@ -228,12 +235,12 @@ function syncDisaster(){
  const active=!!(last&&!last.cancelled);
  const uncertain=/未取得|更新中|失敗|未確認/.test(tsState+' '+qState);
  const collapsed=!active&&(disasterManual??(!uncertain&&Date.now()-disasterSince>=60000));
- const page=document.body.dataset.labPage||'home';
- panel.hidden=page!=='home';
+ const page=document.body.dataset.labPage||'forecast';
+ panel.hidden=page!=='forecast';
  document.body.dataset.tsunamiLevel=active?(panel.dataset.level||'Watch'):'';
  document.getElementById('disaster-limited').hidden=!(active&&['forecast','selector','roulette'].includes(page));
- const home=document.querySelector('.bottom-nav [data-open="home"]');
- if(home){const label=active?'HOME / '+gradeName[panel.dataset.level]+'・詳細はホーム':'HOME';if(home.getAttribute('aria-label')!==label)home.setAttribute('aria-label',label);}
+ const forecastButton=document.querySelector('.bottom-nav [data-open="forecast"]');
+ if(forecastButton){const label=active?'予報 / '+gradeName[panel.dataset.level]+'・詳細は予報':'予報';if(forecastButton.getAttribute('aria-label')!==label)forecastButton.setAttribute('aria-label',label);}
  panel.dataset.collapsed=String(collapsed);
  toggle.hidden=active;
  toggle.textContent=collapsed?'防災情報を表示':'確認済み・縮小';
@@ -308,7 +315,7 @@ function resetAll(){document.querySelectorAll("main > section:not(.lab-page) sel
 document.querySelectorAll("main > section:not(.lab-page) select").forEach(e=>e.addEventListener("change",update));update();
 </script>
 <script>
-/* EGING LAB V1.4.5 */
+/* EGING LAB V1.4.6 */
 (() => {
 'use strict';
 const TEST=location.pathname.split('/').pop().toLowerCase()==='test.html';
@@ -409,7 +416,7 @@ const regions=[
  {id:'minamata',name:'水俣',pref:'熊本県',district:'九州',lat:32.21,lon:130.40,seaLat:32.22,seaLon:130.34,x:59,y:87}
 ];
 const forecastKey=TEST?'eging-lab-test-forecast-v130':'eging-lab-forecast-v130';
-let prefs={region:'ryugatake'},wx={},marine={},loadedAt=0,fcState='未取得',marineState='未取得',loading=false,lastAttempt=0,activePage='home',fcMode='map',chosenDate=today(),chosenHour=new Date().getHours(),dayPinned=false,conditionMode='auto',manualFields=new Set(),linkedLabel='';
+let prefs={region:'ryugatake'},wx={},marine={},loadedAt=0,fcState='未取得',marineState='未取得',loading=false,lastAttempt=0,activePage='forecast',fcMode='map',chosenDate=today(),chosenHour=new Date().getHours(),dayPinned=false,conditionMode='auto',manualFields=new Set(),linkedLabel='';
 try{const p=JSON.parse(localStorage.getItem(forecastKey)||'null');if(p&&regions.some(r=>r.id===p.region))prefs.region=p.region;}catch(e){}
 const region=()=>regions.find(r=>r.id===prefs.region)||regions[3];
 const num=v=>typeof v==='number'&&Number.isFinite(v);
@@ -820,7 +827,7 @@ async function loadTide(manual){
   if(task!==tideTask)return;
   tideCache.set(s.key,{rows,mode:manual?'端末から読み込み':'気象庁から取得'});tideMsg='';
  }catch(e){if(task!==tideTask)return;tideMsg=manual?'読み込み失敗：地点・年・ファイル形式を確認してください。':'自動取得できません。下の公式TXT読み込みをお試しください。';$('tide-manual').open=true;}
- finally{clearTimeout(timeout);if(task===tideTask){tideBusy=false;renderTide();syncTripTide();syncCatchTide();if(activePage==='home'||activePage==='forecast')renderDashboard();}}
+ finally{clearTimeout(timeout);if(task===tideTask){tideBusy=false;renderTide();syncTripTide();syncCatchTide();if(activePage==='forecast')renderDashboard();}}
 }
 function renderTide(){
  const s=tideSelection(),entry=tideCache.get(s.key),row=s.valid?entry?.rows.get(s.date):null;
@@ -919,30 +926,30 @@ function drawForecastTide(model){
 function openForecastTide(){
  const date=chosenDate;
  showPage('tide');
- // The HOME shortcut normally opens today's tide; this link must preserve the selected forecast day.
+ // Preserve the selected forecast day and station when opening the tide details.
  tideSyncForecast(date);renderTide();
 }
 
-if(TIDE_FEATURES){setupTide();setupTripTide();setupCatchTide();window.addEventListener('resize',()=>{refreshTideClock();if(activePage==='home'||activePage==='forecast'){drawForecastTide(forecastTideModel(prefs.region,chosenDate,chosenHour));}});}
-const navBottom=document.createElement('nav');navBottom.className='bottom-nav';navBottom.setAttribute('aria-label','メインメニュー');navBottom.innerHTML=[['home','HOME','home'],['forecast','予報','forecast'],['selector','エギ','egi'],['catch','記録','log'],['analysis','分析','analysis']].map(([id,label,g])=>'<button type="button" data-open="'+id+'">'+icon(g)+'<span>'+label+'</span></button>').join('');document.body.append(navBottom);
+if(TIDE_FEATURES){setupTide();setupTripTide();setupCatchTide();window.addEventListener('resize',()=>{refreshTideClock();if(activePage==='forecast'){drawForecastTide(forecastTideModel(prefs.region,chosenDate,chosenHour));}});}
+const navBottom=document.createElement('nav');navBottom.className='bottom-nav';navBottom.setAttribute('aria-label','メインメニュー');navBottom.innerHTML=[['forecast','予報','forecast'],['selector','エギ','egi'],['catch','記録','log'],['analysis','分析','analysis']].map(([id,label,g])=>'<button type="button" data-open="'+id+'">'+icon(g)+'<span>'+label+'</span></button>').join('');document.body.append(navBottom);
 const subnav=document.createElement('div');subnav.className='subnav';nav.after(subnav);subnav.hidden=true;
 autoButton.before(subnav); // subnav remains above condition button
 const priorShow=showPage;
-showPage=function(id){const oldPage=activePage;if(id==='tide'&&!TIDE_FEATURES)id='forecast';activePage=id;document.body.dataset.labPage=id;document.dispatchEvent(new Event('eging-page-change'));const dashboard=id==='home'||id==='forecast';priorShow(dashboard?'dashboard':id);autoButton.hidden=id!=='selector';const group=['selector','roulette','box'].includes(id)?'selector':['catch','trip'].includes(id)?'catch':id==='tide'?'forecast':id;navBottom.querySelectorAll('button').forEach(b=>{const active=b.dataset.open===group;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});const tabs=group==='selector'?[['selector','COLOR'],['roulette','ROULETTE'],['box','EGI BOX']]:group==='catch'?[['catch','CATCH LOG'],['trip','FISHING LOG']]:group==='forecast'&&TIDE_FEATURES?[['forecast','予報'],['tide','潮汐表']]:[];subnav.hidden=!tabs.length;subnav.innerHTML=tabs.map(([v,n])=>'<button class="'+(id===v?'active':'')+'" data-open="'+v+'">'+n+'</button>').join('');if(id==='selector'){applyAuto();renderCondition();}if(id==='settings')$('settings-region').value=prefs.region;if(id==='tide'&&TIDE_FEATURES){const ret=$('tide-return');if(oldPage!=='tide'){ret.dataset.open=['catch','trip'].includes(oldPage)?oldPage:'forecast';ret.textContent=oldPage==='catch'?'CATCH LOGへ戻る':oldPage==='trip'?'FISHING LOGへ戻る':'予報画面へ戻る';}if(oldPage==='home'||oldPage==='forecast')tideSyncForecast(oldPage==='home'?tideCurrentDate():chosenDate);renderTide();}if(id==='trip'&&TIDE_FEATURES)syncTripTide();if(id==='catch'&&TIDE_FEATURES){syncCatchTide();refreshCatchTideHistory();}if(dashboard){renderDashboard();refreshForecast();}window.scrollTo({top:0,behavior:'instant'});};
+showPage=function(id){const oldPage=activePage;if(id==='tide'&&!TIDE_FEATURES)id='forecast';activePage=id;document.body.dataset.labPage=id;document.dispatchEvent(new Event('eging-page-change'));const dashboard=id==='forecast';priorShow(dashboard?'dashboard':id);autoButton.hidden=id!=='selector';const group=['selector','roulette','box'].includes(id)?'selector':['catch','trip'].includes(id)?'catch':id==='tide'?'forecast':id;navBottom.querySelectorAll('button').forEach(b=>{const active=b.dataset.open===group;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});const tabs=group==='selector'?[['selector','COLOR'],['roulette','ROULETTE'],['box','EGI BOX']]:group==='catch'?[['catch','CATCH LOG'],['trip','FISHING LOG']]:group==='forecast'&&TIDE_FEATURES?[['forecast','予報'],['tide','潮汐表']]:[];subnav.hidden=!tabs.length;subnav.innerHTML=tabs.map(([v,n])=>'<button class="'+(id===v?'active':'')+'" data-open="'+v+'">'+n+'</button>').join('');if(id==='selector'){applyAuto();renderCondition();}if(id==='settings')$('settings-region').value=prefs.region;if(id==='tide'&&TIDE_FEATURES){const ret=$('tide-return');if(oldPage!=='tide'){ret.dataset.open=['catch','trip'].includes(oldPage)?oldPage:'forecast';ret.textContent=oldPage==='catch'?'CATCH LOGへ戻る':oldPage==='trip'?'FISHING LOGへ戻る':'予報画面へ戻る';}if(oldPage==='forecast')tideSyncForecast(chosenDate);renderTide();}if(id==='trip'&&TIDE_FEATURES)syncTripTide();if(id==='catch'&&TIDE_FEATURES){syncCatchTide();refreshCatchTideHistory();}if(dashboard){renderDashboard();refreshForecast();}window.scrollTo({top:0,behavior:'instant'});};
 $('dashboard-settings').onclick=()=>showPage('settings');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)showPage(b.dataset.open);});
 function metrics(data){return '<div class="metrics">'+data.map(([l,v])=>'<div><small>'+esc(l)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>';}
 function mapMetrics(w,m){const value=(v,u)=>num(v)&&v>=0?v.toFixed(1)+u:'--'+u;return '<div class="pin-metrics"><span>'+value(w.wind_speed_10m,'m/s')+'</span><span class="pin-wave"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4Q3 1 5 4T9 4T13 4M1 9Q3 6 5 9T9 9T13 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'+value(m.wave_height,'m')+'</span></div>';}
 function renderDashboard(){
  const root=$('dashboard-content');if(!root)return;const r=region(),allDates=dates(),validDay=allDates.includes(chosenDate);if(!validDay){chosenDate=allDates[0];chosenHour=0;}
- const d=daily(wx[r.id],chosenDate),w=at(wx[r.id],chosenDate,chosenHour),m=at(marine[r.id],chosenDate,chosenHour),now=wx[r.id]?.current||{},td=daily(wx[r.id],today()),level=score(r.id,chosenDate,chosenHour),dateLabel=chosenDate+' '+String(chosenHour).padStart(2,'0')+':00',isHome=activePage==='home',hasWeather=!!loadedAt;
+ const d=daily(wx[r.id],chosenDate),w=at(wx[r.id],chosenDate,chosenHour),m=at(marine[r.id],chosenDate,chosenHour),now=wx[r.id]?.current||{},td=daily(wx[r.id],today()),level=score(r.id,chosenDate,chosenHour),dateLabel=chosenDate+' '+String(chosenHour).padStart(2,'0')+':00',hasWeather=!!loadedAt;
  const linkedTide=TIDE_FEATURES?forecastTideModel(r.id,chosenDate,chosenHour):null;
+ const quickOpen=root.querySelector('#forecast-quick')?.open===true;
  let h='<div class="fc-title"><h2 style="margin:0">九州 / 熊本県</h2><button data-open="settings">地域設定</button></div>';
  h+='<p class="note" style="margin:8px 0">データ：'+esc(fcState)+(loadedAt?' / '+esc(new Date(loadedAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',hour12:false})):'')+' <button type="button" data-fc="refresh" style="width:auto;margin:0 0 0 4px;padding:4px 8px;font-size:11px" '+(loading?'disabled':'')+'>更新</button></p>';
  h+=safetyAlerts(r,w,m);
- if(isHome){h+='<div class="weather-card"><small>TODAY’S WEATHER / '+esc(r.name)+'</small><div class="weather-main"><div class="wx-icon">'+weatherIcon(now.weather_code)+'</div><div class="temp">'+fmt(now.temperature_2m,'℃',0)+'</div><div class="wx-detail"><b>'+weatherName(now.weather_code)+'</b><br>最高 '+fmt(td.temperature_2m_max,'°',0)+' / 最低 '+fmt(td.temperature_2m_min,'°',0)+'<br>降水確率最大 '+fmt(td.precipitation_probability_max,'%',0)+'</div></div>'+metrics([['風速',fmt(now.wind_speed_10m,'m/s')],['湿度',fmt(now.relative_humidity_2m,'%',0)],['日の入り',td.sunset?.slice(11)||'—']])+(TIDE_FEATURES?tideHomeMarkup(r):'')+'</div>';}
- if(isHome){h+='<h2 style="margin-top:18px">QUICK ACCESS</h2><div class="quick-grid">'+[['selector','COLOR SELECTOR','カラー選択','egi'],['roulette','EGI ROULETTE','抽選','egi'],['box','EGI BOX','手持ちエギ','egi'],['catch','CATCH LOG','釣果登録','log'],['trip','FISHING LOG','釣行・現地調査','log'],['analysis','DATA ANALYSIS','分析','analysis']].map(([id,n,j,g])=>'<button data-open="'+id+'">'+icon(g)+'<span>'+n+'<small>'+j+'</small></span></button>').join('')+'</div>';}
- if(TIDE_FEATURES)h+='<button type="button" data-open="tide" style="margin:0 0 14px;border-color:var(--blue)">TIDE BASIC / 潮汐表</button>';
+ {h+='<div class="weather-card"><small>TODAY’S WEATHER / '+esc(r.name)+'</small><div class="weather-main"><div class="wx-icon">'+weatherIcon(now.weather_code)+'</div><div class="temp">'+fmt(now.temperature_2m,'℃',0)+'</div><div class="wx-detail"><b>'+weatherName(now.weather_code)+'</b><br>最高 '+fmt(td.temperature_2m_max,'°',0)+' / 最低 '+fmt(td.temperature_2m_min,'°',0)+'<br>降水確率最大 '+fmt(td.precipitation_probability_max,'%',0)+'</div></div>'+metrics([['風速',fmt(now.wind_speed_10m,'m/s')],['湿度',fmt(now.relative_humidity_2m,'%',0)],['日の入り',td.sunset?.slice(11)||'—']])+(TIDE_FEATURES?tideHomeMarkup(r):'')+'</div>';}
+ {h+='<details id="forecast-quick" class="forecast-quick" '+(quickOpen?'open':'')+'><summary>QUICK ACCESS / ショートカット</summary><div class="quick-grid">'+[['selector','COLOR SELECTOR','カラー選択','egi'],['roulette','EGI ROULETTE','抽選','egi'],['box','EGI BOX','手持ちエギ','egi'],['catch','CATCH LOG','釣果登録','log'],['trip','FISHING LOG','釣行・現地調査','log'],['analysis','DATA ANALYSIS','分析','analysis']].map(([id,n,j,g])=>'<button data-open="'+id+'">'+icon(g)+'<span>'+n+'<small>'+j+'</small></span></button>').join('')+'</div></details>';}
  h+='<div class="fc-title"><h2 style="margin:0">EGING FORECAST</h2><small>参考スコア</small></div><div class="fc-tabs">'+[['map','MAP'],['list','LIST'],['weekly','WEEKLY']].map(([v,t])=>'<button data-mode="'+v+'" class="'+(fcMode===v?'active':'')+'">'+t+'</button>').join('')+'</div>';
  if(fcMode==='map'){
  h+='<div class="map-wrap">'+mapSVG+regions.map(a=>{const s=score(a.id,chosenDate,chosenHour),pw=at(wx[a.id],chosenDate,chosenHour),pm=at(marine[a.id],chosenDate,chosenHour);return '<button type="button" class="map-pin '+(a.id===r.id?'active':'')+'" data-region="'+a.id+'" style="left:'+a.x+'%;top:'+a.y+'%" aria-label="'+a.name+' '+(s?s+'/5':'未取得')+'"><div class="wind-pair">'+squid(s,s?16+s*4:18)+windArrow(pw)+mapMetrics(pw,pm)+'</div><span class="pin-name">'+a.name+' '+(s||'—')+'</span></button>';}).join('')+'</div><div class="legend">'+scoreColors.map((c,i)=>'<span>'+squid(i+1,12+i*3)+(i+1)+'</span>').join('')+'</div><small>地図は概略図。選択時刻：'+dateLabel+'。風速・波高は予報値（海況は参考値）。小・灰 1 → 大・赤 5。釣果確率・安全判定ではありません。</small>';
@@ -960,24 +967,24 @@ function renderDashboard(){
  h+='<p class="note">海況：'+marineState+'。※海面高さは平均海面基準のモデル値。港の潮見表・干満時刻ではありません。潮流・濁りは手動設定。</p>';
  h+='<div class="notice">'+(w.weather_code>=95?'雷雨の予報あり。屋外での活動は避け、公式情報を確認してください。<br>':'')+'このスコアで安全性は判断できません。荒天時や警報・注意報発表時は無理な釣行を避けてください。公式警報は現在の発表状況であり、選択した未来時刻の警報ではありません。表示がなくても安全を保証しません。矢印は風が吹いていく方向です。<br><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁</a> ・ <a href="https://www6.kaiho.mlit.go.jp/keihou_chuihou.html" target="_blank" rel="noopener">海の安全情報</a></div>';
  h+='<button data-fc="link" '+(!hasWeather||!num(w.weather_code)||Date.now()-loadedAt>=6*3600000?'disabled':'')+'>この地域・時刻を COLOR SELECTOR へ</button><p class="note">参考スコア：風速、降水確率、朝夕の時間帯を使った未検証の独自指数。釣果・水温・潮汐の学習は未導入。</p><p class="note">データ提供：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）。天気・海況は地域代表地点のモデル予測。</p>';
- if(isHome){h+='<h2 style="margin-top:20px">MY STATISTICS</h2>'+metrics([['TOTAL',db.catches.reduce((s,c)=>s+c.count,0)+'杯'],['MAX',Math.max(0,...db.catches.map(c=>c.weight))+'g'],['EGI BOX',db.egis.length+'本']]);}
- if(isHome)h+='<details class="ul-roadmap"><summary>COMING SOON / 今後の搭載予定</summary><ul><li>文字サイズ変更</li><li>現在地連動型防災・共通化</li><li>詳細地図・予報地点拡充</li><li>写真登録・詳細分析</li><li>クラウド同期・ウィジェット</li><li>多言語対応・ひと休み</li></ul><small>未実装。内容・時期は変更される場合があります。</small></details>';
- root.innerHTML=h;if(linkedTide&&(activePage==='home'||activePage==='forecast'))drawForecastTide(linkedTide);const visible=new Set([...root.querySelectorAll("[data-alert-key]")].map(e=>e.dataset.alertKey));for(const k of alertStates.keys())if(!visible.has(k))alertStates.delete(k);
+ {h+='<h2 style="margin-top:20px">MY STATISTICS</h2>'+metrics([['TOTAL',db.catches.reduce((s,c)=>s+c.count,0)+'杯'],['MAX',Math.max(0,...db.catches.map(c=>c.weight))+'g'],['EGI BOX',db.egis.length+'本']]);}
+ h+='<details class="ul-roadmap"><summary>COMING SOON / 今後の搭載予定</summary><ul><li>文字サイズ変更</li><li>現在地連動型防災・共通化</li><li>詳細地図・予報地点拡充</li><li>写真登録・詳細分析</li><li>クラウド同期・ウィジェット</li><li>多言語対応・ひと休み</li></ul><small>未実装。内容・時期は変更される場合があります。</small></details>';
+ root.innerHTML=h;if(linkedTide&&(activePage==='forecast'))drawForecastTide(linkedTide);const visible=new Set([...root.querySelectorAll("[data-alert-key]")].map(e=>e.dataset.alertKey));for(const k of alertStates.keys())if(!visible.has(k))alertStates.delete(k);
 }
 $('dashboard-content').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.region)chooseRegion(b.dataset.region);else if(b.dataset.mode){fcMode=b.dataset.mode;renderDashboard();}else if(b.dataset.day){chosenDate=b.dataset.day;dayPinned=true;renderDashboard();}else if(b.dataset.hour!==undefined){chosenHour=Number(b.dataset.hour);dayPinned=true;renderDashboard();}else if(b.dataset.fc==='now'){dayPinned=false;chosenDate=today();chosenHour=new Date().getHours();renderDashboard();}else if(b.dataset.fc==='tide-detail'&&TIDE_FEATURES)openForecastTide();else if(b.dataset.fc==='refresh')refreshForecast(true);else if(b.dataset.fc==='link')linkForecast();});
 $('dashboard-content').addEventListener('change',e=>{if(e.target.id==='fc-region')chooseRegion(e.target.value);if(e.target.id==='fc-date'){chosenDate=e.target.value;dayPinned=true;renderDashboard();}if(e.target.id==='fc-hour'){chosenHour=Number(e.target.value);dayPinned=true;renderDashboard();}});
-function onResume(){if(document.hidden)return;if(!dayPinned){chosenDate=today();chosenHour=new Date().getHours();}applyAuto();if(activePage==='home'||activePage==='forecast'){renderDashboard();refreshForecast();}else if(activePage==='tide')refreshTideClock();}
+function onResume(){if(document.hidden)return;if(!dayPinned){chosenDate=today();chosenHour=new Date().getHours();}applyAuto();if(activePage==='forecast'){renderDashboard();refreshForecast();}else if(activePage==='tide')refreshTideClock();}
 document.addEventListener('visibilitychange',onResume);window.addEventListener('pageshow',onResume);setInterval(onResume,60000);
-const finalRender=render;render=function(){finalRender();if(activePage==='home'||activePage==='forecast')renderDashboard();};
+const finalRender=render;render=function(){finalRender();if(activePage==='forecast')renderDashboard();};
 if(TEST){
  const tools=document.createElement('div');tools.className='notice';tools.innerHTML='<strong>TEST BUILD / テスト専用操作</strong><p>本番データは読み込みません。サンプルは架空の記録です。</p><button type="button" id="test-sample">サンプルデータ追加</button><button type="button" id="test-reset">テストデータのみ初期化</button><a href="./index.html" style="display:block;text-align:center;margin-top:12px;padding:12px;border:1px solid #e4c47c;border-radius:10px;color:#e4c47c;text-decoration:none">本番環境へ戻る</a>'; $('lab-settings').append(tools);
  $('test-sample').onclick=()=>{if(locked)return alert('先にテストデータを初期化してください。');if(db.egis.some(e=>e.id==='test-sample-egi'))return alert('サンプル登録済みです。');const egi={id:'test-sample-egi',maker:'TEST',name:'サンプルエギ',color:'サンプル橙',family:'オレンジ',base:'金',size:'3.5',type:'ノーマル',memo:'架空のデータ'};const c={id:uid(),date:today(),field:'架空フィールド',time:'日中',water:'不明',memo:'テスト専用',egi:{...egi},count:2,weight:500,species:'アオリイカ'};const t={id:uid(),date:today(),field:'架空フィールド',egiId:egi.id,name:egi.name,count:2,purpose:'通常釣行'};if(commit({...db,egis:[...db.egis,egi],catches:[...db.catches,c],trips:[...(db.trips||[]),t]}))render();};
  $('test-reset').onclick=()=>{if(!confirm('テスト専用の記録と地域設定を削除しますか？ 本番データは変更しません。'))return;try{localStorage.removeItem(KEY);localStorage.removeItem(forecastKey);localStorage.removeItem(tideRefKey);location.reload();}catch(e){alert('初期化できませんでした。');}};
 }
-resetEgi();resetCatch();render();applyAuto();showPage('home');
-header.querySelector('p').textContent=TEST?'VERSION / V1.4.5 TEST':'VERSION / V1.4.5';document.getElementById('boot-warning').hidden=true;
+resetEgi();resetCatch();render();applyAuto();showPage('forecast');
+header.querySelector('p').textContent=TEST?'VERSION / V1.4.6 TEST':'VERSION / V1.4.6';document.getElementById('boot-warning').hidden=true;
 
 })();
 </script>
 </body></html>
-<!-- EGING LAB V1.4.5 END -->
+<!-- EGING LAB V1.4.6 END -->

@@ -157,6 +157,19 @@ body[data-lab-page="forecast"] #disaster-limited button{display:none}
 .forecast-quick[open] summary{margin-bottom:10px}
 .forecast-quick .quick-grid button{min-height:48px;font-size:12px;min-width:0}
 .forecast-quick .quick-grid button span{min-width:0;overflow-wrap:anywhere}
+.trip-condition{background:#142332;border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0}
+.trip-condition h3{font-size:13px;color:var(--blue);margin:0 0 6px}
+.trip-condition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.trip-condition-grid>div{min-width:0}
+.trip-condition-grid label{font-size:12px;margin:4px 0}
+.trip-condition-grid select{font-size:14px;padding:10px;max-width:100%;min-width:0}
+.trip-record-detail{border:1px solid var(--line);background:#142332;border-radius:10px;padding:9px;margin:8px 0}
+.trip-record-detail summary{font-size:12px;color:var(--blue);cursor:pointer;overflow-wrap:anywhere}
+.trip-record-detail p{overflow-wrap:anywhere}
+#trip-forecast-preview{overflow-wrap:anywhere}
+#trip-edit-state{color:var(--gold)}
+#trip-cancel[hidden],#trip-edit-state[hidden]{display:none!important}
+@media(max-width:320px){.trip-condition-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body><main>
@@ -196,7 +209,7 @@ body[data-lab-page="forecast"] #disaster-limited button{display:none}
 </main>
 <button id="ul-top" type="button" aria-label="ページ上部へ戻る" hidden>↑</button>
 <script>
-/* V1.4.6: independent navigation and disaster display, before the large app script. */
+/* V1.4.7: independent navigation and disaster display, before the large app script. */
 (()=>{
 'use strict';
 const top=document.getElementById('ul-top'),footerTop=document.getElementById('ul-footer-top');
@@ -315,7 +328,7 @@ function resetAll(){document.querySelectorAll("main > section:not(.lab-page) sel
 document.querySelectorAll("main > section:not(.lab-page) select").forEach(e=>e.addEventListener("change",update));update();
 </script>
 <script>
-/* EGING LAB V1.4.6 */
+/* EGING LAB V1.4.7 */
 (() => {
 'use strict';
 const TEST=location.pathname.split('/').pop().toLowerCase()==='test.html';
@@ -330,7 +343,11 @@ const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+
 function dateValue(s){const m=String(s).trim().match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);if(!m)return '';const v=[m[1],m[2].padStart(2,'0'),m[3].padStart(2,'0')].join('-'),d=new Date(v+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===v?v:'';}
 function validEgi(e){return e&&['id','maker','name','color','family','base','size','type'].every(k=>typeof e[k]==='string')&&palette.some(p=>p[0]===e.family)&&(e.memo===undefined||typeof e.memo==='string')&&(e.fabric===undefined||fabrics.includes(e.fabric))&&(e.rattle===undefined||rattles.includes(e.rattle))&&(e.sinkRate==null||(Number.isFinite(e.sinkRate)&&e.sinkRate>0));}
 function validCatch(c){return c&&validEgi(c.egi)&&['id','date','field','time','water','memo'].every(k=>typeof c[k]==='string')&&!!dateValue(c.date)&&Number.isSafeInteger(c.count)&&c.count>0&&Number.isFinite(c.weight)&&c.weight>=0&&(c.hitTime===undefined||c.hitTime===''||/^([01]\d|2[0-3]):[0-5]\d$/.test(c.hitTime));}
-function valid(d){return d&&Array.isArray(d.egis)&&Array.isArray(d.catches)&&d.egis.every(validEgi)&&d.catches.every(validCatch)&&(d.trips===undefined||(Array.isArray(d.trips)&&d.trips.every(t=>t&&['id','date','field','egiId','name'].every(k=>typeof t[k]==='string')&&Number.isSafeInteger(t.count)&&t.count>=0)));}
+function validTripForecast(f){
+ if(!f||f.version!==1||typeof f.id!=='string'||!f.id||typeof f.regionId!=='string'||!f.regionId||typeof f.regionName!=='string'||!f.regionName||!dateValue(f.date)||dateValue(f.date)!==f.date||!Number.isInteger(f.hour)||f.hour<0||f.hour>23||!Number.isSafeInteger(f.savedAt)||!Number.isSafeInteger(f.fetchedAt)||f.fetchedAt<=0||f.savedAt<f.fetchedAt||f.scoreMethod!=='weather-v1'||!(f.score===null||Number.isInteger(f.score)&&f.score>=1&&f.score<=5)||!Number.isFinite(f.weatherCode))return false;
+ return ['temperature','windSpeed','windDirection','precipitation','waveHeight','seaTemperature'].every(k=>f[k]===null||Number.isFinite(f[k]));
+}
+function valid(d){return d&&Array.isArray(d.egis)&&Array.isArray(d.catches)&&d.egis.every(validEgi)&&d.catches.every(validCatch)&&(d.trips===undefined||(Array.isArray(d.trips)&&d.trips.every(t=>t&&['id','date','field','egiId','name'].every(k=>typeof t[k]==='string')&&Number.isSafeInteger(t.count)&&t.count>=0)))&&(d.forecastSnapshots===undefined||(Array.isArray(d.forecastSnapshots)&&d.forecastSnapshots.every(validTripForecast)));}
 let db={egis:[],catches:[]},editing=null,editingCatch=null,rotation=0,spinning=false,locked=false;
 try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(!valid(d))throw Error('invalid');db=d;}}catch(e){locked=true;alert('保存データを読み込めません。上書きを停止しました。');}
 function commit(next){if(locked){alert('バックアップから復元してください。');return false;}try{localStorage.setItem(KEY,JSON.stringify(next));db=next;return true;}catch(e){alert('保存できませんでした。');return false;}}
@@ -381,7 +398,7 @@ function ranking(id,key,color){const m=new Map();filtered().forEach(c=>{const n=
 function renderAnalysis(){$('lab-total').textContent=filtered().reduce((s,c)=>s+c.count,0);$('lab-max').textContent=filtered().reduce((s,c)=>Math.max(s,c.weight),0);ranking('lab-color-ranking',c=>c.egi.family,hex);ranking('lab-egi-ranking',c=>c.egi.name+' / '+c.egi.color,()=> '#9ac5da');ranking('lab-field-ranking',c=>c.field,()=> '#529568');ranking('lab-rattle-ranking',c=>c.egi.rattle||'不明',()=> '#9ac5da');ranking('lab-fabric-ranking',c=>c.egi.fabric||'不明',()=> '#529568');if(TIDE_FEATURES)renderTideAnalysis();}
 $('lab-export').onclick=()=>{const raw=locked?localStorage.getItem(KEY):JSON.stringify(db,null,2);const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=(TEST?'eging-lab-test-':'eging-lab-')+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('lab-import').onclick=async()=>{const f=$('lab-import-file').files[0];if(!f){alert('バックアップファイルを選択してください。');return;}try{const d=JSON.parse(await f.text());if(!valid(d))throw Error('invalid');if(!confirm(TEST?'テストデータを上書きしますか？':'現在の本番データを上書きしますか？'))return;const previous=locked;locked=false;if(commit(d)){style.textContent+=' #trip-observation input[type=checkbox]{width:auto;display:inline-block;margin-right:8px}';
-resetEgi();resetCatch();render();alert('データを復元しました！');}else locked=previous;}catch(e){alert('バックアップファイルを読み込めませんでした。');}};
+resetEgi();resetCatch();resetTrip();render();alert('データを復元しました！');}else locked=previous;}catch(e){alert('バックアップファイルを読み込めませんでした。');}};
 function render(){renderEgis();renderCatches();renderAnalysis();if(!spinning)drawWheel();}
 function unknownEgi(){return {id:'unknown',maker:'不明',name:'使用エギ不明',color:'不明',family:'不明',base:'不明',size:'不明',type:'不明'};}
 const speciesList=['不明','アオリイカ','モンゴウイカ','コウイカ','ケンサキイカ','その他'];
@@ -396,12 +413,103 @@ const resetCatchBase=resetCatch;resetCatch=function(){resetCatchBase();$('lab-ti
 $('lab-hit-time').addEventListener('change',()=>{if(/^\d{2}:\d{2}$/.test($('lab-hit-time').value))$('lab-time').value=timeBand($('lab-hit-time').value);});
 const autoButton=document.createElement('button');autoButton.type='button';autoButton.textContent='AUTO / 現在日時で設定';nav.after(autoButton);autoButton.onclick=autoSelector;
 const purposes=['通常釣行','現地調査・下見','釣行＋現地調査'];
-page('trip',`<h2>FISHING LOG</h2><p class="note">エギ使用実績と現地調査を記録します。</p><form id="trip-form"><label>釣行日</label><input id="trip-date" type="date" required><label>時刻（任意）</label><input id="trip-time" type="time"><label>フィールド</label><input id="trip-field" required><label>目的</label><select id="trip-purpose">${opts(purposes)}</select><label>使用エギ</label><select id="trip-egi"></select><div id="trip-effort"><label>投数（任意）</label><input id="trip-casts" type="number" min="1" step="1"><label>釣果数</label><input id="trip-count" type="number" min="0" step="1" value="0" required></div><h2>SQUID OBSERVATION</h2><label>目視状況</label><select id="trip-seen">${opts(['未確認','あり','なし'])}</select><div id="trip-observation" hidden><label>魚種</label><select id="trip-species">${opts(speciesList)}</select><label>目視個体数（概算）</label><select id="trip-number">${opts(['不明','1杯','2〜5杯','6〜10杯','11杯以上'])}</select><label>推定サイズ</label><select id="trip-size">${opts(['不明','新子','小型','中型','大型','キロアップ相当'])}</select><label>行動（複数選択可）</label>${['遊泳・回遊','捕食行動','エギへの追尾','産卵行動','その他・不明'].map(v=>`<label><input type="checkbox" name="trip-behavior" value="${v}"> ${v}</label>`).join('')}</div><label>観察メモ</label><textarea id="trip-memo"></textarea><button>記録登録</button></form><h2>使用実績</h2><div id="trip-stats"></div><h2>現地調査・目視実績</h2><div id="trip-research"></div><div id="trip-list"></div>`);
-function syncTrip(){const none=!$('trip-egi').value||$('trip-purpose').value===purposes[1];if($('trip-purpose').value===purposes[1])$('trip-egi').value='';$('trip-egi').disabled=$('trip-purpose').value===purposes[1];$('trip-effort').hidden=none;for(const id of ['trip-casts','trip-count'])$(id).disabled=none;$('trip-observation').hidden=$('trip-seen').value!=='あり';}
-function renderTrips(){const trips=db.trips||[],sel=$('trip-egi'),prev=sel.value;sel.innerHTML='<option value="">なし（エギ未使用）</option>'+db.egis.map(e=>`<option value="${esc(e.id)}">${esc(e.name+' / '+e.color)}</option>`).join('');sel.value=db.egis.some(e=>e.id===prev)?prev:'';syncTrip();const groups=new Map();for(const t of trips){if(!t.egiId||t.purpose===purposes[1])continue;const g=groups.get(t.egiId)||{n:0,hit:0,name:t.name};g.n++;if(t.count>0)g.hit++;groups.set(t.egiId,g);} $('trip-stats').innerHTML=[...groups].map(([id,g])=>`<p>${esc(db.egis.find(e=>e.id===id)?.color||g.name)}：${g.hit}/${g.n}釣行 (${(100*g.hit/g.n).toFixed(1)}%)</p>`).join('')+'<p class="note">エギ使用釣行のみ集計。投数あたりのヒット率ではありません。</p>'; $('trip-research').textContent=`調査記録 ${trips.filter(t=>t.purpose===purposes[1]||t.purpose===purposes[2]).length}件 / 目視あり ${trips.filter(t=>t.seen==='あり').length}件`; $('trip-list').innerHTML=[...trips].sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||'')).map(t=>`<div class="lab-item"><strong>${esc(t.date)} ${esc(t.time||'')} / ${esc(t.field)}</strong><small>${esc(t.purpose||purposes[0])}<br>${esc(t.egiId?(db.egis.find(e=>e.id===t.egiId)?db.egis.find(e=>e.id===t.egiId).name+' / '+db.egis.find(e=>e.id===t.egiId).color:t.name):'エギ未使用')}${t.egiId?' / '+t.count+'杯':''}<br>目視：${esc(t.seen||'未確認')}${t.seen==='あり'?'<br>'+esc([t.species,t.number,t.size,...(Array.isArray(t.behavior)?t.behavior:[])].filter(Boolean).join(' / ')):''}<br>${TIDE_FEATURES?esc(tideSnapshotText(tideSaved(t)))+'<br>':''}${esc(t.memo||'')}</small><button data-trip-delete="${esc(t.id)}">削除</button></div>`).join('');}
+const tripFields=[
+ ['ground','底質',['不明','砂地','泥地','砂泥','砂利','岩礁','敷石','混在','その他']],
+ ['depth','水深（目安）',['不明','3m未満','3〜5m','5〜10m','10m以上']],
+ ['weed','海藻・藻場',['不明','なし','少ない','普通','多い']],
+ ['water','潮の濁り',['不明','澄み潮','薄濁り','強い濁り']],
+ ['flow','潮流',['不明','潮止まり','緩い','適度','速い']],
+ ['weather','現地の天候',['不明','晴れ','曇り','雨','雪','霧','その他']],
+ ['wind','現地の風（体感）',['不明','無風','弱い','普通','強い','非常に強い']]
+];
+const tripBehaviors=['遊泳・回遊','捕食行動','エギへの追尾','産卵行動','その他・不明'];
+let editingTrip=null;
+page('trip',`<h2>FISHING LOG</h2><p class="note">釣果0杯・現地調査も記録できます。</p><form id="trip-form"><p id="trip-edit-state" class="note" hidden>記録を編集中</p><label for="trip-date">釣行日</label><input id="trip-date" type="date" required><label for="trip-time">時刻（任意）</label><input id="trip-time" type="time"><label for="trip-field">フィールド</label><input id="trip-field" required placeholder="釣り場名"><label for="trip-purpose">目的</label><select id="trip-purpose">${opts(purposes)}</select><label for="trip-egi">使用エギ</label><select id="trip-egi"></select><div id="trip-effort"><label for="trip-casts">投数（任意）</label><input id="trip-casts" type="number" min="1" step="1"><label for="trip-count">釣果数</label><input id="trip-count" type="number" min="0" step="1" value="0" required></div>
+<div class="trip-condition"><h3>FIELD CONDITION / 現地状況</h3><p class="note">現場で確認した状況を選択。不明な項目はそのままでOK。</p><div class="trip-condition-grid">${tripFields.map(([k,label,values])=>`<div><label for="trip-cond-${k}">${label}</label><select id="trip-cond-${k}">${opts(values)}</select></div>`).join('')}</div></div>
+<div class="trip-condition"><h3>FORECAST CHECK / 予報の答え合わせ</h3><label for="trip-forecast">保存済み予報（任意）</label><select id="trip-forecast"><option value="">連携なし</option></select><p id="trip-forecast-preview" class="note" aria-live="polite"></p><p class="note">釣行日と時刻（時間帯）が一致する保存済み予報を選択してください。予報と現地情報は別々に保存されます。</p><button type="button" id="trip-forecast-open">予報画面へ</button></div>
+<h2>SQUID OBSERVATION</h2><label for="trip-seen">目視状況</label><select id="trip-seen">${opts(['未確認','あり','なし'])}</select><div id="trip-observation" hidden><label for="trip-species">魚種</label><select id="trip-species">${opts(speciesList)}</select><label for="trip-number">目視個体数（概算）</label><select id="trip-number">${opts(['不明','1杯','2〜5杯','6〜10杯','11杯以上'])}</select><label for="trip-size">推定サイズ</label><select id="trip-size">${opts(['不明','新子','小型','中型','大型','キロアップ相当'])}</select><label>行動（複数選択可）</label>${tripBehaviors.map(v=>`<label><input type="checkbox" name="trip-behavior" value="${v}"> ${v}</label>`).join('')}</div><label for="trip-memo">観察メモ</label><textarea id="trip-memo"></textarea><button id="trip-save">記録登録</button><button type="button" id="trip-cancel" hidden>編集をキャンセル</button></form><h2>使用実績</h2><div id="trip-stats"></div><h2>現地調査・目視実績</h2><div id="trip-research"></div><div id="trip-list"></div>`);
+function tripOld(){return (db.trips||[]).find(t=>t.id===editingTrip);}
+function tripEgi(id){
+ return db.egis.find(e=>e.id===id)||(id&&tripOld()?.egiId===id?{id,name:tripOld().name,deleted:true}:null);
+}
+function syncTrip(){
+ const survey=$('trip-purpose').value===purposes[1];if(survey)$('trip-egi').value='';
+ $('trip-egi').disabled=survey;const none=!$('trip-egi').value||survey;
+ $('trip-effort').hidden=none;for(const id of ['trip-casts','trip-count'])$(id).disabled=none;
+ $('trip-observation').hidden=$('trip-seen').value!=='あり';
+}
+function tripConditionData(t){return Object.fromEntries(tripFields.map(([k,,values])=>[k,values.includes(t?.fieldConditions?.[k])?t.fieldConditions[k]:'不明']));}
+function tripConditionsText(t){
+ if(!t?.fieldConditions)return '現地状況：未記録';
+ const fields=tripConditionData(t);
+ return tripFields.map(([k,label])=>label+'：'+fields[k]).join(' / ');
+}
+function renderTrips(){
+ const trips=db.trips||[],sel=$('trip-egi'),prev=sel.value,old=tripOld(),items=[...db.egis];
+ if(old?.egiId&&!items.some(e=>e.id===old.egiId))items.push({id:old.egiId,name:old.name,deleted:true});
+ sel.innerHTML='<option value="">なし（エギ未使用）</option>'+items.map(e=>`<option value="${esc(e.id)}">${esc(e.deleted?e.name+'（削除済み）':e.name+' / '+e.color)}</option>`).join('');
+ sel.value=items.some(e=>e.id===prev)?prev:'';
+ syncTrip();syncTripForecast();
+ const groups=new Map();for(const t of trips){if(!t.egiId||t.purpose===purposes[1])continue;const g=groups.get(t.egiId)||{n:0,hit:0,name:t.name};g.n++;if(t.count>0)g.hit++;groups.set(t.egiId,g);}
+ $('trip-stats').innerHTML=[...groups].map(([id,g])=>'<p>'+esc(db.egis.find(e=>e.id===id)?.color||g.name)+'：'+g.hit+'/'+g.n+'釣行 ('+(100*g.hit/g.n).toFixed(1)+'%)</p>').join('')+'<p class="note">エギ使用釣行のみ集計。投数あたりのヒット率ではありません。</p>';
+ $('trip-research').textContent=`調査記録 ${trips.filter(t=>t.purpose===purposes[1]||t.purpose===purposes[2]).length}件 / 目視あり ${trips.filter(t=>t.seen==='あり').length}件`;
+ $('trip-list').innerHTML=[...trips].sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||'')).map(t=>{
+  const f=tripForecastSaved(t),item=db.egis.find(e=>e.id===t.egiId),name=t.egiId?(item?item.name+' / '+item.color:t.name):'エギ未使用';
+  return `<div class="lab-item"><strong>${esc(t.date)} ${esc(t.time||'')} / ${esc(t.field)}</strong><small>${esc(t.purpose||purposes[0])}<br>${esc(name)}${t.egiId?' / '+t.count+'杯'+(t.casts?' / '+t.casts+'投':''):''}<br>目視：${esc(t.seen||'未確認')}${t.seen==='あり'?'<br>'+esc([t.species,t.number,t.size,...(Array.isArray(t.behavior)?t.behavior:[])].filter(Boolean).join(' / ')):''}<br>${TIDE_FEATURES?esc(tideSnapshotText(tideSaved(t)))+'<br>':''}${esc(t.memo||'')}</small><details class="trip-record-detail"><summary>現地状況・保存予報</summary><p class="note">${esc(tripConditionsText(t))}</p><p class="note">${f?esc(tripForecastText(f)):'予報：未記録'}</p></details><div class="lab-grid"><button type="button" data-trip-edit="${esc(t.id)}">編集</button><button type="button" data-trip-delete="${esc(t.id)}">削除</button></div></div>`;
+ }).join('');
+}
+function setTripSelect(id,value,fallback){const el=$(id);el.value=value??fallback;if(!el.value&&fallback)el.value=fallback;}
+function resetTrip(){
+ editingTrip=null;$('trip-form').reset();$('trip-date').value=today();$('trip-time').value=clock();$('trip-count').value='0';
+ $('trip-edit-state').hidden=true;$('trip-save').textContent='記録登録';$('trip-cancel').hidden=true;
+ if($('trip-tide-station'))$('trip-tide-station').value='auto';
+ renderTrips();if(TIDE_FEATURES)syncTripTide();
+}
+function editTrip(id){
+ const t=(db.trips||[]).find(t=>t.id===id);if(!t)return;
+ editingTrip=id;renderTrips();
+ $('trip-date').value=dateValue(t.date);$('trip-time').value=t.time||'';$('trip-field').value=t.field;
+ setTripSelect('trip-purpose',t.purpose,purposes[0]);$('trip-egi').value=t.egiId||'';
+ $('trip-casts').value=t.casts??'';$('trip-count').value=t.count;
+ setTripSelect('trip-seen',t.seen,'未確認');setTripSelect('trip-species',t.species,speciesList[0]);setTripSelect('trip-number',t.number,'不明');setTripSelect('trip-size',t.size,'不明');
+ for(const el of document.querySelectorAll('[name="trip-behavior"]'))el.checked=Array.isArray(t.behavior)&&t.behavior.includes(el.value);
+ for(const [k,v] of Object.entries(tripConditionData(t)))$('trip-cond-'+k).value=v;
+ $('trip-memo').value=t.memo||'';
+ if(TIDE_FEATURES&&$('trip-tide-station')){$('trip-tide-station').value=tideSaved(t)?.station??'';syncTripTide();}
+ $('trip-edit-state').hidden=false;$('trip-save').textContent='記録を更新';$('trip-cancel').hidden=false;
+ syncTrip();syncTripForecast(tripForecastSaved(t)?.id||'');$('trip-form').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function buildTripRecord(old, input){
+ const {date,time,field,purpose,egiId,name,count,casts,seen,species,number,size,behavior,memo,fieldConditions,forecast,station}=input;
+ const record={...(old||{}),id:old?.id||uid(),date,time,field,purpose,egiId,name,count,casts,seen,species,number,size,behavior,memo,fieldConditions};
+ if(TIDE_FEATURES){
+  const oldTide=old?tideSaved(old):null;
+  if(old&&old.date===date&&(old.time||'')===time&&((oldTide&&oldTide.station===station)||(!oldTide&&!station))){
+   if(oldTide)record.tide=oldTide;else delete record.tide;
+  }else record.tide=tideSnapshot(date,time,station);
+ }
+ if(forecast&&validTripForecast(forecast)&&forecastMatches(forecast,date,time))record.forecast={...forecast};else delete record.forecast;
+ return record;
+}
 $('trip-date').value=today();$('trip-time').value=clock();for(const id of ['trip-purpose','trip-egi','trip-seen'])$(id).onchange=syncTrip;
-$('trip-form').onsubmit=e=>{e.preventDefault();const item=db.egis.find(x=>x.id===$('trip-egi').value),date=$('trip-date').value,field=$('trip-field').value.trim(),purpose=$('trip-purpose').value,time=$('trip-time').value,seen=$('trip-seen').value,count=item?Number($('trip-count').value):0,casts=item?(Number($('trip-casts').value)||null):null;if(!dateValue(date)||!field||!Number.isSafeInteger(count)||count<0)return;const trips=db.trips||[];if(item&&trips.some(t=>t.date===date&&t.field===field&&t.egiId===item.id)){alert('同日の同じフィールド・エギは登録済みです。');return;}const record={id:uid(),date,field,time,purpose,egiId:item?.id||'',name:item?item.name+' / '+item.color:'なし',count,casts,seen,species:seen==='あり'?$('trip-species').value:'不明',number:seen==='あり'?$('trip-number').value:'不明',size:seen==='あり'?$('trip-size').value:'不明',behavior:seen==='あり'?[...document.querySelectorAll('[name="trip-behavior"]:checked')].map(x=>x.value):[],memo:$('trip-memo').value.trim()};if(TIDE_FEATURES)record.tide=tideSnapshot(date,time,tripTideSelected());if(commit({...db,trips:[...trips,record]})){renderTrips();$('trip-memo').value='';if(TIDE_FEATURES){syncTripTide();renderTideAnalysis();}alert('記録を登録しました！');}};
-$('trip-list').onclick=e=>{const id=e.target.dataset.tripDelete;if(id&&confirm('釣行記録を削除しますか？')&&commit({...db,trips:(db.trips||[]).filter(t=>t.id!==id)})){renderTrips();if(TIDE_FEATURES)renderTideAnalysis();}};
+for(const id of ['trip-date','trip-time'])$(id).addEventListener('change',()=>syncTripForecast());
+$('trip-forecast').onchange=()=>syncTripForecast();$('trip-forecast-open').onclick=()=>showPage('forecast');
+$('trip-cancel').onclick=resetTrip;
+$('trip-form').onsubmit=e=>{
+ e.preventDefault();const egiId=$('trip-egi').value,item=tripEgi(egiId),date=dateValue($('trip-date').value),field=$('trip-field').value.trim(),purpose=$('trip-purpose').value,time=$('trip-time').value,seen=$('trip-seen').value;
+ const count=item?Number($('trip-count').value):0,casts=item&&$('trip-casts').value!==''?Number($('trip-casts').value):null;
+ if(!date||!field||!purposes.includes(purpose)||(time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))||!Number.isSafeInteger(count)||count<0||(casts!==null&&(!Number.isSafeInteger(casts)||casts<1))||(egiId&&!item)){alert('入力内容を確認してください。');return;}
+ const trips=db.trips||[],old=tripOld();if(editingTrip&&!old){alert('編集対象が見つかりません。');resetTrip();return;}
+ if(item&&trips.some(t=>t.id!==editingTrip&&t.date===date&&t.field===field&&t.egiId===item.id)){alert('同日の同じフィールド・エギは登録済みです。');return;}
+ const fieldConditions=Object.fromEntries(tripFields.map(([k,,values])=>[k,values.includes($('trip-cond-'+k).value)?$('trip-cond-'+k).value:'不明']));
+ const forecast=tripForecastOptions().find(f=>f.id===$('trip-forecast').value)||null;
+ if(old&&tripForecastSaved(old)&&!forecast&&!confirm('保存済み予報の連携を解除して更新しますか？'))return;
+ const record=buildTripRecord(old,{date,time,field,purpose,egiId:item?.id||'',name:item?(item.deleted?item.name:item.name+' / '+item.color):'なし',count,casts,seen,
+ species:seen==='あり'?$('trip-species').value:'不明',number:seen==='あり'?$('trip-number').value:'不明',size:seen==='あり'?$('trip-size').value:'不明',
+ behavior:seen==='あり'?[...document.querySelectorAll('[name="trip-behavior"]:checked')].map(x=>x.value):[],memo:$('trip-memo').value.trim(),fieldConditions,forecast,station:TIDE_FEATURES?tripTideSelected():''});
+ if(commit({...db,trips:old?trips.map(t=>t.id===old.id?record:t):[...trips,record]})){if(old)resetTrip();else{renderTrips();$('trip-memo').value='';}if(TIDE_FEATURES){syncTripTide();renderTideAnalysis();}alert(old?'記録を更新しました！':'記録を登録しました！');}
+};
+$('trip-list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tripEdit){editTrip(b.dataset.tripEdit);return;}const id=b.dataset.tripDelete;if(id&&confirm('釣行記録を削除しますか？')&&commit({...db,trips:(db.trips||[]).filter(t=>t.id!==id)})){if(editingTrip===id)resetTrip();else renderTrips();if(TIDE_FEATURES)renderTideAnalysis();}};
 const baseRender=render;render=function(){baseRender();renderTrips();};
 const baseShow=showPage;showPage=function(id){baseShow(id);autoButton.hidden=id!=='selector';};
 style.textContent+=' #lab-calendar,#lab-today{height:48px;margin-top:0;box-sizing:border-box}';
@@ -465,6 +573,51 @@ autoButton.textContent='AUTO / 現在の条件に戻す';autoButton.onclick=()=>
 document.addEventListener('condition-reset',()=>{conditionMode='auto';manualFields.clear();applyAuto();});
 function linkForecast(){const r=region(),w=at(wx[r.id],chosenDate,chosenHour),c=weatherChoice(w.weather_code);if(!c||!loadedAt||Date.now()-loadedAt>=6*3600000){alert('有効な天気予報がありません。更新してください。');return;}conditionMode='forecast';manualFields.clear();linkedLabel=r.name+' / '+chosenDate+' '+String(chosenHour).padStart(2,'0')+':00';$('season').value=season(chosenDate);$('time').value=band(chosenDate,chosenHour,0,r.id);$('weather').value=c;$('moon').value=moonChoice(moonAge(chosenDate,chosenHour));update();renderCondition();showPage('selector');}
 function chooseRegion(id){if(!regions.some(r=>r.id===id))return;if(prefs.region!==id)alertStates.clear();prefs.region=id;try{localStorage.setItem(forecastKey,JSON.stringify(prefs));}catch(e){}if(conditionMode==='auto')applyAuto();if(TIDE_FEATURES){syncTripTide();syncCatchTide();}renderDashboard();}
+function tripForecastSaved(t){return validTripForecast(t?.forecast)&&forecastMatches(t.forecast,t.date,t.time||'')?t.forecast:null;}
+function forecastMatches(f,date,time){return f.date===date&&/^([01]\d|2[0-3]):[0-5]\d$/.test(time||'')&&f.hour===Number(time.slice(0,2));}
+function savedForecasts(){return Array.isArray(db.forecastSnapshots)?db.forecastSnapshots.filter(validTripForecast):[];}
+function tripForecastOptions(){
+ const date=$('trip-date').value,time=$('trip-time').value,old=tripForecastSaved(tripOld()),all=[...(old?[old]:[]),...savedForecasts()];
+ return [...new Map(all.filter(f=>forecastMatches(f,date,time)).reverse().map(f=>[f.id,f])).values()].sort((a,b)=>b.savedAt-a.savedAt);
+}
+const forecastSavedTime=ms=>new Date(ms).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',hour12:false});
+function tripForecastText(f){
+ const time=f.date+' '+String(f.hour).padStart(2,'0')+':00';
+ return '保存予報：'+f.regionName+' / '+time+' / スコア '+(f.score===null?'未評価':f.score+'/5')+' / '+weatherName(f.weatherCode)+' / 気温 '+fmt(f.temperature,'℃')+' / 風速 '+fmt(f.windSpeed,'m/s')+' / '+windLabel({wind_direction_10m:f.windDirection})+' / 降水確率 '+fmt(f.precipitation,'%',0)+' / 波高（参考） '+fmt(f.waveHeight,'m')+' / 海面水温（参考） '+fmt(f.seaTemperature,'℃')+' / 保存 '+forecastSavedTime(f.savedAt)+' JST / 気象取得 '+forecastSavedTime(f.fetchedAt)+' JST（Open-Meteo・予測値）';
+}
+function syncTripForecast(preferred){
+ const el=$('trip-forecast');if(!el)return;
+ const wanted=preferred===undefined?el.value:preferred,options=tripForecastOptions();
+ el.innerHTML='<option value="">連携なし</option>'+options.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.regionName+' '+String(f.hour).padStart(2,'0')+':00 / '+(f.score===null?'未評価':f.score+'/5')+' / 保存 '+forecastSavedTime(f.savedAt))+'</option>').join('');
+ el.value=options.some(f=>f.id===wanted)?wanted:'';
+ const selected=options.find(f=>f.id===el.value);
+ $('trip-forecast-preview').textContent=selected?tripForecastText(selected):wanted?'日付・時刻に一致しない予報は連携できません。再選択してください。':options.length?'該当する予報が'+options.length+'件あります。地域を確認して選択してください。':'該当する保存予報はありません。予報画面から先に保存できます。';
+}
+function forecastSaveAllowed(w,now=Date.now()){
+ return !loading&&loadedAt>0&&now>=loadedAt&&now-loadedAt<6*3600000&&Number.isFinite(w?.weather_code);
+}
+function makeForecastSnapshot(r,date,hour,now=Date.now()){
+ const w=at(wx[r.id],date,hour),m=marineState==='取得済み'?at(marine[r.id],date,hour):{};
+ if(!forecastSaveAllowed(w,now)||!dateValue(date)||!Number.isInteger(hour)||hour<0||hour>23)return null;
+ const n=v=>Number.isFinite(v)?v:null;
+ const f={version:1,id:uid(),regionId:r.id,regionName:r.name,date,hour,savedAt:now,fetchedAt:loadedAt,score:score(r.id,date,hour),scoreMethod:'weather-v1',weatherCode:w.weather_code,temperature:n(w.temperature_2m),windSpeed:n(w.wind_speed_10m),windDirection:n(w.wind_direction_10m),precipitation:n(w.precipitation_probability),waveHeight:n(m.wave_height),seaTemperature:n(m.sea_surface_temperature)};
+ return validTripForecast(f)?f:null;
+}
+function saveForecastSnapshot(){
+ const f=makeForecastSnapshot(region(),chosenDate,chosenHour);if(!f){alert('予報を保存できません。最新データに更新してください。');return;}
+ const all=savedForecasts();
+ if(all.some(x=>x.regionId===f.regionId&&x.date===f.date&&x.hour===f.hour&&x.fetchedAt===f.fetchedAt)){alert('この取得時点の予報は保存済みです。');return;}
+ if(commit({...db,forecastSnapshots:[...all,f]})){syncTripForecast();renderDashboard();alert('予報を保存しました。釣行記録で選択できます。');}
+}
+function deleteForecastSnapshot(id){
+ const all=savedForecasts();if(!all.some(f=>f.id===id)||!confirm('保存予報一覧から削除しますか？ 釣行記録に連携済みの予報は残ります。'))return;
+ if(commit({...db,forecastSnapshots:all.filter(f=>f.id!==id)})){syncTripForecast();renderDashboard();}
+}
+function savedForecastMarkup(open){
+ const all=[...savedForecasts()].sort((a,b)=>b.savedAt-a.savedAt);
+ return '<details id="fc-saved-list" class="trip-record-detail" '+(open?'open':'')+'><summary>保存済み予報（'+all.length+'件）</summary>'+(all.length?all.map(f=>'<div class="lab-item"><strong>'+esc(f.regionName+' / '+f.date+' '+String(f.hour).padStart(2,'0')+':00')+'</strong><p class="note">'+esc(tripForecastText(f))+'</p><button type="button" data-fc="delete-saved" data-saved-id="'+esc(f.id)+'">一覧から削除</button></div>').join(''):'<p class="note">まだ保存されていません。</p>')+'</details>';
+}
+
 const mapSVG='<svg viewBox="0 0 340 345" preserveAspectRatio="none" role="img" aria-label="熊本沿岸の概略図"><rect width="340" height="345" fill="#102635"/><path d="M130 0L170 26 187 43 219 32 244 0H340V345H169L182 310 160 294 177 270 204 254 216 227 210 195 227 166 214 139 186 121 158 120 132 135 119 124 145 105 180 73 164 42 140 23Z" fill="#354b49" stroke="#68807a" stroke-width="1.3"/><path d="M105 119L132 116 149 135 135 151 107 148 89 135Z M77 151L107 149 130 174 139 200 125 230 91 245 69 219 58 191Z M40 142L57 166 45 193 52 217 42 241 58 265 49 292 62 313 39 335 15 315 24 288 10 266 19 230 12 202 25 171Z" fill="#354b49" stroke="#68807a" stroke-width="1.3"/><text x="18" y="57" fill="#83a2b5" font-size="12">有明海</text><text x="146" y="185" fill="#83a2b5" font-size="12">八代海</text><text x="266" y="91" fill="#a4b4aa" font-size="13">熊本県</text></svg>';
 page('dashboard','<div id="dashboard-content"></div>');
 page('settings',`<h2>SETTINGS / 設定</h2><label>対象地方</label><select disabled><option>九州</option></select><label>都道府県</label><select disabled><option>熊本県</option></select><p class="note">現在対応：熊本県7エリア。地域ID・緯度経度で管理しているため、今後九州・全国へ追加可能です。</p><label>お気に入り地域</label><select id="settings-region">${regions.map(r=>'<option value="'+r.id+'">'+r.name+'</option>').join('')}</select><button data-open="backup">BACKUP / 保存・復元</button><h3>気象・海況データ</h3><p class="note"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。独自の加工・参考スコアを含みます。非商用利用向け。</p><p class="note">海況の値は近隣のモデル格子の参考値。港内・岸辺の実測ではありません。</p><p class="note"><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁の防災気象情報</a>　<a href="https://www6.kaiho.mlit.go.jp/keihou_chuihou.html" target="_blank" rel="noopener">海の安全情報</a></p>`);
@@ -621,7 +774,7 @@ function tripTideSelected(){
 }
 function syncTripTide(){
  if(!TIDE_FEATURES||!$('trip-tide-station'))return;
- const date=$('trip-date').value,time=$('trip-time').value,code=tripTideSelected(),x=tideSnapshot(date,time,code);
+ const date=$('trip-date').value,time=$('trip-time').value,code=tripTideSelected(),old=tripOld(),saved=old?tideSaved(old):null,x=saved&&saved.date===date&&saved.time===time&&saved.station===code?saved:tideSnapshot(date,time,code);
  $('trip-tide-auto-label').textContent='予報連動（'+region().name+' → '+(tideReference()?tideStations[tideReference()]:'未設定')+'）';
  $('trip-tide-preview').textContent=dateValue(date)?tideSnapshotText(x):'釣行日を入力してください。';
  $('trip-tide-detail').disabled=!dateValue(date)||!code||!tideYears.includes(Number(date.slice(0,4)));
@@ -935,7 +1088,7 @@ const navBottom=document.createElement('nav');navBottom.className='bottom-nav';n
 const subnav=document.createElement('div');subnav.className='subnav';nav.after(subnav);subnav.hidden=true;
 autoButton.before(subnav); // subnav remains above condition button
 const priorShow=showPage;
-showPage=function(id){const oldPage=activePage;if(id==='tide'&&!TIDE_FEATURES)id='forecast';activePage=id;document.body.dataset.labPage=id;document.dispatchEvent(new Event('eging-page-change'));const dashboard=id==='forecast';priorShow(dashboard?'dashboard':id);autoButton.hidden=id!=='selector';const group=['selector','roulette','box'].includes(id)?'selector':['catch','trip'].includes(id)?'catch':id==='tide'?'forecast':id;navBottom.querySelectorAll('button').forEach(b=>{const active=b.dataset.open===group;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});const tabs=group==='selector'?[['selector','COLOR'],['roulette','ROULETTE'],['box','EGI BOX']]:group==='catch'?[['catch','CATCH LOG'],['trip','FISHING LOG']]:group==='forecast'&&TIDE_FEATURES?[['forecast','予報'],['tide','潮汐表']]:[];subnav.hidden=!tabs.length;subnav.innerHTML=tabs.map(([v,n])=>'<button class="'+(id===v?'active':'')+'" data-open="'+v+'">'+n+'</button>').join('');if(id==='selector'){applyAuto();renderCondition();}if(id==='settings')$('settings-region').value=prefs.region;if(id==='tide'&&TIDE_FEATURES){const ret=$('tide-return');if(oldPage!=='tide'){ret.dataset.open=['catch','trip'].includes(oldPage)?oldPage:'forecast';ret.textContent=oldPage==='catch'?'CATCH LOGへ戻る':oldPage==='trip'?'FISHING LOGへ戻る':'予報画面へ戻る';}if(oldPage==='forecast')tideSyncForecast(chosenDate);renderTide();}if(id==='trip'&&TIDE_FEATURES)syncTripTide();if(id==='catch'&&TIDE_FEATURES){syncCatchTide();refreshCatchTideHistory();}if(dashboard){renderDashboard();refreshForecast();}window.scrollTo({top:0,behavior:'instant'});};
+showPage=function(id){const oldPage=activePage;if(id==='tide'&&!TIDE_FEATURES)id='forecast';activePage=id;document.body.dataset.labPage=id;document.dispatchEvent(new Event('eging-page-change'));const dashboard=id==='forecast';priorShow(dashboard?'dashboard':id);autoButton.hidden=id!=='selector';const group=['selector','roulette','box'].includes(id)?'selector':['catch','trip'].includes(id)?'catch':id==='tide'?'forecast':id;navBottom.querySelectorAll('button').forEach(b=>{const active=b.dataset.open===group;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});const tabs=group==='selector'?[['selector','COLOR'],['roulette','ROULETTE'],['box','EGI BOX']]:group==='catch'?[['catch','CATCH LOG'],['trip','FISHING LOG']]:group==='forecast'&&TIDE_FEATURES?[['forecast','予報'],['tide','潮汐表']]:[];subnav.hidden=!tabs.length;subnav.innerHTML=tabs.map(([v,n])=>'<button class="'+(id===v?'active':'')+'" data-open="'+v+'">'+n+'</button>').join('');if(id==='selector'){applyAuto();renderCondition();}if(id==='settings')$('settings-region').value=prefs.region;if(id==='tide'&&TIDE_FEATURES){const ret=$('tide-return');if(oldPage!=='tide'){ret.dataset.open=['catch','trip'].includes(oldPage)?oldPage:'forecast';ret.textContent=oldPage==='catch'?'CATCH LOGへ戻る':oldPage==='trip'?'FISHING LOGへ戻る':'予報画面へ戻る';}if(oldPage==='forecast')tideSyncForecast(chosenDate);renderTide();}if(id==='trip'){syncTripForecast();if(TIDE_FEATURES)syncTripTide();}if(id==='catch'&&TIDE_FEATURES){syncCatchTide();refreshCatchTideHistory();}if(dashboard){renderDashboard();refreshForecast();}window.scrollTo({top:0,behavior:'instant'});};
 $('dashboard-settings').onclick=()=>showPage('settings');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)showPage(b.dataset.open);});
 function metrics(data){return '<div class="metrics">'+data.map(([l,v])=>'<div><small>'+esc(l)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>';}
@@ -944,7 +1097,7 @@ function renderDashboard(){
  const root=$('dashboard-content');if(!root)return;const r=region(),allDates=dates(),validDay=allDates.includes(chosenDate);if(!validDay){chosenDate=allDates[0];chosenHour=0;}
  const d=daily(wx[r.id],chosenDate),w=at(wx[r.id],chosenDate,chosenHour),m=at(marine[r.id],chosenDate,chosenHour),now=wx[r.id]?.current||{},td=daily(wx[r.id],today()),level=score(r.id,chosenDate,chosenHour),dateLabel=chosenDate+' '+String(chosenHour).padStart(2,'0')+':00',hasWeather=!!loadedAt;
  const linkedTide=TIDE_FEATURES?forecastTideModel(r.id,chosenDate,chosenHour):null;
- const quickOpen=root.querySelector('#forecast-quick')?.open===true;
+ const quickOpen=root.querySelector('#forecast-quick')?.open===true,savedOpen=root.querySelector('#fc-saved-list')?.open===true;
  let h='<div class="fc-title"><h2 style="margin:0">九州 / 熊本県</h2><button data-open="settings">地域設定</button></div>';
  h+='<p class="note" style="margin:8px 0">データ：'+esc(fcState)+(loadedAt?' / '+esc(new Date(loadedAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',hour12:false})):'')+' <button type="button" data-fc="refresh" style="width:auto;margin:0 0 0 4px;padding:4px 8px;font-size:11px" '+(loading?'disabled':'')+'>更新</button></p>';
  h+=safetyAlerts(r,w,m);
@@ -963,6 +1116,7 @@ function renderDashboard(){
  h+=forecastHourlyMarkup(r,chosenDate,chosenHour,linkedTide);
  if(linkedTide)h+=forecastTideMarkup(linkedTide);
  h+='<button type="button" data-fc="now" style="width:auto;margin:8px 0;padding:5px 12px;font-size:12px">現在日時に戻す</button><label for="fc-hour">選択時刻（24時間）</label><select id="fc-hour">'+Array.from({length:24},(_,i)=>'<option value="'+i+'" '+(i===chosenHour?'selected':'')+'>'+String(i).padStart(2,'0')+':00</option>').join('')+'</select>';
+ h+='<div class="trip-condition"><h3>予報を保存 / 答え合わせ</h3><p class="note">選択中の地域・日時の参考スコアと気象・海況を保存し、後日 FISHING LOG で連携できます。</p><button type="button" data-fc="save-forecast" '+(forecastSaveAllowed(w)?'':'disabled')+'>この予報を保存</button>'+savedForecastMarkup(savedOpen)+'</div>';
  h+=metrics([['天候',weatherName(w.weather_code)],['気温',fmt(w.temperature_2m,'℃')],['風速',fmt(w.wind_speed_10m,'m/s')],['降水確率',fmt(w.precipitation_probability,'%',0)],['風向',windLabel(w)],['突風',fmt(w.wind_gusts_10m,'m/s')],['月齢（概算）',fmt(moonAge(chosenDate,chosenHour),'日')],['波高（参考）',fmt(m.wave_height,'m')],['海面水温（参考）',fmt(m.sea_surface_temperature,'℃')],['潮位偏差※',fmt(m.sea_level_height_msl,'m',2)]]);
  h+='<p class="note">海況：'+marineState+'。※海面高さは平均海面基準のモデル値。港の潮見表・干満時刻ではありません。潮流・濁りは手動設定。</p>';
  h+='<div class="notice">'+(w.weather_code>=95?'雷雨の予報あり。屋外での活動は避け、公式情報を確認してください。<br>':'')+'このスコアで安全性は判断できません。荒天時や警報・注意報発表時は無理な釣行を避けてください。公式警報は現在の発表状況であり、選択した未来時刻の警報ではありません。表示がなくても安全を保証しません。矢印は風が吹いていく方向です。<br><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁</a> ・ <a href="https://www6.kaiho.mlit.go.jp/keihou_chuihou.html" target="_blank" rel="noopener">海の安全情報</a></div>';
@@ -971,7 +1125,7 @@ function renderDashboard(){
  h+='<details class="ul-roadmap"><summary>COMING SOON / 今後の搭載予定</summary><ul><li>文字サイズ変更</li><li>現在地連動型防災・共通化</li><li>詳細地図・予報地点拡充</li><li>写真登録・詳細分析</li><li>クラウド同期・ウィジェット</li><li>多言語対応・ひと休み</li></ul><small>未実装。内容・時期は変更される場合があります。</small></details>';
  root.innerHTML=h;if(linkedTide&&(activePage==='forecast'))drawForecastTide(linkedTide);const visible=new Set([...root.querySelectorAll("[data-alert-key]")].map(e=>e.dataset.alertKey));for(const k of alertStates.keys())if(!visible.has(k))alertStates.delete(k);
 }
-$('dashboard-content').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.region)chooseRegion(b.dataset.region);else if(b.dataset.mode){fcMode=b.dataset.mode;renderDashboard();}else if(b.dataset.day){chosenDate=b.dataset.day;dayPinned=true;renderDashboard();}else if(b.dataset.hour!==undefined){chosenHour=Number(b.dataset.hour);dayPinned=true;renderDashboard();}else if(b.dataset.fc==='now'){dayPinned=false;chosenDate=today();chosenHour=new Date().getHours();renderDashboard();}else if(b.dataset.fc==='tide-detail'&&TIDE_FEATURES)openForecastTide();else if(b.dataset.fc==='refresh')refreshForecast(true);else if(b.dataset.fc==='link')linkForecast();});
+$('dashboard-content').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.region)chooseRegion(b.dataset.region);else if(b.dataset.mode){fcMode=b.dataset.mode;renderDashboard();}else if(b.dataset.day){chosenDate=b.dataset.day;dayPinned=true;renderDashboard();}else if(b.dataset.hour!==undefined){chosenHour=Number(b.dataset.hour);dayPinned=true;renderDashboard();}else if(b.dataset.fc==='now'){dayPinned=false;chosenDate=today();chosenHour=new Date().getHours();renderDashboard();}else if(b.dataset.fc==='tide-detail'&&TIDE_FEATURES)openForecastTide();else if(b.dataset.fc==='save-forecast')saveForecastSnapshot();else if(b.dataset.fc==='delete-saved')deleteForecastSnapshot(b.dataset.savedId);else if(b.dataset.fc==='refresh')refreshForecast(true);else if(b.dataset.fc==='link')linkForecast();});
 $('dashboard-content').addEventListener('change',e=>{if(e.target.id==='fc-region')chooseRegion(e.target.value);if(e.target.id==='fc-date'){chosenDate=e.target.value;dayPinned=true;renderDashboard();}if(e.target.id==='fc-hour'){chosenHour=Number(e.target.value);dayPinned=true;renderDashboard();}});
 function onResume(){if(document.hidden)return;if(!dayPinned){chosenDate=today();chosenHour=new Date().getHours();}applyAuto();if(activePage==='forecast'){renderDashboard();refreshForecast();}else if(activePage==='tide')refreshTideClock();}
 document.addEventListener('visibilitychange',onResume);window.addEventListener('pageshow',onResume);setInterval(onResume,60000);
@@ -982,9 +1136,9 @@ if(TEST){
  $('test-reset').onclick=()=>{if(!confirm('テスト専用の記録と地域設定を削除しますか？ 本番データは変更しません。'))return;try{localStorage.removeItem(KEY);localStorage.removeItem(forecastKey);localStorage.removeItem(tideRefKey);location.reload();}catch(e){alert('初期化できませんでした。');}};
 }
 resetEgi();resetCatch();render();applyAuto();showPage('forecast');
-header.querySelector('p').textContent=TEST?'VERSION / V1.4.6 TEST':'VERSION / V1.4.6';document.getElementById('boot-warning').hidden=true;
+header.querySelector('p').textContent=TEST?'VERSION / V1.4.7 TEST':'VERSION / V1.4.7';document.getElementById('boot-warning').hidden=true;
 
 })();
 </script>
 </body></html>
-<!-- EGING LAB V1.4.6 END -->
+<!-- EGING LAB V1.4.7 END -->

@@ -149,6 +149,29 @@ footer{text-align:center;padding:12px}
 .bottom-nav [data-open="forecast"]{position:relative}
 body[data-tsunami-level="Watch"] .bottom-nav [data-open="forecast"]::after,body[data-tsunami-level="Warning"] .bottom-nav [data-open="forecast"]::after,body[data-tsunami-level="MajorWarning"] .bottom-nav [data-open="forecast"]::after{content:"";position:absolute;top:4px;right:15%;width:10px;height:10px;border:1px solid #112333;border-radius:50%;background:#ef4444}
 body[data-tsunami-level="Watch"] .bottom-nav [data-open="forecast"]::after{background:#f97316}
+body[data-tsunami-level="Unknown"] .bottom-nav [data-open="forecast"]::after,body[data-tsunami-level=""]:is([data-quake-level="local"],[data-quake-level="regional"],[data-quake-level="critical"]) .bottom-nav [data-open="forecast"]::after{content:"";position:absolute;top:4px;right:15%;width:10px;height:10px;border:1px solid #112333;border-radius:50%;background:#ef4444}
+body[data-tsunami-level=""]:is([data-quake-level="local"],[data-quake-level="regional"]) .bottom-nav [data-open="forecast"]::after{background:#f97316}
+#disaster-panel[data-level="Unknown"]{border-color:#ef4444;background:#491f25}
+.disaster-location{padding:8px 9px;margin:8px 0;background:#142737;border:1px solid var(--line);border-radius:9px}
+#disaster-location{font-weight:600;color:var(--blue);font-size:13px;margin:0}
+#location-time{display:block;font-size:11px;overflow-wrap:anywhere;margin:3px 0}
+#location-config summary{font-size:12px;color:var(--gold);cursor:pointer;margin:6px 0 0}
+#location-config label{font-size:12px;margin-top:8px}
+#location-config select,#location-config input{font-size:14px;padding:9px}
+.location-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#location-config .location-actions button{width:100%}
+#location-feedback{font-size:11px;overflow-wrap:anywhere}
+.quake-card{background:#142737;border:1px solid #8295a4;border-radius:9px;padding:9px;margin:8px 0}
+#disaster-panel:is([data-quake-priority="local"],[data-quake-priority="regional"]) .quake-card{border-color:#f97316}
+#disaster-panel[data-quake-priority="critical"] .quake-card{border-color:#ef4444}
+.quake-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#quake-priority{font-size:12px;font-weight:700;color:#a6bccd}
+#disaster-panel:is([data-quake-priority="local"],[data-quake-priority="regional"]) #quake-priority{color:#f9a35d}
+#disaster-panel[data-quake-priority="critical"] #quake-priority{color:#ff8989}
+#quake-dismiss{font-size:18px;min-width:36px;min-height:36px;line-height:1}
+#quake-dismiss[hidden]{display:none!important}
+#disaster-panel[data-collapsed="false"] .disaster-official-compact{display:none}
+.disaster-official-compact{font-size:11px}
 #disaster-limited[hidden]{display:none!important}
 /* The single forecast entry point owns the warning; no self-link is needed. */
 body[data-lab-page="forecast"] #disaster-limited button{display:none}
@@ -178,10 +201,26 @@ body[data-lab-page="forecast"] #disaster-limited button{display:none}
 <aside id="disaster-panel" aria-live="polite" data-collapsed="false">
 <strong>地震・津波情報 / 公式情報を確認</strong>
 <p id="disaster-status" class="note">地震・津波情報：未取得 / 全国表示</p>
+<p class="disaster-official-compact"><a href="https://www.jma.go.jp/bosai/map.html#contents=tsunami" target="_blank" rel="noopener">気象庁・最新津波情報</a> / <a href="https://www.jma.go.jp/bosai/map.html#contents=earthquake_map" target="_blank" rel="noopener">地震情報</a></p>
+<div class="disaster-location">
+ <p id="disaster-location">現在地：未設定</p>
+ <small id="location-time" class="note"></small>
+ <details id="location-config"><summary>現在地設定</summary>
+  <button type="button" id="location-gps">現在地を取得（GPS）</button>
+  <p class="note">市区町村名の推定に国土地理院のサービスを利用します。丸めた座標は取得時のみ送信し、端末には保存しません。</p>
+  <label for="location-pref">現在地の都道府県</label><select id="location-pref"></select>
+  <label for="location-city">市区町村名（任意・手動入力）</label><input id="location-city" maxlength="40" placeholder="例：宇城市">
+  <div class="location-actions"><button type="button" id="location-manual">手動設定</button><button type="button" id="location-clear">設定解除</button></div>
+  <p id="location-feedback" class="note" role="status"></p>
+ </details>
+</div>
 <button id="disaster-toggle" type="button" class="alert-toggle" aria-expanded="true">確認済み・縮小</button>
 <div class="disaster-detail">
 <p id="disaster-message">現在の津波発表状況は公式情報で確認してください。</p>
-<p id="disaster-quake">地震情報：未取得</p>
+<div class="quake-card">
+ <div class="quake-head"><span id="quake-priority">地域確認が必要</span><button type="button" id="quake-dismiss" aria-label="他の地方の地震詳細を縮小" hidden>×</button></div>
+ <p id="disaster-quake">地震情報：未取得</p><p class="note" id="quake-reason"></p>
+</div>
 <p><a href="https://www.jma.go.jp/bosai/map.html#contents=tsunami" target="_blank" rel="noopener">気象庁・津波情報</a> / <a href="https://www.jma.go.jp/bosai/map.html#contents=earthquake_map" target="_blank" rel="noopener">地震情報</a> / <a href="https://disaportal.gsi.go.jp/" target="_blank" rel="noopener">ハザードマップ</a></p>
 <button id="disaster-refresh" type="button">防災情報を更新</button>
 <p class="note">海辺で強い揺れや長く続く揺れを感じたら、情報を待たず高い安全な場所へ避難してください。アプリ起動中のみ更新。緊急速報メールの代替ではありません。情報源：P2P地震情報（気象庁発表の二次配信）。</p>
@@ -209,7 +248,7 @@ body[data-lab-page="forecast"] #disaster-limited button{display:none}
 </main>
 <button id="ul-top" type="button" aria-label="ページ上部へ戻る" hidden>↑</button>
 <script>
-/* V1.4.7: independent navigation and disaster display, before the large app script. */
+/* V1.4.8: independent navigation and disaster display, before the large app script. */
 (()=>{
 'use strict';
 const top=document.getElementById('ul-top'),footerTop=document.getElementById('ul-footer-top');
@@ -239,27 +278,141 @@ syncTop();
 })();
 (()=>{
 'use strict';
+// U LAB alert-priority candidate v1. Actual location and forecast selection are independent.
+const prefNames=['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
+const regionGroups=[['北海道'],prefNames.slice(1,7),prefNames.slice(7,14),prefNames.slice(14,23),prefNames.slice(23,30),prefNames.slice(30,35),prefNames.slice(35,39),prefNames.slice(39,47)];
+const kumamotoCities={
+ '43100':'熊本市','43101':'熊本市中央区','43102':'熊本市東区','43103':'熊本市西区','43104':'熊本市南区','43105':'熊本市北区',
+ '43202':'八代市','43203':'人吉市','43204':'荒尾市','43205':'水俣市','43206':'玉名市','43208':'山鹿市','43210':'菊池市','43211':'宇土市','43212':'上天草市','43213':'宇城市','43214':'阿蘇市','43215':'天草市','43216':'合志市',
+ '43348':'美里町','43364':'玉東町','43367':'南関町','43368':'長洲町','43369':'和水町','43403':'大津町','43404':'菊陽町','43423':'南小国町','43424':'小国町','43425':'産山村','43428':'高森町','43432':'西原村','43433':'南阿蘇村','43441':'御船町','43442':'嘉島町','43443':'益城町','43444':'甲佐町','43447':'山都町','43468':'氷川町','43482':'芦北町','43484':'津奈木町','43501':'錦町','43505':'多良木町','43506':'湯前町','43507':'水上村','43510':'相良村','43511':'五木村','43512':'山江村','43513':'球磨村','43514':'あさぎり町','43531':'苓北町'
+};
+const locKey=location.pathname.split('/').pop().toLowerCase()==='test.html'?'eging-lab-test-location-v148':'eging-lab-location-v148';
+const locEl=id=>document.getElementById(id);
+const locationTTL={gps:30*60000,manual:120*60000};
+const scaleText={10:'1',20:'2',30:'3',40:'4',45:'5弱',46:'5弱以上（推定・未取得）',50:'5強',55:'6弱',60:'6強',70:'7'};
+const prefOfCode=code=>/^\d{5}$/.test(code)?prefNames[Number(code.slice(0,2))-1]||'':'';
+function cleanCity(city){return typeof city==='string'?city.trim().replace(/[\u0000-\u001f\u007f]/g,'').slice(0,40):'';}
+function validLocation(x){return x&&prefNames.includes(x.pref)&&typeof x.city==='string'&&x.city===cleanCity(x.city)&&Object.hasOwn(locationTTL,x.source)&&Number.isSafeInteger(x.at)&&x.at>0;}
+function freshLocation(x,now=Date.now()){return validLocation(x)&&now>=x.at&&now-x.at<locationTTL[x.source]?x:null;}
+let current=null,locRequest=0,locBusy=false,locNotice='',locMemoryOnly=false;
+try{const saved=JSON.parse(localStorage.getItem(locKey)||'null');if(validLocation(saved))current=saved;}catch(e){}
+function storeLocation(x){
+ current=x;locMemoryOnly=false;
+ try{if(x)localStorage.setItem(locKey,JSON.stringify(x));else localStorage.removeItem(locKey);}catch(e){locMemoryOnly=true;}
+}
+function fmtLocationTime(at){return new Date(at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',hour12:false});}
+function renderLocation(){
+ const x=freshLocation(current),label=x?x.pref+(x.city?' '+x.city:'（市区町村未取得・未入力）')+' / '+(x.source==='gps'?'GPS推定':'手動設定'):'現在地未設定（全国表示・照合なし）';
+ const detail=x?'取得・設定 '+fmtLocationTime(x.at)+' JST ／ 有効 '+(x.source==='gps'?'30分':'2時間')+(locMemoryOnly?' / 端末保存不可':''):current?'前回の場所は期限切れです。現在地を更新してください。':'予報の選択エリアとは別です。';
+ for(const [id,value] of [['disaster-location','現在地：'+label],['location-time',detail],['location-feedback',locNotice]]){const el=locEl(id);if(el.textContent!==value)el.textContent=value;}
+ locEl('location-gps').disabled=locBusy;
+}
+function applyLocation(x,message){
+ ++locRequest;locBusy=false;storeLocation(x);locNotice=message+(locMemoryOnly?' 端末保存・解除に失敗しました。':'');
+ if(x){locEl('location-pref').value=x.pref;locEl('location-city').value=x.city;}
+ else{locEl('location-pref').value='';locEl('location-city').value='';}
+ renderLocation();paint();
+}
+function municipalityFromGsi(code,table=''){
+ code=String(code||'').padStart(5,'0');
+ const pref=prefOfCode(code);if(!pref)return null;
+ if(kumamotoCities[code])return {pref,city:kumamotoCities[code]};
+ // Optional lookup from the GSI municipality list; parse text only, never execute remote JS.
+ const match=String(table).match(new RegExp('GSI\\.MUNI_ARRAY\\[["\\\']0?'+Number(code)+'["\\\']\\]\\s*=\\s*["\\\']([^"\\\'\\r\\n]+)["\\\']'));
+ if(match){const parts=match[1].split(',');if(parts.length>=4&&parts[1]===pref&&String(parts[2]).padStart(5,'0')===code){const city=cleanCity(parts.slice(3).join(',').replace(/\s+/g,''));if(city)return {pref,city};}}
+ return {pref,city:''};
+}
+async function locationFetch(url,asText=false){
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),9000);
+ try{const response=await fetch(url,{signal:c.signal,cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'});if(!response.ok)throw Error('lookup');return asText?await response.text():await response.json();}finally{clearTimeout(timer);}
+}
+function requestLocation(){
+ if(locBusy)return;
+ if(!navigator.geolocation){locNotice='位置情報に対応していません。手動設定を使ってください。';renderLocation();return;}
+ if(!confirm('現在地を取得しますか？ 市区町村を調べるため、約100m単位に丸めた緯度経度を国土地理院のサービスに送信します。端末には都道府県・市区町村名と取得時刻のみ保存し、正確な座標は保存しません。'))return;
+ const token=++locRequest;locBusy=true;storeLocation(null);locNotice='現在地を取得中…';renderLocation();paint();
+ const fail=message=>{if(token!==locRequest)return;locBusy=false;locNotice=message;renderLocation();paint();};
+ try{navigator.geolocation.getCurrentPosition(async p=>{
+  if(token!==locRequest)return;
+  const {latitude,longitude,accuracy}=p.coords||{};
+  if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||!Number.isFinite(accuracy)||accuracy>1000||latitude<20||latitude>46||longitude<122||longitude>154){fail('現在地を十分に確認できません。手動設定を使ってください。');return;}
+  try{
+   const url='https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?'+new URLSearchParams({lat:latitude.toFixed(3),lon:longitude.toFixed(3)});
+   const j=await locationFetch(url);if(token!==locRequest)return;
+   const raw=String(j?.results?.muniCd||'');if(!/^\d{4,5}$/.test(raw))throw Error('municipality');
+   let area=municipalityFromGsi(raw);
+   if(!area)throw Error('prefecture');
+   if(!area.city){try{const table=await locationFetch('https://maps.gsi.go.jp/js/muni.js',true);if(token!==locRequest)return;area=municipalityFromGsi(raw,table)||area;}catch(e){}}
+   if(token!==locRequest)return;
+   if(!area.city){locEl('location-pref').value=area.pref;locEl('location-city').value='';fail('市区町村名は取得できませんでした。確認した場所を手動設定してください。');return;}
+   applyLocation({...area,source:'gps',at:Date.now()},'GPSから推定しました。市区町村名が違う場合は手動で修正してください。');
+  }catch(e){fail('市区町村の取得に失敗しました。手動設定を使ってください。');}
+ },e=>fail(e?.code===1?'位置情報が許可されていません。手動設定もできます。':'位置情報を取得できません。手動設定を使ってください。'),{enableHighAccuracy:false,timeout:12000,maximumAge:0});}catch(e){fail('位置情報を取得できません。手動設定を使ってください。');}
+}
+function setupLocation(){
+ const p=locEl('location-pref');p.innerHTML='<option value="">都道府県を選択</option>'+prefNames.map(name=>'<option>'+name+'</option>').join('');
+ if(current){p.value=current.pref;locEl('location-city').value=current.city;}
+ locEl('location-gps').onclick=requestLocation;
+ locEl('location-manual').onclick=()=>{
+  const pref=p.value,city=cleanCity(locEl('location-city').value);if(!prefNames.includes(pref)){locNotice='都道府県を選択してください。';renderLocation();return;}
+  applyLocation({pref,city,source:'manual',at:Date.now()},'現在地を手動設定しました。移動したら更新してください。');
+ };
+ locEl('location-clear').onclick=()=>applyLocation(null,'現在地設定を解除しました。');
+ renderLocation();
+}
+// Priority is a display rule, never a prediction of safety or local shaking.
+// Local-pref reports are prioritised even if a distant event has a small magnitude.
+function classifyQuake(q,loc){
+ if(!q)return {level:'unknown',duration:null,label:'地震情報未取得',reason:'観測地域を確認できません。',dismiss:false};
+ const points=Array.isArray(q.points)?q.points:[],validPoints=points.filter(p=>p&&prefNames.includes(p.pref)&&Number.isInteger(p.scale)&&Object.hasOwn(scaleText,p.scale));
+ const known=points.length>0&&validPoints.length===points.length&&validPoints.some(p=>p.scale===q.maxScale);
+ const severe=Number.isFinite(q.maxScale)&&q.maxScale>=45;
+ if(loc){
+  const local=validPoints.filter(p=>p.pref===loc.pref);
+  if(local.length){
+   const city=loc.city?local.filter(p=>p.isArea===false&&typeof p.addr==='string'&&p.addr.startsWith(loc.city)):[],use=city.length?city:local,max=Math.max(...use.map(p=>p.scale));
+   return {level:severe||max>=45?'critical':'local',duration:severe||max>=45?15*60000:10*60000,label:city.length?'現在地の市区町村名に一致する観測点あり':'現在地の都道府県で観測あり',reason:(city.length?loc.city:loc.pref)+'の該当観測点の最大震度 '+scaleText[max]+'（現在地点の震度ではありません）',dismiss:false};
+  }
+ }
+ if(severe)return {level:'critical',duration:15*60000,label:'強い揺れの報告 / 全国優先',reason:'現在地との関係にかかわらず優先表示します。',dismiss:false};
+ if(!loc||!known||!Object.hasOwn(scaleText,q.maxScale)||!['None','NonEffective'].includes(q.domesticTsunami))return {level:'unknown',duration:null,label:'地域確認が必要',reason:!loc?'現在地未設定・期限切れのため地域判定なし。':'震度観測地域または津波関連情報を十分に確認できません。',dismiss:false};
+ const group=regionGroups.find(p=>p.includes(loc.pref))||[];
+ if(validPoints.some(p=>group.includes(p.pref)))return {level:'regional',duration:5*60000,label:'同じ地方で観測あり',reason:'現在地と同じ地方の観測情報を優先表示。',dismiss:false};
+ return {level:'distant',duration:60000,label:'他の地方で観測を報告',reason:'取得した震度情報では他の地方の観測点のみ。現在地の安全や揺れの有無を保証しません。',dismiss:true};
+}
+
 const panel=document.getElementById('disaster-panel');
 const title=panel.querySelector('strong'),msg=document.getElementById('disaster-message'),quake=document.getElementById('disaster-quake'),status=document.getElementById('disaster-status'),refresh=document.getElementById('disaster-refresh'),toggle=document.getElementById('disaster-toggle');
-const grades={Watch:1,Warning:2,MajorWarning:3};
-const gradeName={Watch:'津波注意報',Warning:'津波警報',MajorWarning:'大津波警報'};
-let last=null,busy=false,tsAt=0,qAt=0,tsState='未取得',qState='未取得',quakeKey='',disasterKey='',disasterSince=Date.now(),disasterManual=null;
+const priorityLabel=locEl('quake-priority'),priorityReason=locEl('quake-reason'),dismissQuake=locEl('quake-dismiss');
+const grades={Unknown:0,Watch:1,Warning:2,MajorWarning:3};
+const gradeName={Unknown:'津波情報（種別不明）',Watch:'津波注意報',Warning:'津波警報',MajorWarning:'大津波警報'};
+let last=null,busy=false,tsAt=0,qAt=0,tsState='未取得',qState='未取得',quakeKey='',quakeData=null,disasterKey='',disasterSince=Date.now(),disasterManual=null;
+function setText(el,value){if(el.textContent!==value)el.textContent=value;}
 function syncDisaster(){
- const active=!!(last&&!last.cancelled);
- const uncertain=/未取得|更新中|失敗|未確認/.test(tsState+' '+qState);
- const collapsed=!active&&(disasterManual??(!uncertain&&Date.now()-disasterSince>=60000));
+ const active=!!(last&&!last.cancelled),uncertain=/未取得|更新中|失敗|未確認/.test(tsState+' '+qState);
+ const currentArea=freshLocation(current),priority=classifyQuake(quakeData,currentArea);
+ const key=JSON.stringify([last,quakeKey,uncertain,currentArea?.pref||'',currentArea?.city||'',priority.level]);
+ if(key!==disasterKey){disasterKey=key;disasterSince=Date.now();disasterManual=null;}
+ const elapsed=Date.now()-disasterSince,auto=!uncertain&&priority.duration!==null&&elapsed>=priority.duration;
+ const collapsed=!active&&(disasterManual??auto);
  const page=document.body.dataset.labPage||'forecast';
  panel.hidden=page!=='forecast';
- document.body.dataset.tsunamiLevel=active?(panel.dataset.level||'Watch'):'';
+ panel.dataset.quakePriority=priority.level;
+ document.body.dataset.tsunamiLevel=active?(panel.dataset.level||'Unknown'):'';
+ document.body.dataset.quakeLevel=!active&&!collapsed&&!!quakeData&&(priority.level==='critical'||priority.level==='local'||priority.level==='regional')?priority.level:'';
  document.getElementById('disaster-limited').hidden=!(active&&['forecast','selector','roulette'].includes(page));
  const forecastButton=document.querySelector('.bottom-nav [data-open="forecast"]');
- if(forecastButton){const label=active?'予報 / '+gradeName[panel.dataset.level]+'・詳細は予報':'予報';if(forecastButton.getAttribute('aria-label')!==label)forecastButton.setAttribute('aria-label',label);}
+ if(forecastButton){const label=active?'予報 / '+gradeName[panel.dataset.level]+'・詳細は予報':document.body.dataset.quakeLevel?'予報 / 地震情報・詳細は予報':'予報';if(forecastButton.getAttribute('aria-label')!==label)forecastButton.setAttribute('aria-label',label);}
  panel.dataset.collapsed=String(collapsed);
  toggle.hidden=active;
- toggle.textContent=collapsed?'防災情報を表示':'確認済み・縮小';
+ setText(toggle,collapsed?'防災情報を表示':'確認済み・縮小');
  toggle.setAttribute('aria-expanded',String(!collapsed));
+ setText(priorityLabel,priority.label);setText(priorityReason,priority.reason);
+ dismissQuake.hidden=active||/未取得|更新中|失敗|未確認/.test(qState)||!priority.dismiss||collapsed;
+ renderLocation();
 }
-toggle.onclick=()=>{disasterManual=panel.dataset.collapsed!=='true';syncDisaster();};
+toggle.onclick=()=>{if(last&&!last.cancelled)return;disasterManual=panel.dataset.collapsed!=='true';syncDisaster();};
+dismissQuake.onclick=()=>{if(dismissQuake.hidden||last&&!last.cancelled)return;disasterManual=true;syncDisaster();};
 function parseTsunami(a){
  if(!Array.isArray(a))throw Error('format');
  if(!a.length)return null;
@@ -270,16 +423,14 @@ function parseTsunami(a){
  return {cancelled:false,time:x.issue.time,areas:x.areas};
 }
 function paint(){
- const key=JSON.stringify([last,quakeKey,/失敗|未確認|未取得/.test(tsState),/失敗|未確認|未取得/.test(qState)]);
- if(key!==disasterKey){disasterKey=key;disasterSince=Date.now();disasterManual=null;}
  const active=!!(last&&!last.cancelled),areas=active?last.areas:[];
- const level=active?areas.reduce((a,b)=>grades[b.grade]>grades[a]?b.grade:a,'Watch'):'';
+ const level=active?areas.reduce((a,b)=>grades[b.grade]>grades[a]?b.grade:a,'Unknown'):'';
  panel.dataset.level=level;
  document.body.classList.toggle('tsunami-stop',active);
- title.textContent=active?gradeName[level]+' / 国内発表情報':'地震・津波情報 / 公式情報を確認';
- msg.textContent=active?('対象予報区：'+areas.map(a=>a.name+'（'+gradeName[a.grade]+'）').join('、')+'。対象地域の海岸付近では釣りを中止し、直ちに海岸から離れ、高い安全な場所へ避難してください。解除まで海岸に戻らないでください。'):last?.cancelled?'取得した最新の津波情報は解除報です。現在の安全を保証しません。':'現在の津波発表状況は公式情報で確認してください。';
+ setText(title,active?gradeName[level]+' / 国内発表情報':'地震・津波情報 / 公式情報を確認');
+ setText(msg,active?('対象予報区：'+areas.map(a=>a.name+'（'+gradeName[a.grade]+'）').join('、')+'。対象地域の海岸付近では釣りを中止し、直ちに海岸から離れ、高い安全な場所へ避難してください。解除まで海岸に戻らないでください。'):last?.cancelled?'取得した最新の津波情報は解除報です。現在の安全を保証しません。':'現在の津波発表状況は公式情報で確認してください。');
  const fmt=t=>new Date(t).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'});
- status.textContent='地震：'+qState+(qAt?'（取得 '+fmt(qAt)+'）':'')+' / 津波：'+tsState+(tsAt?'（取得 '+fmt(tsAt)+'）':'')+(last?' / 発表：'+last.time:'')+(busy?' / 更新中':'')+' / 全国表示（現在地との照合なし）';
+ setText(status,'地震：'+qState+(qAt?'（取得 '+fmt(qAt)+'）':'')+' / 津波：'+tsState+(tsAt?'（取得 '+fmt(tsAt)+'）':'')+(last?' / 発表：'+last.time:'')+(busy?' / 更新中':'')+' / 津波は全国表示');
  syncDisaster();
 }
 async function get(code){
@@ -292,16 +443,23 @@ async function update(){
  try{
  await Promise.all([
   get(552).then(a=>{const x=parseTsunami(a);if(x){last=x;tsAt=Date.now();tsState='取得済み・公式情報も確認';}else tsState='現況未確認・公式情報を確認';}).catch(()=>{tsState='取得失敗・前回情報を保持／公式情報を確認';}),
-  get(551).then(a=>{const x=a?.[0];if(x?.code!==551||!x.earthquake||typeof x.earthquake.time!=='string')throw Error('format');const e=x.earthquake;const scale={10:'1',20:'2',30:'3',40:'4',45:'5弱',50:'5強',55:'6弱',60:'6強',70:'7'}[e.maxScale]||'不明';quakeKey=JSON.stringify([x.id,e.time,e.maxScale,e.hypocenter?.name]);quake.textContent='最新取得地震情報：'+e.time+' / '+(e.hypocenter?.name||'震源不明')+' / 最大震度 '+scale+'。津波の有無は公式情報を確認。';qAt=Date.now();qState='取得済み・公式情報も確認';}).catch(()=>{qState='取得失敗・公式情報を確認';if(!qAt)quake.textContent='地震情報取得不可・公式情報を確認';})
+  get(551).then(a=>{
+   const x=a?.[0];if(x?.code!==551||!x.earthquake||typeof x.earthquake.time!=='string')throw Error('format');
+   const e=x.earthquake,scale=scaleText[e.maxScale]||'不明',points=Array.isArray(x.points)?x.points.map(p=>({pref:p?.pref,addr:p?.addr,isArea:p?.isArea,scale:p?.scale})):[];
+   quakeData={maxScale:e.maxScale,domesticTsunami:e.domesticTsunami,points};
+   quakeKey=JSON.stringify([x.id,e.time,e.maxScale,e.hypocenter?.name,e.domesticTsunami,points]);
+   setText(quake,'最新取得地震情報：'+e.time+' / '+(e.hypocenter?.name||'震源不明')+' / 最大震度 '+scale+'。津波の有無は公式情報を確認。');
+   qAt=Date.now();qState='取得済み・公式情報も確認';
+  }).catch(()=>{qState='取得失敗・公式情報を確認';if(!qAt)setText(quake,'地震情報取得不可・公式情報を確認');})
  ]);
  }finally{busy=false;refresh.disabled=false;paint();}
 }
 refresh.onclick=update;
 document.addEventListener('eging-page-change',syncDisaster);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});
-window.addEventListener('pageshow',update);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncDisaster();update();}});
+window.addEventListener('pageshow',()=>{syncDisaster();update();});
 setInterval(syncDisaster,1000);setInterval(update,60000);
-paint();update();
+setupLocation();paint();update();
 })();
 </script>
 <script>
@@ -328,7 +486,7 @@ function resetAll(){document.querySelectorAll("main > section:not(.lab-page) sel
 document.querySelectorAll("main > section:not(.lab-page) select").forEach(e=>e.addEventListener("change",update));update();
 </script>
 <script>
-/* EGING LAB V1.4.7 */
+/* EGING LAB V1.4.8 */
 (() => {
 'use strict';
 const TEST=location.pathname.split('/').pop().toLowerCase()==='test.html';
@@ -1122,7 +1280,7 @@ function renderDashboard(){
  h+='<div class="notice">'+(w.weather_code>=95?'雷雨の予報あり。屋外での活動は避け、公式情報を確認してください。<br>':'')+'このスコアで安全性は判断できません。荒天時や警報・注意報発表時は無理な釣行を避けてください。公式警報は現在の発表状況であり、選択した未来時刻の警報ではありません。表示がなくても安全を保証しません。矢印は風が吹いていく方向です。<br><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁</a> ・ <a href="https://www6.kaiho.mlit.go.jp/keihou_chuihou.html" target="_blank" rel="noopener">海の安全情報</a></div>';
  h+='<button data-fc="link" '+(!hasWeather||!num(w.weather_code)||Date.now()-loadedAt>=6*3600000?'disabled':'')+'>この地域・時刻を COLOR SELECTOR へ</button><p class="note">参考スコア：風速、降水確率、朝夕の時間帯を使った未検証の独自指数。釣果・水温・潮汐の学習は未導入。</p><p class="note">データ提供：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）。天気・海況は地域代表地点のモデル予測。</p>';
  {h+='<h2 style="margin-top:20px">MY STATISTICS</h2>'+metrics([['TOTAL',db.catches.reduce((s,c)=>s+c.count,0)+'杯'],['MAX',Math.max(0,...db.catches.map(c=>c.weight))+'g'],['EGI BOX',db.egis.length+'本']]);}
- h+='<details class="ul-roadmap"><summary>COMING SOON / 今後の搭載予定</summary><ul><li>文字サイズ変更</li><li>現在地連動型防災・共通化</li><li>詳細地図・予報地点拡充</li><li>写真登録・詳細分析</li><li>クラウド同期・ウィジェット</li><li>多言語対応・ひと休み</li></ul><small>未実装。内容・時期は変更される場合があります。</small></details>';
+ h+='<details class="ul-roadmap"><summary>COMING SOON / 今後の搭載予定</summary><ul><li>文字サイズ変更</li><li>防災UIの他アプリ共通化・位置取得の拡充</li><li>詳細地図・予報地点拡充</li><li>写真登録・詳細分析</li><li>クラウド同期・ウィジェット</li><li>多言語対応・ひと休み</li></ul><small>未実装。内容・時期は変更される場合があります。</small></details>';
  root.innerHTML=h;if(linkedTide&&(activePage==='forecast'))drawForecastTide(linkedTide);const visible=new Set([...root.querySelectorAll("[data-alert-key]")].map(e=>e.dataset.alertKey));for(const k of alertStates.keys())if(!visible.has(k))alertStates.delete(k);
 }
 $('dashboard-content').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.region)chooseRegion(b.dataset.region);else if(b.dataset.mode){fcMode=b.dataset.mode;renderDashboard();}else if(b.dataset.day){chosenDate=b.dataset.day;dayPinned=true;renderDashboard();}else if(b.dataset.hour!==undefined){chosenHour=Number(b.dataset.hour);dayPinned=true;renderDashboard();}else if(b.dataset.fc==='now'){dayPinned=false;chosenDate=today();chosenHour=new Date().getHours();renderDashboard();}else if(b.dataset.fc==='tide-detail'&&TIDE_FEATURES)openForecastTide();else if(b.dataset.fc==='save-forecast')saveForecastSnapshot();else if(b.dataset.fc==='delete-saved')deleteForecastSnapshot(b.dataset.savedId);else if(b.dataset.fc==='refresh')refreshForecast(true);else if(b.dataset.fc==='link')linkForecast();});
@@ -1133,12 +1291,12 @@ const finalRender=render;render=function(){finalRender();if(activePage==='foreca
 if(TEST){
  const tools=document.createElement('div');tools.className='notice';tools.innerHTML='<strong>TEST BUILD / テスト専用操作</strong><p>本番データは読み込みません。サンプルは架空の記録です。</p><button type="button" id="test-sample">サンプルデータ追加</button><button type="button" id="test-reset">テストデータのみ初期化</button><a href="./index.html" style="display:block;text-align:center;margin-top:12px;padding:12px;border:1px solid #e4c47c;border-radius:10px;color:#e4c47c;text-decoration:none">本番環境へ戻る</a>'; $('lab-settings').append(tools);
  $('test-sample').onclick=()=>{if(locked)return alert('先にテストデータを初期化してください。');if(db.egis.some(e=>e.id==='test-sample-egi'))return alert('サンプル登録済みです。');const egi={id:'test-sample-egi',maker:'TEST',name:'サンプルエギ',color:'サンプル橙',family:'オレンジ',base:'金',size:'3.5',type:'ノーマル',memo:'架空のデータ'};const c={id:uid(),date:today(),field:'架空フィールド',time:'日中',water:'不明',memo:'テスト専用',egi:{...egi},count:2,weight:500,species:'アオリイカ'};const t={id:uid(),date:today(),field:'架空フィールド',egiId:egi.id,name:egi.name,count:2,purpose:'通常釣行'};if(commit({...db,egis:[...db.egis,egi],catches:[...db.catches,c],trips:[...(db.trips||[]),t]}))render();};
- $('test-reset').onclick=()=>{if(!confirm('テスト専用の記録と地域設定を削除しますか？ 本番データは変更しません。'))return;try{localStorage.removeItem(KEY);localStorage.removeItem(forecastKey);localStorage.removeItem(tideRefKey);location.reload();}catch(e){alert('初期化できませんでした。');}};
+ $('test-reset').onclick=()=>{if(!confirm('テスト専用の記録と地域設定を削除しますか？ 本番データは変更しません。'))return;try{localStorage.removeItem(KEY);localStorage.removeItem(forecastKey);localStorage.removeItem(tideRefKey);localStorage.removeItem('eging-lab-test-location-v148');location.reload();}catch(e){alert('初期化できませんでした。');}};
 }
 resetEgi();resetCatch();render();applyAuto();showPage('forecast');
-header.querySelector('p').textContent=TEST?'VERSION / V1.4.7 TEST':'VERSION / V1.4.7';document.getElementById('boot-warning').hidden=true;
+header.querySelector('p').textContent=TEST?'VERSION / V1.4.8 TEST':'VERSION / V1.4.8';document.getElementById('boot-warning').hidden=true;
 
 })();
 </script>
 </body></html>
-<!-- EGING LAB V1.4.7 END -->
+<!-- EGING LAB V1.4.8 END -->

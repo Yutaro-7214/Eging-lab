@@ -201,6 +201,20 @@ body[data-lab-page="forecast"] #disaster-limited button{display:none}
 .record-photo p{margin:6px 0 0;overflow-wrap:anywhere}.record-photo button{font-size:.8125rem;margin:8px 0 0}
 .record-photo-history{margin:10px 0;color:var(--blue);font-size:.875rem}.record-photo-history summary{cursor:pointer}
 .egi-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.egi-actions button{padding:9px 3px;white-space:normal}
+
+.coast-picker{margin:12px 0;padding:12px;background:#142737;border:1px solid var(--line);border-radius:12px}
+.coast-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--blue)}
+.coast-head strong{font-size:.9375rem}.coast-head small{font-size:.6875rem;text-align:right}
+.coast-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:8px 0 0}
+.coast-fields label{margin:0 0 4px}.coast-fields select{font-size:.875rem;padding:9px 6px}
+.coast-sub{margin:6px 0 0;overflow-wrap:anywhere}
+.coast-list{margin:14px 0}.coast-list .coast-head{padding:3px 0 6px}
+.coast-row{display:flex;align-items:center;text-align:left;gap:8px;padding:9px 8px;margin:5px 0;background:#142737;border:1px solid var(--line);font-size:.8125rem}
+.coast-row.active{border-color:var(--gold);background:#283d4c}.coast-squid{width:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.coast-row-name{flex:1;min-width:0;overflow-wrap:anywhere}.coast-row-name b,.coast-row-name small,.coast-wx small{display:block}.coast-row-name small,.coast-wx small{font-size:.6875rem}
+.coast-wx{display:flex;align-items:center;gap:4px;flex-shrink:0;white-space:nowrap}.coast-wx b,.coast-wx small{font-variant-numeric:tabular-nums}.coast-score{min-width:25px;text-align:right;white-space:nowrap;flex-shrink:0}
+.coast-date{grid-template-columns:1fr}
+@media(max-width:370px){.coast-fields{grid-template-columns:1fr}.coast-row{gap:5px}.coast-wx .wind-arrow{display:none}}
 </style>
 </head>
 <body><main>
@@ -256,7 +270,7 @@ body[data-lab-page="forecast"] #disaster-limited button{display:none}
 </main>
 <button id="ul-top" type="button" aria-label="ページ上部へ戻る" hidden>↑</button>
 <script>
-/* V1.4.9: independent navigation and disaster display, before the large app script. */
+/* V1.5.0: independent navigation and disaster display, before the large app script. */
 (()=>{
 'use strict';
 const top=document.getElementById('ul-top'),footerTop=document.getElementById('ul-footer-top');
@@ -494,7 +508,7 @@ function resetAll(){document.querySelectorAll("main > section:not(.lab-page) sel
 document.querySelectorAll("main > section:not(.lab-page) select").forEach(e=>e.addEventListener("change",update));update();
 </script>
 <script>
-/* EGING LAB V1.4.9 */
+/* EGING LAB V1.5.0 */
 (() => {
 'use strict';
 const TEST=location.pathname.split('/').pop().toLowerCase()==='test.html';
@@ -513,7 +527,7 @@ function validTripForecast(f){
  if(!f||f.version!==1||typeof f.id!=='string'||!f.id||typeof f.regionId!=='string'||!f.regionId||typeof f.regionName!=='string'||!f.regionName||!dateValue(f.date)||dateValue(f.date)!==f.date||!Number.isInteger(f.hour)||f.hour<0||f.hour>23||!Number.isSafeInteger(f.savedAt)||!Number.isSafeInteger(f.fetchedAt)||f.fetchedAt<=0||f.savedAt<f.fetchedAt||f.scoreMethod!=='weather-v1'||!(f.score===null||Number.isInteger(f.score)&&f.score>=1&&f.score<=5)||!Number.isFinite(f.weatherCode))return false;
  return ['temperature','windSpeed','windDirection','precipitation','waveHeight','seaTemperature'].every(k=>f[k]===null||Number.isFinite(f[k]));
 }
-// V1.4.9: one optional compressed JPEG per record; shared assets are included in JSON backups.
+// V1.5.0: one optional compressed JPEG per record; shared assets are included in JSON backups.
 const PHOTO_ITEM_LIMIT=80000,PHOTO_TOTAL_LIMIT=1200000,PHOTO_FILE_LIMIT=20*1024*1024;
 const photoDrafts=new Map();
 const photoIdValid=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(id);
@@ -784,6 +798,60 @@ const regions=[
  {id:'ashikita',name:'芦北',pref:'熊本県',district:'九州',lat:32.45,lon:130.48,seaLat:32.45,seaLon:130.44,x:72,y:66},
  {id:'minamata',name:'水俣',pref:'熊本県',district:'九州',lat:32.21,lon:130.40,seaLat:32.22,seaLon:130.34,x:59,y:87}
 ];
+// V1.5.0: coastal representative points, NOT fishing-access coordinates.
+// Existing seven IDs and their coordinates are retained without change.
+// New positions are rounded approximate area/port references, checked against
+// environment ministry coastal survey sites, official port/station lists,
+// NII Geoshape census centroids, Digital Agency ABR-derived town representative
+// points, and publicly listed port positions. Coordinates are area/model references, not precise access points.
+// Marine API prefers offshore model cells near the requested coordinate.
+const coastalGroups=[
+ {id:'ariake',name:'有明海沿岸',defaultId:'uto'},
+ {id:'uki-north',name:'宇城・上天草北部',defaultId:'misumi'},
+ {id:'kamishima',name:'天草上島',defaultId:'ryugatake'},
+ {id:'islands',name:'天草離島',defaultId:'goshoura'},
+ {id:'shimoshima',name:'天草下島・苓北',defaultId:'ushibuka'},
+ {id:'yatsushiro-sea',name:'八代海沿岸',defaultId:'ashikita'}
+];
+const legacyGroup={uto:'ariake',misumi:'uki-north',kamiamakusa:'uki-north',ryugatake:'kamishima',ushibuka:'shimoshima',ashikita:'yatsushiro-sea',minamata:'yatsushiro-sea'};
+for(const r of regions){r.group=legacyGroup[r.id];r.overview=true;}
+const additionalRegions=[
+ // id, label, group, municipality, representative lat, lon, JMA municipality code, reference tide station
+ ['arao','荒尾','ariake','荒尾市',32.960,130.430,'4320400',''],
+ ['nagasu','長洲','ariake','長洲町',32.927,130.442,'4336800',''],
+ ['tamana-ohama','玉名・大浜','ariake','玉名市',32.883,130.538,'4320600',''],
+ ['kumamoto-port','熊本港','ariake','熊本市',32.764,130.590,'4310000','KU'],
+ ['otao','大田尾','uki-north','宇城市',32.635,130.478,'4321300','MS'],
+ ['tobase','戸馳島','uki-north','宇城市',32.596,130.495,'4321300','MS'],
+ ['shiranui','不知火・松合','uki-north','宇城市',32.636,130.600,'4321300','O5'],
+ ['oyano-ebito','大矢野・江樋戸','uki-north','上天草市',32.582,130.416,'4321200','MS'],
+ ['matsushima','松島・合津','uki-north','上天草市',32.520,130.426,'4321200','MS'],
+ ['himedo','姫戸','kamishima','上天草市',32.436,130.415,'4321200','O5'],
+ ['kuradake','倉岳・棚底','kamishima','天草市',32.407,130.342,'4321500','O5'],
+ ['goshoura','御所浦','islands','天草市',32.338,130.338,'4321500',''],
+ ['makishima','牧島','islands','天草市',32.354,130.319,'4321500',''],
+ ['yokoura','横浦','islands','天草市',32.367,130.348,'4321500',''],
+ ['yushima','湯島','islands','上天草市',32.603,130.337,'4321200',''],
+ ['hondo','本渡','shimoshima','天草市',32.456,130.200,'4321500','HS'],
+ ['itsuwa','五和・鬼池','shimoshima','天草市',32.546,130.190,'4321500',''],
+ ['reihoku','苓北・富岡','shimoshima','苓北町',32.518,130.035,'4353100','RH'],
+ ['shimoda','天草町・下田','shimoshima','天草市',32.412,130.032,'4321500',''],
+ ['sakitsu','河浦・崎津','shimoshima','天草市',32.312,130.027,'4321500',''],
+ ['yatsushiro','八代','yatsushiro-sea','八代市',32.516,130.553,'4320200','O5'],
+ ['tsunagi','津奈木・福浜','yatsushiro-sea','津奈木町',32.261,130.434,'4348400','O7']
+].map(([id,name,group,city,lat,lon,warning,tide])=>({id,name,group,city,pref:'熊本県',district:'九州',lat,lon,seaLat:lat,seaLon:lon,warning,tide,overview:false}));
+regions.push(...additionalRegions);
+const groupFor=r=>coastalGroups.find(g=>g.id===r?.group)||coastalGroups[0];
+const groupSites=id=>regions.filter(r=>r.group===id);
+const groupPointOptions=(id,selected)=>groupSites(id).map(a=>'<option value="'+esc(a.id)+'" '+(selected===a.id?'selected':'')+'>'+esc(a.name)+'</option>').join('');
+function allPointOptions(selected){
+ return coastalGroups.map(g=>'<optgroup label="'+esc(g.name)+'">'+groupPointOptions(g.id,selected)+'</optgroup>').join('');
+}
+function chooseGroup(id){
+ const g=coastalGroups.find(g=>g.id===id);if(!g)return;
+ if(groupFor(region()).id!==g.id)chooseRegion(g.defaultId);
+}
+
 const forecastKey=TEST?'eging-lab-test-forecast-v130':'eging-lab-forecast-v130';
 let prefs={region:'ryugatake'},wx={},marine={},loadedAt=0,fcState='未取得',marineState='未取得',loading=false,lastAttempt=0,activePage='forecast',fcMode='map',chosenDate=today(),chosenHour=new Date().getHours(),dayPinned=false,conditionMode='auto',manualFields=new Set(),linkedLabel='';
 try{const p=JSON.parse(localStorage.getItem(forecastKey)||'null');if(p&&regions.some(r=>r.id===p.region))prefs.region=p.region;}catch(e){}
@@ -797,6 +865,9 @@ const glyphs={home:'<path d="M3 10l9-7 9 7v10h-6v-7H9v7H3z"/>',forecast:'<circle
 const icon=id=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+glyphs[id]+'</svg>';
 function squid(level,sz=30){const color=level?scoreColors[level-1]:'#8295a4';return '<svg aria-hidden="true" width="'+sz+'" height="'+Math.round(sz*1.22)+'" viewBox="-21 -28 42 56" style="color:'+color+'"><path d="M0-25 Q-18-11-12 3 Q-9 12 0 12 Q9 12 12 3 Q18-11 0-25Z" fill="currentColor"/><path d="M-8 9q-6 9-5 15M-4 10q-2 10-2 14M0 10v16M4 10q2 10 2 14M8 9q6 9 5 15" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="-4" cy="3" r="1.7" fill="#102635"/><circle cx="4" cy="3" r="1.7" fill="#102635"/></svg>';}
 const warningCity={uto:'4321100',misumi:'4321300',kamiamakusa:'4321200',ryugatake:'4321200',ushibuka:'4321500',ashikita:'4348200',minamata:'4320500'};
+for(const r of additionalRegions)warningCity[r.id]=r.warning;
+const legacyCity={uto:'宇土市',misumi:'宇城市',kamiamakusa:'上天草市',ryugatake:'上天草市',ushibuka:'天草市',ashikita:'芦北町',minamata:'水俣市'};
+for(const r of regions)if(!r.city)r.city=legacyCity[r.id];
 const warningNames={'02':'暴風雪警報','03':'大雨警報','04':'洪水警報','05':'暴風警報','06':'大雪警報','07':'波浪警報','08':'高潮警報','10':'大雨注意報','12':'大雪注意報','13':'風雪注意報','14':'雷注意報','15':'強風注意報','16':'波浪注意報','17':'融雪注意報','18':'洪水注意報','19':'高潮注意報','20':'濃霧注意報','21':'乾燥注意報','22':'なだれ注意報','23':'低温注意報','24':'霜注意報','25':'着氷注意報','26':'着雪注意報','32':'暴風雪特別警報','33':'大雨特別警報','35':'暴風特別警報','36':'大雪特別警報','37':'波浪特別警報','38':'高潮特別警報'};
 let warningData=null,warningAt=0,warningState='未取得';
 function windLabel(w){const d=w.wind_direction_10m;return num(d)?['北','北北東','北東','東北東','東','東南東','南東','南南東','南','南南西','南西','西南西','西','西北西','北西','北北西'][Math.round(((d%360+360)%360)/22.5)%16]+'の風':'風向未取得';}
@@ -822,13 +893,45 @@ function score(rid,date,h){const w=at(wx[rid],date,h);if(!num(w.wind_speed_10m)|
 function dayScore(rid,date){const values=Array.from({length:24},(_,h)=>score(rid,date,h)).filter(num);return values.length?Math.max(...values):null;}
 function dates(){const d=wx[region().id]?.daily?.time;if(Array.isArray(d)&&d.length)return d.slice(0,7);return Array.from({length:7},(_,i)=>{const x=new Date();x.setDate(x.getDate()+i);return [x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-');});}
 async function api(url,params){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try{const res=await fetch(url+'?'+new URLSearchParams(params),{signal:controller.signal});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(data.error)throw Error('API');return Array.isArray(data)?data:[data];}finally{clearTimeout(timer);}}
-async function refreshForecast(force=false){if(loading)return;if(!force&&((loadedAt&&Date.now()-loadedAt<30*60000)||(lastAttempt&&Date.now()-lastAttempt<5*60000)))return;lastAttempt=Date.now();loading=true;fcState='取得中';marineState='取得中';renderDashboard();const warningReq=refreshWarnings();const common={timezone:'Asia/Tokyo',forecast_days:'7'};
- const wReq=api('https://api.open-meteo.com/v1/forecast',{...common,latitude:regions.map(r=>r.lat).join(','),longitude:regions.map(r=>r.lon).join(','),current:'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m',hourly:'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,precipitation_probability,wind_gusts_10m',daily:'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max',wind_speed_unit:'ms'});
- const mReq=api('https://marine-api.open-meteo.com/v1/marine',{...common,latitude:regions.map(r=>r.seaLat).join(','),longitude:regions.map(r=>r.seaLon).join(','),hourly:'wave_height,sea_surface_temperature,sea_level_height_msl,ocean_current_velocity'});
- await Promise.all([wReq.then(a=>{if(a.length!==regions.length||a.some(x=>!Array.isArray(x.hourly?.time)))throw Error('incomplete');wx=Object.fromEntries(regions.map((r,i)=>[r.id,a[i]]));loadedAt=Date.now();fcState='取得済み';if(conditionMode==='auto')applyAuto();}).catch(()=>{fcState=loadedAt?'更新失敗・前回データ':'取得できません';}).finally(renderDashboard),mReq.then(a=>{if(a.length!==regions.length)throw Error('incomplete');marine=Object.fromEntries(regions.map((r,i)=>[r.id,a[i]]));marineState='取得済み';}).catch(()=>{marine={};marineState='取得できません';}).finally(renderDashboard)]);
- await warningReq;loading=false;renderDashboard();}
+// Request coordinates in bounded batches; never shift a partial response onto the wrong site.
+// On partial weather success discard unsuccessful locations instead of assigning stale data a new timestamp.
+const FORECAST_BATCH_SIZE=10;
+async function forecastBatches(url,params,kind){
+ const batches=[];
+ for(let i=0;i<regions.length;i+=FORECAST_BATCH_SIZE)batches.push(regions.slice(i,i+FORECAST_BATCH_SIZE));
+ const results=await Promise.allSettled(batches.map(async batch=>{
+  const latitude=batch.map(r=>kind==='marine'?r.seaLat:r.lat).join(','),longitude=batch.map(r=>kind==='marine'?r.seaLon:r.lon).join(',');
+  const rows=await api(url,{...params,latitude,longitude});
+  if(rows.length!==batch.length)throw Error('incomplete batch');
+  return batch.flatMap((r,i)=>{
+   const x=rows[i],h=x?.hourly;
+   if(!Array.isArray(h?.time)||!h.time.length||x.error)return [];
+   const fields=kind==='marine'?['wave_height','sea_surface_temperature','sea_level_height_msl']:['weather_code'];
+   if(!fields.some(k=>Array.isArray(h[k])&&h[k].some(num)))return [];
+   return [[r.id,x]];
+  });
+ }));
+ const entries=results.flatMap(result=>result.status==='fulfilled'?result.value:[]);
+ return {data:Object.fromEntries(entries),count:entries.length};
+}
+function batchStatus(count){return count===regions.length?'取得済み':'一部取得（'+count+'/'+regions.length+'地点）';}
+async function refreshForecast(force=false){
+ if(loading)return;
+ if(!force&&((loadedAt&&Date.now()-loadedAt<30*60000)||(lastAttempt&&Date.now()-lastAttempt<5*60000)))return;
+ lastAttempt=Date.now();loading=true;fcState='取得中';marineState='取得中';renderDashboard();
+ const warningReq=refreshWarnings(),common={timezone:'Asia/Tokyo',forecast_days:'7'};
+ const wReq=forecastBatches('https://api.open-meteo.com/v1/forecast',{...common,current:'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m',hourly:'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,precipitation_probability,wind_gusts_10m',daily:'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max',wind_speed_unit:'ms'},'weather');
+ const mReq=forecastBatches('https://marine-api.open-meteo.com/v1/marine',{...common,cell_selection:'sea',hourly:'wave_height,sea_surface_temperature,sea_level_height_msl,ocean_current_velocity'},'marine');
+ try{
+  await Promise.all([
+   wReq.then(({data,count})=>{if(!count)throw Error('no weather');wx=data;loadedAt=Date.now();fcState=batchStatus(count);if(conditionMode==='auto')applyAuto();}).catch(()=>{fcState=loadedAt?'更新失敗・前回データ':'取得できません';}).finally(renderDashboard),
+   mReq.then(({data,count})=>{if(!count)throw Error('no marine');marine=data;marineState=batchStatus(count);}).catch(()=>{marine={};marineState='取得できません';}).finally(renderDashboard)
+  ]);
+  await warningReq;
+ }finally{loading=false;renderDashboard();}
+}
 function applyAuto(){if(conditionMode!=='auto')return;const now=localNow(),date=today(),h=now.getHours(),w=at(wx[region().id],date,h),c=loadedAt&&Date.now()-loadedAt<6*3600000?weatherChoice(w.weather_code):null;const values={season:season(date),time:band(date,h,now.getMinutes(),region().id),weather:c,moon:moonChoice(moonAge(date,h))};for(const [k,v] of Object.entries(values))if(v&&!manualFields.has(k))$(k).value=v;update();renderCondition();}
-function renderCondition(){const status=$('condition-sync');if(!status)return;status.textContent=conditionMode==='forecast'?linkedLabel+'（予報条件・手動変更可）':conditionMode==='auto'?(region().name+' / 現在日時 AUTO'+(loadedAt&&Date.now()-loadedAt<6*3600000?'・天候連携':'・天候未連携')+(manualFields.size?' / 手動項目あり':'')):'MANUAL / 手動';}
+function renderCondition(){const status=$('condition-sync');if(!status)return;status.textContent=conditionMode==='forecast'?linkedLabel+'（予報条件・手動変更可）':conditionMode==='auto'?(region().name+' / 現在日時 AUTO'+(loadedAt&&Date.now()-loadedAt<6*3600000&&num(at(wx[region().id],today(),new Date().getHours()).weather_code)?'・天候連携':'・天候未連携')+(manualFields.size?' / 手動項目あり':'')):'MANUAL / 手動';}
 for(const id of ['season','time','weather','moon'])$(id).addEventListener('change',e=>{if(e.isTrusted){manualFields.add(id);renderCondition();}});
 autoButton.textContent='AUTO / 現在の条件に戻す';autoButton.onclick=()=>{conditionMode='auto';manualFields.clear();applyAuto();};
 document.addEventListener('condition-reset',()=>{conditionMode='auto';manualFields.clear();applyAuto();});
@@ -858,7 +961,7 @@ function forecastSaveAllowed(w,now=Date.now()){
  return !loading&&loadedAt>0&&now>=loadedAt&&now-loadedAt<6*3600000&&Number.isFinite(w?.weather_code);
 }
 function makeForecastSnapshot(r,date,hour,now=Date.now()){
- const w=at(wx[r.id],date,hour),m=marineState==='取得済み'?at(marine[r.id],date,hour):{};
+ const w=at(wx[r.id],date,hour),m=(marineState==='取得済み'||marineState.startsWith('一部取得'))?at(marine[r.id],date,hour):{};
  if(!forecastSaveAllowed(w,now)||!dateValue(date)||!Number.isInteger(hour)||hour<0||hour>23)return null;
  const n=v=>Number.isFinite(v)?v:null;
  const f={version:1,id:uid(),regionId:r.id,regionName:r.name,date,hour,savedAt:now,fetchedAt:loadedAt,score:score(r.id,date,hour),scoreMethod:'weather-v1',weatherCode:w.weather_code,temperature:n(w.temperature_2m),windSpeed:n(w.wind_speed_10m),windDirection:n(w.wind_direction_10m),precipitation:n(w.precipitation_probability),waveHeight:n(m.wave_height),seaTemperature:n(m.sea_surface_temperature)};
@@ -881,7 +984,7 @@ function savedForecastMarkup(open){
 
 const mapSVG='<svg viewBox="0 0 340 345" preserveAspectRatio="none" role="img" aria-label="熊本沿岸の概略図"><rect width="340" height="345" fill="#102635"/><path d="M130 0L170 26 187 43 219 32 244 0H340V345H169L182 310 160 294 177 270 204 254 216 227 210 195 227 166 214 139 186 121 158 120 132 135 119 124 145 105 180 73 164 42 140 23Z" fill="#354b49" stroke="#68807a" stroke-width="1.3"/><path d="M105 119L132 116 149 135 135 151 107 148 89 135Z M77 151L107 149 130 174 139 200 125 230 91 245 69 219 58 191Z M40 142L57 166 45 193 52 217 42 241 58 265 49 292 62 313 39 335 15 315 24 288 10 266 19 230 12 202 25 171Z" fill="#354b49" stroke="#68807a" stroke-width="1.3"/><text x="18" y="57" fill="#83a2b5" font-size="12">有明海</text><text x="146" y="185" fill="#83a2b5" font-size="12">八代海</text><text x="266" y="91" fill="#a4b4aa" font-size="13">熊本県</text></svg>';
 page('dashboard','<div id="dashboard-content"></div>');
-page('settings',`<h2>SETTINGS / 設定</h2><label for="settings-font">文字サイズ</label><select id="settings-font"><option value="small">小さめ</option><option value="normal">標準</option><option value="large">大きめ</option></select><p class="note">地図のピン・グラフなど一部は固定サイズです。</p><h3>写真ストレージ</h3><p id="photo-storage-state" class="note"></p><p class="note">各記録1枚、端末内に圧縮保存。容量には上限があります。原画像は端末に残してください。</p><label>対象地方</label><select disabled><option>九州</option></select><label>都道府県</label><select disabled><option>熊本県</option></select><p class="note">現在対応：熊本県7エリア。地域ID・緯度経度で管理しているため、今後九州・全国へ追加可能です。</p><label>お気に入り地域</label><select id="settings-region">${regions.map(r=>'<option value="'+r.id+'">'+r.name+'</option>').join('')}</select><button data-open="backup">BACKUP / 保存・復元</button><h3>気象・海況データ</h3><p class="note"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。独自の加工・参考スコアを含みます。非商用利用向け。</p><p class="note">海況の値は近隣のモデル格子の参考値。港内・岸辺の実測ではありません。</p><p class="note"><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁の防災気象情報</a>　<a href="https://www6.kaiho.mlit.go.jp/keihou_chuihou.html" target="_blank" rel="noopener">海の安全情報</a></p>`);
+page('settings',`<h2>SETTINGS / 設定</h2><label for="settings-font">文字サイズ</label><select id="settings-font"><option value="small">小さめ</option><option value="normal">標準</option><option value="large">大きめ</option></select><p class="note">地図のピン・グラフなど一部は固定サイズです。</p><h3>写真ストレージ</h3><p id="photo-storage-state" class="note"></p><p class="note">各記録1枚、端末内に圧縮保存。容量には上限があります。原画像は端末に残してください。</p><label>対象地方</label><select disabled><option>九州</option></select><label>都道府県</label><select disabled><option>熊本県</option></select><p class="note">現在対応：熊本県 ${coastalGroups.length}エリア・${regions.length}代表地点（試験拡充）。地点は地域の代表位置であり、釣り可能な場所・立入許可を示しません。</p><label>お気に入り地域</label><select id="settings-region">${allPointOptions(prefs.region)}</select><button data-open="backup">BACKUP / 保存・復元</button><h3>気象・海況データ</h3><p class="note"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。独自の加工・参考スコアを含みます。非商用利用向け。</p><p class="note">海況の値は近隣のモデル格子の参考値。港内・岸辺の実測ではありません。</p><p class="note">代表地点の選定参考：<a href="https://www.biodic.go.jp/moni1000/seitaikei_6.html" target="_blank" rel="noopener">環境省沿岸調査</a>・<a href="https://geoshape.ex.nii.ac.jp/ka/" target="_blank" rel="noopener">国勢調査町丁・字等境界データ</a>・<a href="https://www.mlit.go.jp/kokudoseisaku/chirit/kokudoseisaku_chirit_tk_000049.html" target="_blank" rel="noopener">国土交通省離島情報</a>。</p><p class="note"><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁の防災気象情報</a>　<a href="https://www6.kaiho.mlit.go.jp/keihou_chuihou.html" target="_blank" rel="noopener">海の安全情報</a></p>`);
 for(const key of ['lab-egi','quick-egi','catch','trip'])photoBind(key);initFontSize();photoRefreshUsage();
 $('settings-region').onchange=()=>chooseRegion($('settings-region').value);$('settings-region').value=prefs.region;
 const tideStations={KU:'熊本',MS:'三角',HS:'本渡瀬戸',RH:'苓北',O5:'八代',O7:'水俣'};
@@ -954,6 +1057,7 @@ function tideCalendarMarkup(date){
  return c?'<div class="tide-cal"><div><small>潮回り（旧暦方式）</small><b>'+c.group+'</b></div><div><small>月齢（正午）</small><strong>'+c.age.toFixed(1)+'</strong> 日<small>月の状態（概算）：'+phase+'付近</small></div></div><p class="note tide-method">潮名：朔の日を1日目とした旧暦方式。実際の潮差や他の方式による潮名とは異なる場合があります。<a href="'+tideCalendarSource(date)+'" target="_blank" rel="noopener">国立天文台</a>・<a href="https://www.jha.or.jp/jp/shop/products/suiro/pdf/suiro139.pdf#page=58" target="_blank" rel="noopener">日本水路協会（旧暦潮名表）</a></p>':'<p class="note">潮回りは2026～2027年対応です。</p>';
 }
 const tideRegionDefaults={uto:'KU',misumi:'MS',kamiamakusa:'MS',ryugatake:'O5',ushibuka:'',ashikita:'O5',minamata:'O7'};
+for(const r of additionalRegions)tideRegionDefaults[r.id]=r.tide;
 const tideRefKey=TEST?'eging-lab-test-tide-reference-v137':'eging-lab-tide-reference-v137';
 let tideOverrides={};
 if(TIDE_FEATURES)try{
@@ -1355,6 +1459,18 @@ $('dashboard-settings').onclick=()=>showPage('settings');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)showPage(b.dataset.open);});
 function metrics(data){return '<div class="metrics">'+data.map(([l,v])=>'<div><small>'+esc(l)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>';}
 function mapMetrics(w,m){const value=(v,u)=>num(v)&&v>=0?v.toFixed(1)+u:'--'+u;return '<div class="pin-metrics"><span>'+value(w.wind_speed_10m,'m/s')+'</span><span class="pin-wave"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4Q3 1 5 4T9 4T13 4M1 9Q3 6 5 9T9 9T13 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'+value(m.wave_height,'m')+'</span></div>';}
+function coastPicker(r){
+ const g=groupFor(r),members=groupSites(g.id);
+ return '<div class="coast-picker"><div class="coast-head"><strong>予報地点</strong><small>'+regions.length+'地点 / '+coastalGroups.length+'エリア</small></div><div class="coast-fields"><div><label for="fc-group">エリア</label><select id="fc-group">'+coastalGroups.map(a=>'<option value="'+a.id+'" '+(g.id===a.id?'selected':'')+'>'+esc(a.name)+'（'+groupSites(a.id).length+'）</option>').join('')+'</select></div><div><label for="fc-region">地点</label><select id="fc-region">'+groupPointOptions(g.id,r.id)+'</select></div></div><p class="note coast-sub">'+esc(r.city||g.name)+' / '+esc(r.name)+' · 地域の代表地点</p></div>';
+}
+function coastSiteRows(r,date,hour){
+ const g=groupFor(r);
+ return '<div class="coast-list"><div class="coast-head"><strong>'+esc(g.name)+'</strong><small>'+groupSites(g.id).length+'地点</small></div>'+groupSites(g.id).map(a=>{
+  const s=score(a.id,date,hour),w=at(wx[a.id],date,hour),m=at(marine[a.id],date,hour);
+  return '<button type="button" class="coast-row '+(a.id===r.id?'active':'')+'" data-region="'+a.id+'" '+(a.id===r.id?'aria-current="true"':'')+'><span class="coast-squid">'+squid(s,s?16+s*3:18)+'</span><span class="coast-row-name"><b>'+esc(a.name)+'</b><small>'+esc(a.city||g.name)+'</small></span><span class="coast-wx">'+windArrow(w)+'<span><b>'+fmt(w.wind_speed_10m,'m/s')+'</b><small>波 '+fmt(m.wave_height,'m')+'</small></span></span><strong class="coast-score" style="color:'+(s?scoreColors[s-1]:'#8295a4')+'">'+(s?s+'/5':'—')+'</strong></button>';
+ }).join('')+'</div>';
+}
+
 function renderDashboard(){
  const root=$('dashboard-content');if(!root)return;const r=region(),allDates=dates(),validDay=allDates.includes(chosenDate);if(!validDay){chosenDate=allDates[0];chosenHour=0;}
  const d=daily(wx[r.id],chosenDate),w=at(wx[r.id],chosenDate,chosenHour),m=at(marine[r.id],chosenDate,chosenHour),now=wx[r.id]?.current||{},td=daily(wx[r.id],today()),level=score(r.id,chosenDate,chosenHour),dateLabel=chosenDate+' '+String(chosenHour).padStart(2,'0')+':00',hasWeather=!!loadedAt;
@@ -1362,33 +1478,34 @@ function renderDashboard(){
  const quickOpen=root.querySelector('#forecast-quick')?.open===true,savedOpen=root.querySelector('#fc-saved-list')?.open===true;
  let h='<div class="fc-title"><h2 style="margin:0">九州 / 熊本県</h2><button data-open="settings">地域設定</button></div>';
  h+='<p class="note" style="margin:8px 0">データ：'+esc(fcState)+(loadedAt?' / '+esc(new Date(loadedAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',hour12:false})):'')+' <button type="button" data-fc="refresh" style="width:auto;margin:0 0 0 4px;padding:4px 8px;font-size:0.6875rem" '+(loading?'disabled':'')+'>更新</button></p>';
+ h+=coastPicker(r);
  h+=safetyAlerts(r,w,m);
  {h+='<div class="weather-card"><small>TODAY’S WEATHER / '+esc(r.name)+'</small><div class="weather-main"><div class="wx-icon">'+weatherIcon(now.weather_code)+'</div><div class="temp">'+fmt(now.temperature_2m,'℃',0)+'</div><div class="wx-detail"><b>'+weatherName(now.weather_code)+'</b><br>最高 '+fmt(td.temperature_2m_max,'°',0)+' / 最低 '+fmt(td.temperature_2m_min,'°',0)+'<br>降水確率最大 '+fmt(td.precipitation_probability_max,'%',0)+'</div></div>'+metrics([['風速',fmt(now.wind_speed_10m,'m/s')],['湿度',fmt(now.relative_humidity_2m,'%',0)],['日の入り',td.sunset?.slice(11)||'—']])+(TIDE_FEATURES?tideHomeMarkup(r):'')+'</div>';}
  {h+='<details id="forecast-quick" class="forecast-quick" '+(quickOpen?'open':'')+'><summary>QUICK ACCESS / ショートカット</summary><div class="quick-grid">'+[['selector','COLOR SELECTOR','カラー選択','egi'],['roulette','EGI ROULETTE','抽選','egi'],['box','EGI BOX','手持ちエギ','egi'],['catch','CATCH LOG','釣果登録','log'],['trip','FISHING LOG','釣行・現地調査','log'],['analysis','DATA ANALYSIS','分析','analysis']].map(([id,n,j,g])=>'<button data-open="'+id+'">'+icon(g)+'<span>'+n+'<small>'+j+'</small></span></button>').join('')+'</div></details>';}
  h+='<div class="fc-title"><h2 style="margin:0">EGING FORECAST</h2><small>参考スコア</small></div><div class="fc-tabs">'+[['map','MAP'],['list','LIST'],['weekly','WEEKLY']].map(([v,t])=>'<button data-mode="'+v+'" class="'+(fcMode===v?'active':'')+'">'+t+'</button>').join('')+'</div>';
  if(fcMode==='map'){
- h+='<div class="map-wrap">'+mapSVG+regions.map(a=>{const s=score(a.id,chosenDate,chosenHour),pw=at(wx[a.id],chosenDate,chosenHour),pm=at(marine[a.id],chosenDate,chosenHour);return '<button type="button" class="map-pin '+(a.id===r.id?'active':'')+'" data-region="'+a.id+'" style="left:'+a.x+'%;top:'+a.y+'%" aria-label="'+a.name+' '+(s?s+'/5':'未取得')+'"><div class="wind-pair">'+squid(s,s?16+s*4:18)+windArrow(pw)+mapMetrics(pw,pm)+'</div><span class="pin-name">'+a.name+' '+(s||'—')+'</span></button>';}).join('')+'</div><div class="legend">'+scoreColors.map((c,i)=>'<span>'+squid(i+1,12+i*3)+(i+1)+'</span>').join('')+'</div><small>地図は概略図。選択時刻：'+dateLabel+'。風速・波高は予報値（海況は参考値）。小・灰 1 → 大・赤 5。釣果確率・安全判定ではありません。</small>';
+ h+='<div class="map-wrap">'+mapSVG+regions.filter(a=>a.overview).map(a=>{const s=score(a.id,chosenDate,chosenHour),pw=at(wx[a.id],chosenDate,chosenHour),pm=at(marine[a.id],chosenDate,chosenHour);return '<button type="button" class="map-pin '+(a.id===r.id?'active':'')+'" data-region="'+a.id+'" style="left:'+a.x+'%;top:'+a.y+'%" aria-label="'+a.name+' '+(s?s+'/5':'未取得')+'"><div class="wind-pair">'+squid(s,s?16+s*4:18)+windArrow(pw)+mapMetrics(pw,pm)+'</div><span class="pin-name">'+a.name+' '+(s||'—')+'</span></button>';}).join('')+'</div><div class="legend">'+scoreColors.map((c,i)=>'<span>'+squid(i+1,12+i*3)+(i+1)+'</span>').join('')+'</div><small>広域概略図は従来の7代表地点のみ。詳細地点は下の一覧から選択。選択時刻：'+dateLabel+'。風速・波高は予報値（海況は参考値）。小・灰 1 → 大・赤 5。釣果確率・安全判定ではありません。</small>'+coastSiteRows(r,chosenDate,chosenHour);
  }else if(fcMode==='list'){
- h+=regions.map(a=>{const s=score(a.id,chosenDate,chosenHour);return '<button class="fc-row '+(a.id===r.id?'active':'')+'" data-region="'+a.id+'">'+squid(s,s?15+s*4:18)+windArrow(at(wx[a.id],chosenDate,chosenHour))+'<b class="grow">'+a.name+'</b><div class="fc-bar"><i style="width:'+((s||0)*20)+'%;background:'+(s?scoreColors[s-1]:'#617384')+'"></i></div><b>'+(s?s+'/5':'—')+'</b></button>';}).join('');
+ h+=coastSiteRows(r,chosenDate,chosenHour);
  }else{
  h+='<p class="note">'+esc(r.name)+' / 週間予報（日内最大スコア）</p><div class="week-grid">'+allDates.map(date=>{const x=daily(wx[r.id],date),s=dayScore(r.id,date);return '<button data-day="'+date+'" class="'+(date===chosenDate?'active':'')+'">'+date.slice(5).replace('-','/')+'<span>'+weatherIcon(x.weather_code)+'</span>'+squid(s,s?12+s*3:16)+'<b>'+(s?s+'/5':'—')+'</b><small>'+fmt(x.temperature_2m_max,'°',0)+'</small></button>';}).join('')+'</div>';
  }
- h+='<div class="fc-select"><div><label for="fc-region">エリア</label><select id="fc-region">'+regions.map(a=>'<option value="'+a.id+'" '+(a.id===r.id?'selected':'')+'>'+a.name+'</option>').join('')+'</select></div><div><label for="fc-date">日付</label><select id="fc-date">'+allDates.map(a=>'<option '+(a===chosenDate?'selected':'')+'>'+a+'</option>').join('')+'</select></div></div>';
+ h+='<div class="fc-select coast-date"><div><label for="fc-date">日付</label><select id="fc-date">'+allDates.map(a=>'<option '+(a===chosenDate?'selected':'')+'>'+a+'</option>').join('')+'</select></div></div>';
  h+='<div class="fc-title" style="margin-top:20px"><h2 style="margin:0">'+r.name+' / HOURLY</h2><b style="color:'+(level?scoreColors[level-1]:'#8295a4')+'">'+(level?level+' / 5':'— / 5')+'</b></div><p class="note">'+dateLabel+' / '+(level?scoreLabels[level-1]:'未評価')+'</p>';
  h+=forecastHourlyMarkup(r,chosenDate,chosenHour,linkedTide);
  if(linkedTide)h+=forecastTideMarkup(linkedTide);
  h+='<button type="button" data-fc="now" style="width:auto;margin:8px 0;padding:5px 12px;font-size:0.75rem">現在日時に戻す</button><label for="fc-hour">選択時刻（24時間）</label><select id="fc-hour">'+Array.from({length:24},(_,i)=>'<option value="'+i+'" '+(i===chosenHour?'selected':'')+'>'+String(i).padStart(2,'0')+':00</option>').join('')+'</select>';
  h+='<div class="trip-condition"><h3>予報を保存 / 答え合わせ</h3><p class="note">選択中の地域・日時の参考スコアと気象・海況を保存し、後日 FISHING LOG で連携できます。</p><button type="button" data-fc="save-forecast" '+(forecastSaveAllowed(w)?'':'disabled')+'>この予報を保存</button>'+savedForecastMarkup(savedOpen)+'</div>';
  h+=metrics([['天候',weatherName(w.weather_code)],['気温',fmt(w.temperature_2m,'℃')],['風速',fmt(w.wind_speed_10m,'m/s')],['降水確率',fmt(w.precipitation_probability,'%',0)],['風向',windLabel(w)],['突風',fmt(w.wind_gusts_10m,'m/s')],['月齢（概算）',fmt(moonAge(chosenDate,chosenHour),'日')],['波高（参考）',fmt(m.wave_height,'m')],['海面水温（参考）',fmt(m.sea_surface_temperature,'℃')],['潮位偏差※',fmt(m.sea_level_height_msl,'m',2)]]);
- h+='<p class="note">海況：'+marineState+'。※海面高さは平均海面基準のモデル値。港の潮見表・干満時刻ではありません。潮流・濁りは手動設定。</p>';
+ h+='<p class="note">海況：'+marineState+'。'+(!Object.hasOwn(marine,r.id)?'この地点の海況は未取得です。':'近隣の海上モデル格子の参考値です。')+'※海面高さは平均海面基準のモデル値。港の潮見表・干満時刻ではありません。潮流・濁りは手動設定。</p>';
  h+='<div class="notice">'+(w.weather_code>=95?'雷雨の予報あり。屋外での活動は避け、公式情報を確認してください。<br>':'')+'このスコアで安全性は判断できません。荒天時や警報・注意報発表時は無理な釣行を避けてください。公式警報は現在の発表状況であり、選択した未来時刻の警報ではありません。表示がなくても安全を保証しません。矢印は風が吹いていく方向です。<br><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁</a> ・ <a href="https://www6.kaiho.mlit.go.jp/keihou_chuihou.html" target="_blank" rel="noopener">海の安全情報</a></div>';
  h+='<button data-fc="link" '+(!hasWeather||!num(w.weather_code)||Date.now()-loadedAt>=6*3600000?'disabled':'')+'>この地域・時刻を COLOR SELECTOR へ</button><p class="note">参考スコア：風速、降水確率、朝夕の時間帯を使った未検証の独自指数。釣果・水温・潮汐の学習は未導入。</p><p class="note">データ提供：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）。天気・海況は地域代表地点のモデル予測。</p>';
  {h+='<h2 style="margin-top:20px">MY STATISTICS</h2>'+metrics([['TOTAL',db.catches.reduce((s,c)=>s+c.count,0)+'杯'],['MAX',Math.max(0,...db.catches.map(c=>c.weight))+'g'],['EGI BOX',db.egis.length+'本']]);}
- h+='<details class="ul-roadmap"><summary>COMING SOON / 今後の搭載予定</summary><ul><li>写真容量拡張・複数枚対応</li><li>防災UIの他アプリ共通化・位置取得の拡充</li><li>詳細地図・予報地点拡充</li><li>詳細分析の拡充</li><li>クラウド同期・ウィジェット</li><li>多言語対応・ひと休み</li></ul><small>未実装。内容・時期は変更される場合があります。</small></details>';
+ h+='<details class="ul-roadmap"><summary>COMING SOON / 今後の搭載予定</summary><ul><li>写真容量拡張・複数枚対応</li><li>防災UIの他アプリ共通化・位置取得の拡充</li><li>詳細地図・港単位の地点拡充</li><li>詳細分析の拡充</li><li>クラウド同期・ウィジェット</li><li>多言語対応・ひと休み</li></ul><small>未実装。内容・時期は変更される場合があります。</small></details>';
  root.innerHTML=h;if(linkedTide&&(activePage==='forecast'))drawForecastTide(linkedTide);const visible=new Set([...root.querySelectorAll("[data-alert-key]")].map(e=>e.dataset.alertKey));for(const k of alertStates.keys())if(!visible.has(k))alertStates.delete(k);
 }
 $('dashboard-content').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.region)chooseRegion(b.dataset.region);else if(b.dataset.mode){fcMode=b.dataset.mode;renderDashboard();}else if(b.dataset.day){chosenDate=b.dataset.day;dayPinned=true;renderDashboard();}else if(b.dataset.hour!==undefined){chosenHour=Number(b.dataset.hour);dayPinned=true;renderDashboard();}else if(b.dataset.fc==='now'){dayPinned=false;chosenDate=today();chosenHour=new Date().getHours();renderDashboard();}else if(b.dataset.fc==='tide-detail'&&TIDE_FEATURES)openForecastTide();else if(b.dataset.fc==='save-forecast')saveForecastSnapshot();else if(b.dataset.fc==='delete-saved')deleteForecastSnapshot(b.dataset.savedId);else if(b.dataset.fc==='refresh')refreshForecast(true);else if(b.dataset.fc==='link')linkForecast();});
-$('dashboard-content').addEventListener('change',e=>{if(e.target.id==='fc-region')chooseRegion(e.target.value);if(e.target.id==='fc-date'){chosenDate=e.target.value;dayPinned=true;renderDashboard();}if(e.target.id==='fc-hour'){chosenHour=Number(e.target.value);dayPinned=true;renderDashboard();}});
+$('dashboard-content').addEventListener('change',e=>{if(e.target.id==='fc-group')chooseGroup(e.target.value);if(e.target.id==='fc-region')chooseRegion(e.target.value);if(e.target.id==='fc-date'){chosenDate=e.target.value;dayPinned=true;renderDashboard();}if(e.target.id==='fc-hour'){chosenHour=Number(e.target.value);dayPinned=true;renderDashboard();}});
 function onResume(){if(document.hidden)return;if(!dayPinned){chosenDate=today();chosenHour=new Date().getHours();}applyAuto();if(activePage==='forecast'){renderDashboard();refreshForecast();}else if(activePage==='tide')refreshTideClock();}
 document.addEventListener('visibilitychange',onResume);window.addEventListener('pageshow',onResume);setInterval(onResume,60000);
 const finalRender=render;render=function(){finalRender();if(activePage==='forecast')renderDashboard();};
@@ -1398,9 +1515,9 @@ if(TEST){
  $('test-reset').onclick=()=>{if(!confirm('テスト専用の記録と地域設定を削除しますか？ 本番データは変更しません。'))return;try{localStorage.removeItem(KEY);localStorage.removeItem(forecastKey);localStorage.removeItem(tideRefKey);localStorage.removeItem('eging-lab-test-location-v148');localStorage.removeItem(fontKey);location.reload();}catch(e){alert('初期化できませんでした。');}};
 }
 resetEgi();resetCatch();render();applyAuto();showPage('forecast');
-header.querySelector('p').textContent=TEST?'VERSION / V1.4.9 TEST':'VERSION / V1.4.9';document.getElementById('boot-warning').hidden=true;
+header.querySelector('p').textContent=TEST?'VERSION / V1.5.0 TEST':'VERSION / V1.5.0';document.getElementById('boot-warning').hidden=true;
 
 })();
 </script>
 </body></html>
-<!-- EGING LAB V1.4.9 END -->
+<!-- EGING LAB V1.5.0 END -->

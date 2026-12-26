@@ -11,21 +11,21 @@
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#101c29;--panel:#192b3c;--line:#30475b;--muted:#a6bccd;--gold:#e4c47c;--blue:#9ac5da}
-body{margin:0;background:var(--bg);color:#edf3f8;font:15px/1.55 Arial,"Noto Sans JP",sans-serif}
+body{margin:0;background:var(--bg);color:#edf3f8;font:0.9375rem/1.55 Arial,"Noto Sans JP",sans-serif}
 main{max-width:600px;margin:auto;padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;gap:12px;padding:12px 0 20px;text-align:left}
 header img{width:54px!important;height:54px!important;border-radius:14px!important;display:block}
-header h1{font-size:22px;letter-spacing:1.5px;margin:0;line-height:1.2}
-header small{font-size:9px;letter-spacing:.7px}
-header p{font-size:10px;color:var(--muted);margin:3px 0 0}
+header h1{font-size:1.375rem;letter-spacing:1.5px;margin:0;line-height:1.2}
+header small{font-size:0.5625rem;letter-spacing:.7px}
+header p{font-size:0.625rem;color:var(--muted);margin:3px 0 0}
 .header-info{flex:1;min-width:0}
-header button{width:44px;height:44px;margin:0;padding:8px;font-size:22px}
-h2{font-size:15px;letter-spacing:1.4px;color:var(--blue);margin:0 0 14px}
-h3{font-size:14px;margin:12px 0 8px}
-small,.note{color:var(--muted);font-size:12px;line-height:1.65}
+header button{width:44px;height:44px;margin:0;padding:8px;font-size:1.375rem}
+h2{font-size:0.9375rem;letter-spacing:1.4px;color:var(--blue);margin:0 0 14px}
+h3{font-size:0.875rem;margin:12px 0 8px}
+small,.note{color:var(--muted);font-size:0.75rem;line-height:1.65}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;min-width:0}
-label{display:block;font-size:13px;color:#b5c9d9;margin:14px 0 6px}
-select,button,input,textarea{width:100%;min-width:0;padding:12px;border-radius:10px;border:1px solid #3e586c;background:#243b4e;color:#edf3f8;font:inherit;font-size:16px}
+label{display:block;font-size:0.8125rem;color:#b5c9d9;margin:14px 0 6px}
+select,button,input,textarea{width:100%;min-width:0;padding:12px;border-radius:10px;border:1px solid #3e586c;background:#243b4e;color:#edf3f8;font:inherit;font-size:1rem}
 button{cursor:pointer;margin-top:12px;touch-action:manipulation}
 button:hover{background:#34546b} button:disabled{opacity:.5;cursor:default}
 button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -37,17 +37,17 @@ textarea{min-height:90px;resize:vertical}
 .lab-wheel-wrap{position:relative;max-width:310px;margin:28px auto}.lab-wheel{width:100%;aspect-ratio:1;border-radius:50%;border:4px solid #30475b;transition:transform 3s cubic-bezier(.12,.75,.15,1)}
 .lab-pointer{position:absolute;z-index:3;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:28px solid white}
 .lab-wheel-center{position:absolute;inset:34%;border-radius:50%;background:#101c29;border:2px solid #30475b;display:grid;place-items:center;overflow:hidden}.lab-wheel-center img{width:85%;border-radius:20%}
-.lab-result{text-align:center;padding:18px;background:#142332;border-radius:12px;margin-top:16px;font-size:22px;font-weight:bold}
-.lab-item{padding:14px;background:#142332;border:1px solid #30475b;border-radius:12px;margin-top:12px;overflow-wrap:anywhere}.lab-item small{display:block;margin-top:6px;line-height:1.7;white-space:normal}.lab-item button{font-size:13px;padding:9px;margin-top:10px}.lab-delete{color:#f29a9a}
-.lab-bar{height:9px;background:#101c29;border-radius:8px;overflow:hidden;margin:7px 0 16px}.lab-bar-fill{height:100%;border-radius:8px}.lab-empty{color:#92a9bd;text-align:center;padding:20px 0;font-size:14px}.lab-stat{text-align:center;padding:15px;background:#142332;border-radius:12px}.lab-stat strong{display:block;font-size:28px;color:var(--blue);margin-top:8px}
-.wheel{position:relative;width:100%;max-width:330px;aspect-ratio:1;margin:20px auto;border-radius:50%}.center{position:absolute;inset:25%;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.center strong{font-size:25px;margin:10px 0}.result{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.swatch{width:42px;height:42px;border-radius:10px;flex-shrink:0}.detail{padding:12px;margin-top:12px;background:#142332;border-radius:10px;line-height:1.8;font-size:14px}
+.lab-result{text-align:center;padding:18px;background:#142332;border-radius:12px;margin-top:16px;font-size:1.375rem;font-weight:bold}
+.lab-item{padding:14px;background:#142332;border:1px solid #30475b;border-radius:12px;margin-top:12px;overflow-wrap:anywhere}.lab-item small{display:block;margin-top:6px;line-height:1.7;white-space:normal}.lab-item button{font-size:0.8125rem;padding:9px;margin-top:10px}.lab-delete{color:#f29a9a}
+.lab-bar{height:9px;background:#101c29;border-radius:8px;overflow:hidden;margin:7px 0 16px}.lab-bar-fill{height:100%;border-radius:8px}.lab-empty{color:#92a9bd;text-align:center;padding:20px 0;font-size:0.875rem}.lab-stat{text-align:center;padding:15px;background:#142332;border-radius:12px}.lab-stat strong{display:block;font-size:1.75rem;color:var(--blue);margin-top:8px}
+.wheel{position:relative;width:100%;max-width:330px;aspect-ratio:1;margin:20px auto;border-radius:50%}.center{position:absolute;inset:25%;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.center strong{font-size:1.5625rem;margin:10px 0}.result{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.swatch{width:42px;height:42px;border-radius:10px;flex-shrink:0}.detail{padding:12px;margin-top:12px;background:#142332;border-radius:10px;line-height:1.8;font-size:0.875rem}
 footer{text-align:center;padding:12px}
 .bottom-nav{position:fixed;z-index:50;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,600px);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#112333;border-top:1px solid #385367;box-shadow:0 -4px 22px #0004}
-.bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:0;padding:7px 2px;background:transparent;border:0;color:var(--muted);font-size:11px}.bottom-nav .active{color:var(--gold);background:#273b49}.bottom-nav svg{width:23px;height:23px}.subnav{display:flex;gap:6px;margin-bottom:13px}.subnav button{flex:1;margin:0;font-size:12px;padding:9px 3px}.subnav button.active,.fc-tabs button.active{border-color:var(--gold);color:var(--gold);background:#304658}
-.fc-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.fc-title button{width:auto;margin:0;font-size:12px;padding:7px 10px}.weather-card{padding:15px;border-radius:14px;background:#223d50;margin-bottom:14px}.weather-main{display:flex;align-items:center;gap:13px}.weather-main .wx-icon{font-size:45px;line-height:1}.weather-main .temp{font-size:40px;line-height:1.1;font-weight:700;letter-spacing:-2px}.weather-main .wx-detail{margin-left:auto;text-align:right;font-size:13px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.metrics>div{background:#142737;border-radius:8px;padding:9px 6px;text-align:center;min-width:0}.metrics b{display:block;font-size:15px;overflow-wrap:anywhere}.metrics small{font-size:10px}
-.fc-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}.fc-tabs button{font-size:12px;padding:9px 4px;margin:0}
-.map-wrap{position:relative;background:#102635;border-radius:12px;overflow:hidden;aspect-ratio:1/1.02}.map-wrap>svg{display:block;width:100%;height:100%}.map-pin{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;width:68px;min-height:54px;margin:0;padding:0;transform:translate(-50%,-50%);background:transparent;border:0;font-size:11px;line-height:1.2;text-shadow:0 1px 4px #000,0 0 5px #000}.map-pin:hover{background:#263c4955}.map-pin.active{outline:1px dashed var(--gold);border-radius:12px}.map-pin span{white-space:nowrap;font-weight:bold}.map-pin svg{flex-shrink:0}.legend{display:flex;justify-content:space-between;gap:2px;margin:10px 0}.legend span{font-size:10px;display:flex;align-items:center;gap:2px}
-.fc-row{display:flex;align-items:center;gap:8px;background:#142737;text-align:left;padding:10px 9px;margin:6px 0;font-size:13px}.fc-row.active{border-color:var(--gold)}.fc-row .grow{flex:1}.fc-row b{font-size:15px}.fc-bar{height:6px;border-radius:6px;background:#354959;flex:1;overflow:hidden}.fc-bar i{display:block;height:100%;border-radius:6px}
+.bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:0;padding:7px 2px;background:transparent;border:0;color:var(--muted);font-size:0.6875rem}.bottom-nav .active{color:var(--gold);background:#273b49}.bottom-nav svg{width:23px;height:23px}.subnav{display:flex;gap:6px;margin-bottom:13px}.subnav button{flex:1;margin:0;font-size:0.75rem;padding:9px 3px}.subnav button.active,.fc-tabs button.active{border-color:var(--gold);color:var(--gold);background:#304658}
+.fc-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.fc-title button{width:auto;margin:0;font-size:0.75rem;padding:7px 10px}.weather-card{padding:15px;border-radius:14px;background:#223d50;margin-bottom:14px}.weather-main{display:flex;align-items:center;gap:13px}.weather-main .wx-icon{font-size:2.8125rem;line-height:1}.weather-main .temp{font-size:2.5rem;line-height:1.1;font-weight:700;letter-spacing:-2px}.weather-main .wx-detail{margin-left:auto;text-align:right;font-size:0.8125rem}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.metrics>div{background:#142737;border-radius:8px;padding:9px 6px;text-align:center;min-width:0}.metrics b{display:block;font-size:0.9375rem;overflow-wrap:anywhere}.metrics small{font-size:0.625rem}
+.fc-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}.fc-tabs button{font-size:0.75rem;padding:9px 4px;margin:0}
+.map-wrap{position:relative;background:#102635;border-radius:12px;overflow:hidden;aspect-ratio:1/1.02}.map-wrap>svg{display:block;width:100%;height:100%}.map-pin{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;width:68px;min-height:54px;margin:0;padding:0;transform:translate(-50%,-50%);background:transparent;border:0;font-size:11px;line-height:1.2;text-shadow:0 1px 4px #000,0 0 5px #000}.map-pin:hover{background:#263c4955}.map-pin.active{outline:1px dashed var(--gold);border-radius:12px}.map-pin span{white-space:nowrap;font-weight:bold}.map-pin svg{flex-shrink:0}.legend{display:flex;justify-content:space-between;gap:2px;margin:10px 0}.legend span{font-size:0.625rem;display:flex;align-items:center;gap:2px}
+.fc-row{display:flex;align-items:center;gap:8px;background:#142737;text-align:left;padding:10px 9px;margin:6px 0;font-size:0.8125rem}.fc-row.active{border-color:var(--gold)}.fc-row .grow{flex:1}.fc-row b{font-size:0.9375rem}.fc-bar{height:6px;border-radius:6px;background:#354959;flex:1;overflow:hidden}.fc-bar i{display:block;height:100%;border-radius:6px}
 .fc-linked-hourly{grid-template-columns:repeat(25,minmax(0,1fr));gap:0;margin:0 8px 0 34px;position:relative}
 .fc-linked-hourly button{position:relative;width:calc(100% - 2px);margin:0 1px}
 .fc-linked-hourly button.active::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--gold);pointer-events:none}
@@ -55,97 +55,97 @@ footer{text-align:center;padding:12px}
 .fc-linked-axis{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));margin:4px 8px 10px 34px}
 .fc-linked-axis span{justify-self:center;white-space:nowrap}
 .fc-tide-inline{margin:12px 0 8px;padding:10px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
-.fc-tide-inline h3{margin:0;font-size:14px;color:var(--blue)}
+.fc-tide-inline h3{margin:0;font-size:0.875rem;color:var(--blue)}
 #fc-tide-canvas{display:block;width:100%;height:146px;margin:6px 0}
-.fc-tide-inline p{font-size:12px;margin:5px 0;font-variant-numeric:tabular-nums}
+.fc-tide-inline p{font-size:0.75rem;margin:5px 0;font-variant-numeric:tabular-nums}
 .fc-tide-inline .fc-tide-selected{color:var(--gold);font-weight:bold}
 .fc-tide-inline .fc-tide-now{color:#b8f29d}
 .fc-tide-inline .fc-tide-missing{color:var(--muted);padding:8px;background:#142332;border-radius:8px}
-.fc-tide-inline small{display:block;font-size:11px;color:var(--muted)}
-.fc-tide-inline button{font-size:12px;margin:8px 0 0;padding:8px}
-.fc-select{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.fc-select label{margin:0 0 4px}.fc-select select{font-size:14px;padding:10px}
-.hourly{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:end;gap:2px;height:110px;padding-top:8px;border-bottom:1px solid #617384}.hourly button{border:none;background:none;padding:0;margin:0;display:flex;align-items:end;height:100%;border-radius:3px;min-width:0}.hourly button.active{outline:1px solid var(--gold)}.hourly i{display:block;width:100%;border-radius:3px 3px 0 0;min-height:3px}.axis{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin:4px 0 10px}
-.week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.week-grid button{font-size:11px;display:flex;flex-direction:column;align-items:center;padding:8px 2px;margin:0;gap:5px}.week-grid button.active{border-color:var(--gold)}.week-grid b{font-size:12px}
-.notice{border:1px solid #80633e;border-radius:10px;background:#352b24;color:#f3d8a2;font-size:12px;padding:10px;margin:10px 0;line-height:1.65}.secondary{font-size:12px;color:var(--muted)}.status-dot{color:#93c9ac}
-.quick-grid button{font-size:13px;margin:0;display:flex;align-items:center;gap:10px;text-align:left;color:#edf3f8}.quick-grid button svg{width:23px;color:var(--blue);flex-shrink:0}.quick-grid small{display:block;font-size:10px}
+.fc-tide-inline small{display:block;font-size:0.6875rem;color:var(--muted)}
+.fc-tide-inline button{font-size:0.75rem;margin:8px 0 0;padding:8px}
+.fc-select{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.fc-select label{margin:0 0 4px}.fc-select select{font-size:0.875rem;padding:10px}
+.hourly{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:end;gap:2px;height:110px;padding-top:8px;border-bottom:1px solid #617384}.hourly button{border:none;background:none;padding:0;margin:0;display:flex;align-items:end;height:100%;border-radius:3px;min-width:0}.hourly button.active{outline:1px solid var(--gold)}.hourly i{display:block;width:100%;border-radius:3px 3px 0 0;min-height:3px}.axis{display:flex;justify-content:space-between;font-size:0.625rem;color:var(--muted);margin:4px 0 10px}
+.week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.week-grid button{font-size:0.6875rem;display:flex;flex-direction:column;align-items:center;padding:8px 2px;margin:0;gap:5px}.week-grid button.active{border-color:var(--gold)}.week-grid b{font-size:0.75rem}
+.notice{border:1px solid #80633e;border-radius:10px;background:#352b24;color:#f3d8a2;font-size:0.75rem;padding:10px;margin:10px 0;line-height:1.65}.secondary{font-size:0.75rem;color:var(--muted)}.status-dot{color:#93c9ac}
+.quick-grid button{font-size:0.8125rem;margin:0;display:flex;align-items:center;gap:10px;text-align:left;color:#edf3f8}.quick-grid button svg{width:23px;color:var(--blue);flex-shrink:0}.quick-grid small{display:block;font-size:0.625rem}
 @media(prefers-reduced-motion:reduce){.lab-wheel{transition-duration:.01s}}
-.wind-pair{display:flex;align-items:center;justify-content:center;gap:2px}.wind-arrow{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.safety-card{border:1px solid var(--alert);background:#142737;border-radius:12px;padding:12px;margin:10px 0;font-size:13px}.safety-card strong{color:var(--alert)}.map-pin .wind-pair{min-height:42px}.map-pin{width:78px}
+.wind-pair{display:flex;align-items:center;justify-content:center;gap:2px}.wind-arrow{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.safety-card{border:1px solid var(--alert);background:#142737;border-radius:12px;padding:12px;margin:10px 0;font-size:0.8125rem}.safety-card strong{color:var(--alert)}.map-pin .wind-pair{min-height:42px}.map-pin{width:78px}
 .map-pin{width:28%;max-width:112px;min-height:54px}.map-pin .wind-pair{gap:2px;min-height:42px}.map-pin .pin-metrics{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:10px;font-variant-numeric:tabular-nums;line-height:1.1}.map-pin .pin-metrics span{display:flex;align-items:center;gap:2px}.map-pin .pin-wave{color:#9ed9f6}.map-pin .wind-arrow{max-width:22px}.map-pin .wind-arrow svg{max-width:100%;height:auto}.map-pin .wind-pair>svg{max-width:30px;height:auto}.map-pin .pin-wave svg{width:12px;height:10px}.map-pin .pin-name{font-size:11px}
 @media(max-width:360px){.map-pin .pin-metrics{font-size:9px}.map-pin .wind-pair>svg{max-width:24px}.map-pin .wind-arrow{max-width:18px}}
-#disaster-panel{position:sticky;top:0;z-index:45;background:#192b3c;border:2px solid #8295a4;border-radius:12px;padding:12px;margin-bottom:12px;max-height:75vh;overflow:auto}#disaster-panel[data-level="Watch"]{border-color:#f97316;background:#39291c}#disaster-panel[data-level="Warning"]{border-color:#ef4444;background:#491f25}#disaster-panel[data-level="MajorWarning"]{border-color:#c084fc;background:#38204e}#disaster-panel strong{display:block;font-size:18px}#disaster-panel p{margin:6px 0}#disaster-panel button{width:auto;font-size:12px;padding:6px;margin:4px 0}body.tsunami-stop #lab-dashboard,body.tsunami-stop #wheel,body.tsunami-stop #results,body.tsunami-stop #details,body.tsunami-stop #lab-roulette{display:none!important}
-.alert-toggle{width:auto;margin:6px 0 0;padding:5px 10px;font-size:12px}.safety-card[data-collapsed="true"] .alert-detail{display:none}#disaster-panel[data-collapsed="true"] .disaster-detail{display:none}#disaster-panel[data-collapsed="true"]{position:relative}#disaster-panel .alert-toggle{display:block}
+#disaster-panel{position:sticky;top:0;z-index:45;background:#192b3c;border:2px solid #8295a4;border-radius:12px;padding:12px;margin-bottom:12px;max-height:75vh;overflow:auto}#disaster-panel[data-level="Watch"]{border-color:#f97316;background:#39291c}#disaster-panel[data-level="Warning"]{border-color:#ef4444;background:#491f25}#disaster-panel[data-level="MajorWarning"]{border-color:#c084fc;background:#38204e}#disaster-panel strong{display:block;font-size:1.125rem}#disaster-panel p{margin:6px 0}#disaster-panel button{width:auto;font-size:0.75rem;padding:6px;margin:4px 0}body.tsunami-stop #lab-dashboard,body.tsunami-stop #wheel,body.tsunami-stop #results,body.tsunami-stop #details,body.tsunami-stop #lab-roulette{display:none!important}
+.alert-toggle{width:auto;margin:6px 0 0;padding:5px 10px;font-size:0.75rem}.safety-card[data-collapsed="true"] .alert-detail{display:none}#disaster-panel[data-collapsed="true"] .disaster-detail{display:none}#disaster-panel[data-collapsed="true"]{position:relative}#disaster-panel .alert-toggle{display:block}
 #ul-top{position:fixed;right:max(16px,calc((100vw - 600px)/2 + 16px));bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;width:46px;height:46px;margin:0;padding:8px;border-radius:50%;background:#243b4e;color:var(--gold);box-shadow:0 2px 8px #0005} .ul-roadmap{margin-top:18px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#142332}.ul-roadmap summary{cursor:pointer;color:var(--gold);font-weight:bold}.ul-roadmap li{margin:8px 0;color:var(--muted)}
 /* TIDE BASIC */
-#lab-tide .fc-select input,#lab-tide .fc-select select{font-size:14px;padding:10px}
+#lab-tide .fc-select input,#lab-tide .fc-select select{font-size:0.875rem;padding:10px}
 #lab-tide .tide-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#lab-tide .tide-days button{font-size:13px;padding:8px 3px}
+#lab-tide .tide-days button{font-size:0.8125rem;padding:8px 3px}
 #lab-tide .tide-empty{padding:26px 10px;border:1px dashed var(--line);border-radius:12px;text-align:center;background:#142332;color:var(--muted)}
-#lab-tide .tide-summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 14px;font-size:12px;color:var(--muted);margin-bottom:10px}
+#lab-tide .tide-summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 14px;font-size:0.75rem;color:var(--muted);margin-bottom:10px}
 #lab-tide .tide-summary b{color:#edf3f8}
 #lab-tide .tide-graph{padding:7px 2px;background:#142332;border:1px solid var(--line);border-radius:12px}
 #lab-tide canvas{display:block;width:100%;height:190px}
-#lab-tide .tide-key{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;font-size:11px;color:#84d9e5;margin:8px 0}
+#lab-tide .tide-key{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;font-size:0.6875rem;color:#84d9e5;margin:8px 0}
 #lab-tide .tide-key span:nth-child(2),#lab-tide .high span{color:var(--gold)}
 #lab-tide .tide-key span:nth-child(3),#lab-tide .low span{color:#80c9f0}
-#tide-now-status{color:#b8f29d;font-size:12px;text-align:center;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+#tide-now-status{color:#b8f29d;font-size:0.75rem;text-align:center;margin:6px 0 10px;font-variant-numeric:tabular-nums}
 #tide-now-status[hidden]{display:none!important}
 #lab-tide .tide-events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
 #lab-tide .tide-event{background:#142332;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:3px}
-#lab-tide .tide-event b{font-size:22px;font-variant-numeric:tabular-nums}
-#lab-tide .tide-event strong{font-size:18px;font-weight:500}
+#lab-tide .tide-event b{font-size:1.375rem;font-variant-numeric:tabular-nums}
+#lab-tide .tide-event strong{font-size:1.125rem;font-weight:500}
 #lab-tide details{border-radius:10px;border:1px solid var(--line);padding:10px;margin:12px 0;background:#142332}
-#lab-tide summary{cursor:pointer;color:var(--blue);font-size:13px}
+#lab-tide summary{cursor:pointer;color:var(--blue);font-size:0.8125rem}
 #lab-tide .tide-hour-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:10px}
-#lab-tide .tide-hour-table div{display:flex;justify-content:space-between;gap:4px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12px}
-#lab-tide #tide-example{font-size:13px}
-#lab-tide input[type=file]{font-size:12px}
+#lab-tide .tide-hour-table div{display:flex;justify-content:space-between;gap:4px;padding:5px 0;border-bottom:1px solid var(--line);font-size:0.75rem}
+#lab-tide #tide-example{font-size:0.8125rem}
+#lab-tide input[type=file]{font-size:0.75rem}
 /* TIDE LINK / keep the existing dark navy & pale blue UI */
 .tide-home{border-top:1px solid #416075;margin-top:12px;padding-top:10px}
 .tide-homehead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
-.tide-badge{background:#354b49;color:#f1d395;border:1px solid #6c7662;border-radius:7px;padding:2px 10px;font-size:13px;font-weight:bold}
+.tide-badge{background:#354b49;color:#f1d395;border:1px solid #6c7662;border-radius:7px;padding:2px 10px;font-size:0.8125rem;font-weight:bold}
 .tide-homegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tide-homegrid>div{border-radius:9px;background:#102635;padding:9px;display:grid;text-align:center;gap:2px;min-width:0}
-.tide-homegrid b{font-size:18px;font-variant-numeric:tabular-nums}
+.tide-homegrid b{font-size:1.125rem;font-variant-numeric:tabular-nums}
 .tide-homegrid>div:first-child b{color:var(--gold)}
 .tide-homegrid>div:nth-child(2) b{color:#80c9f0}
-.tide-home-note{display:block;margin-top:6px;font-size:10px}
+.tide-home-note{display:block;margin-top:6px;font-size:0.625rem}
 .tide-cal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
 .tide-cal>div{background:#142332;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
 .tide-cal small{display:block}
-.tide-cal b,.tide-cal strong{font-size:24px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.tide-cal b,.tide-cal strong{font-size:1.5rem;font-variant-numeric:tabular-nums;color:var(--gold)}
 .tide-cal strong{color:var(--blue)}
-.tide-method{font-size:11px;margin:4px 0 12px}
+.tide-method{font-size:0.6875rem;margin:4px 0 12px}
 .tide-link-panel,.tide-logpanel,.tide-analysis{background:#142332;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
 .tide-link-panel p{margin:0}
-.tide-link-panel button,.tide-logpanel button{font-size:13px;padding:9px}
+.tide-link-panel button,.tide-logpanel button{font-size:0.8125rem;padding:9px}
 .tide-link-panel .lab-grid{gap:6px}
 .tide-link-panel .lab-grid button{margin-top:6px}
 .tide-logpanel h3,.tide-analysis h2{margin-top:0}
-.tide-logpanel #trip-tide-preview{color:var(--blue);font-size:13px;margin:10px 0}
+.tide-logpanel #trip-tide-preview{color:var(--blue);font-size:0.8125rem;margin:10px 0}
 .tide-analysis{margin-top:18px;padding:12px 8px}
 .tide-analysis-table{overflow-x:auto}
-.tide-analysis-table table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums}
+.tide-analysis-table table{width:100%;border-collapse:collapse;font-size:0.75rem;line-height:1.5;font-variant-numeric:tabular-nums}
 .tide-analysis-table th,.tide-analysis-table td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .tide-analysis-table th:first-child{text-align:left}
 .tide-analysis-table thead{color:var(--muted)}
 /* Catch-log tide / 24 h wave and HIT marker */
 #catch-tide-panel{margin:12px 0;padding:12px;min-width:0}
-#catch-tide-preview{color:var(--blue);font-size:13px;margin:9px 0}
+#catch-tide-preview{color:var(--blue);font-size:0.8125rem;margin:9px 0}
 .catch-tide-plot{padding:5px 2px 0;border-radius:12px;background:#102635;border:1px solid var(--line);overflow:hidden;min-width:0}
 .catch-tide-canvas{display:block;width:100%;height:176px}
-.catch-tide-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 12px;margin:7px 0;font-size:11px;color:var(--blue)}
+.catch-tide-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 12px;margin:7px 0;font-size:0.6875rem;color:var(--blue)}
 .catch-tide-legend .hit{color:var(--gold);font-weight:bold}
 .catch-tide-historynote{margin:8px 0}
 .catch-tide-historynote p{margin:6px 0}
 .catch-tide-history{border-radius:10px;background:#102635;border:1px solid var(--line);padding:9px;min-width:0}
-.catch-tide-history summary{color:var(--blue);font-size:13px;cursor:pointer}
+.catch-tide-history summary{color:var(--blue);font-size:0.8125rem;cursor:pointer}
 .catch-tide-history[open] summary{margin-bottom:9px}
-#catch-tide-graph .tide-empty{background:#102635;color:var(--muted);border:1px dashed var(--line);border-radius:9px;padding:18px 8px;text-align:center;font-size:13px}
+#catch-tide-graph .tide-empty{background:#102635;color:var(--muted);border:1px dashed var(--line);border-radius:9px;padding:18px 8px;text-align:center;font-size:0.8125rem}
 #ul-top[hidden],#disaster-panel[hidden],#disaster-toggle[hidden]{display:none!important}
-#ul-top{font-size:24px;line-height:1;display:grid;place-items:center;border:1px solid var(--gold)}
+#ul-top{font-size:1.5rem;line-height:1;display:grid;place-items:center;border:1px solid var(--gold)}
 #ul-footer-top{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;margin:0 auto 12px;padding:10px 16px;color:var(--gold);border-color:var(--line)}
 #disaster-panel[data-collapsed="true"] .disaster-detail{display:none}
-#disaster-panel[data-collapsed="true"] #disaster-status{font-size:11px;overflow-wrap:anywhere}
+#disaster-panel[data-collapsed="true"] #disaster-status{font-size:0.6875rem;overflow-wrap:anywhere}
 .bottom-nav [data-open="forecast"]{position:relative}
 body[data-tsunami-level="Watch"] .bottom-nav [data-open="forecast"]::after,body[data-tsunami-level="Warning"] .bottom-nav [data-open="forecast"]::after,body[data-tsunami-level="MajorWarning"] .bottom-nav [data-open="forecast"]::after{content:"";position:absolute;top:4px;right:15%;width:10px;height:10px;border:1px solid #112333;border-radius:50%;background:#ef4444}
 body[data-tsunami-level="Watch"] .bottom-nav [data-open="forecast"]::after{background:#f97316}
@@ -153,46 +153,54 @@ body[data-tsunami-level="Unknown"] .bottom-nav [data-open="forecast"]::after,bod
 body[data-tsunami-level=""]:is([data-quake-level="local"],[data-quake-level="regional"]) .bottom-nav [data-open="forecast"]::after{background:#f97316}
 #disaster-panel[data-level="Unknown"]{border-color:#ef4444;background:#491f25}
 .disaster-location{padding:8px 9px;margin:8px 0;background:#142737;border:1px solid var(--line);border-radius:9px}
-#disaster-location{font-weight:600;color:var(--blue);font-size:13px;margin:0}
-#location-time{display:block;font-size:11px;overflow-wrap:anywhere;margin:3px 0}
-#location-config summary{font-size:12px;color:var(--gold);cursor:pointer;margin:6px 0 0}
-#location-config label{font-size:12px;margin-top:8px}
-#location-config select,#location-config input{font-size:14px;padding:9px}
+#disaster-location{font-weight:600;color:var(--blue);font-size:0.8125rem;margin:0}
+#location-time{display:block;font-size:0.6875rem;overflow-wrap:anywhere;margin:3px 0}
+#location-config summary{font-size:0.75rem;color:var(--gold);cursor:pointer;margin:6px 0 0}
+#location-config label{font-size:0.75rem;margin-top:8px}
+#location-config select,#location-config input{font-size:0.875rem;padding:9px}
 .location-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #location-config .location-actions button{width:100%}
-#location-feedback{font-size:11px;overflow-wrap:anywhere}
+#location-feedback{font-size:0.6875rem;overflow-wrap:anywhere}
 .quake-card{background:#142737;border:1px solid #8295a4;border-radius:9px;padding:9px;margin:8px 0}
 #disaster-panel:is([data-quake-priority="local"],[data-quake-priority="regional"]) .quake-card{border-color:#f97316}
 #disaster-panel[data-quake-priority="critical"] .quake-card{border-color:#ef4444}
 .quake-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#quake-priority{font-size:12px;font-weight:700;color:#a6bccd}
+#quake-priority{font-size:0.75rem;font-weight:700;color:#a6bccd}
 #disaster-panel:is([data-quake-priority="local"],[data-quake-priority="regional"]) #quake-priority{color:#f9a35d}
 #disaster-panel[data-quake-priority="critical"] #quake-priority{color:#ff8989}
-#quake-dismiss{font-size:18px;min-width:36px;min-height:36px;line-height:1}
+#quake-dismiss{font-size:1.125rem;min-width:36px;min-height:36px;line-height:1}
 #quake-dismiss[hidden]{display:none!important}
 #disaster-panel[data-collapsed="false"] .disaster-official-compact{display:none}
-.disaster-official-compact{font-size:11px}
+.disaster-official-compact{font-size:0.6875rem}
 #disaster-limited[hidden]{display:none!important}
 /* The single forecast entry point owns the warning; no self-link is needed. */
 body[data-lab-page="forecast"] #disaster-limited button{display:none}
 .forecast-quick{border:1px solid var(--line);border-radius:12px;background:#142332;margin:0 0 14px;padding:10px 12px}
-.forecast-quick summary{cursor:pointer;color:var(--blue);font-size:13px;font-weight:600}
+.forecast-quick summary{cursor:pointer;color:var(--blue);font-size:0.8125rem;font-weight:600}
 .forecast-quick[open] summary{margin-bottom:10px}
-.forecast-quick .quick-grid button{min-height:48px;font-size:12px;min-width:0}
+.forecast-quick .quick-grid button{min-height:48px;font-size:0.75rem;min-width:0}
 .forecast-quick .quick-grid button span{min-width:0;overflow-wrap:anywhere}
 .trip-condition{background:#142332;border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0}
-.trip-condition h3{font-size:13px;color:var(--blue);margin:0 0 6px}
+.trip-condition h3{font-size:0.8125rem;color:var(--blue);margin:0 0 6px}
 .trip-condition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .trip-condition-grid>div{min-width:0}
-.trip-condition-grid label{font-size:12px;margin:4px 0}
-.trip-condition-grid select{font-size:14px;padding:10px;max-width:100%;min-width:0}
+.trip-condition-grid label{font-size:0.75rem;margin:4px 0}
+.trip-condition-grid select{font-size:0.875rem;padding:10px;max-width:100%;min-width:0}
 .trip-record-detail{border:1px solid var(--line);background:#142332;border-radius:10px;padding:9px;margin:8px 0}
-.trip-record-detail summary{font-size:12px;color:var(--blue);cursor:pointer;overflow-wrap:anywhere}
+.trip-record-detail summary{font-size:0.75rem;color:var(--blue);cursor:pointer;overflow-wrap:anywhere}
 .trip-record-detail p{overflow-wrap:anywhere}
 #trip-forecast-preview{overflow-wrap:anywhere}
 #trip-edit-state{color:var(--gold)}
 #trip-cancel[hidden],#trip-edit-state[hidden]{display:none!important}
 @media(max-width:320px){.trip-condition-grid{grid-template-columns:1fr}}
+
+:root{font-size:16px}:root[data-ui-font-size="small"]{font-size:14px}:root[data-ui-font-size="large"]{font-size:18px}
+.record-photo{margin:14px 0;padding:12px;background:#142737;border:1px solid var(--line);border-radius:12px}
+.record-photo label{margin-top:0}.record-photo input[type=file]{font-size:.8125rem;padding:8px}
+.record-photo img,.record-photo-history img{display:block;max-width:100%;max-height:260px;width:auto;height:auto;object-fit:contain;border-radius:8px;margin:10px auto}
+.record-photo p{margin:6px 0 0;overflow-wrap:anywhere}.record-photo button{font-size:.8125rem;margin:8px 0 0}
+.record-photo-history{margin:10px 0;color:var(--blue);font-size:.875rem}.record-photo-history summary{cursor:pointer}
+.egi-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.egi-actions button{padding:9px 3px;white-space:normal}
 </style>
 </head>
 <body><main>
@@ -248,7 +256,7 @@ body[data-lab-page="forecast"] #disaster-limited button{display:none}
 </main>
 <button id="ul-top" type="button" aria-label="ページ上部へ戻る" hidden>↑</button>
 <script>
-/* V1.4.8: independent navigation and disaster display, before the large app script. */
+/* V1.4.9: independent navigation and disaster display, before the large app script. */
 (()=>{
 'use strict';
 const top=document.getElementById('ul-top'),footerTop=document.getElementById('ul-footer-top');
@@ -486,7 +494,7 @@ function resetAll(){document.querySelectorAll("main > section:not(.lab-page) sel
 document.querySelectorAll("main > section:not(.lab-page) select").forEach(e=>e.addEventListener("change",update));update();
 </script>
 <script>
-/* EGING LAB V1.4.8 */
+/* EGING LAB V1.4.9 */
 (() => {
 'use strict';
 const TEST=location.pathname.split('/').pop().toLowerCase()==='test.html';
@@ -505,10 +513,104 @@ function validTripForecast(f){
  if(!f||f.version!==1||typeof f.id!=='string'||!f.id||typeof f.regionId!=='string'||!f.regionId||typeof f.regionName!=='string'||!f.regionName||!dateValue(f.date)||dateValue(f.date)!==f.date||!Number.isInteger(f.hour)||f.hour<0||f.hour>23||!Number.isSafeInteger(f.savedAt)||!Number.isSafeInteger(f.fetchedAt)||f.fetchedAt<=0||f.savedAt<f.fetchedAt||f.scoreMethod!=='weather-v1'||!(f.score===null||Number.isInteger(f.score)&&f.score>=1&&f.score<=5)||!Number.isFinite(f.weatherCode))return false;
  return ['temperature','windSpeed','windDirection','precipitation','waveHeight','seaTemperature'].every(k=>f[k]===null||Number.isFinite(f[k]));
 }
-function valid(d){return d&&Array.isArray(d.egis)&&Array.isArray(d.catches)&&d.egis.every(validEgi)&&d.catches.every(validCatch)&&(d.trips===undefined||(Array.isArray(d.trips)&&d.trips.every(t=>t&&['id','date','field','egiId','name'].every(k=>typeof t[k]==='string')&&Number.isSafeInteger(t.count)&&t.count>=0)))&&(d.forecastSnapshots===undefined||(Array.isArray(d.forecastSnapshots)&&d.forecastSnapshots.every(validTripForecast)));}
+// V1.4.9: one optional compressed JPEG per record; shared assets are included in JSON backups.
+const PHOTO_ITEM_LIMIT=80000,PHOTO_TOTAL_LIMIT=1200000,PHOTO_FILE_LIMIT=20*1024*1024;
+const photoDrafts=new Map();
+const photoIdValid=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(id);
+function photoDataValid(data){return typeof data==='string'&&data.length<=PHOTO_ITEM_LIMIT&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(data);}
+function photoRecords(d){return [...d.egis,...d.catches,...d.catches.map(c=>c.egi),...(d.trips||[])];}
+function photoRefs(d){return new Set(photoRecords(d).map(r=>r?.photoId).filter(id=>id!==undefined&&id!==null&&id!==''));}
+function validPhotoDb(d){
+ const assets=d.photoAssets===undefined?[]:d.photoAssets;
+ if(!Array.isArray(assets)||assets.length>2000)return false;
+ const ids=new Set();let total=0;
+ for(const a of assets){if(!a||!photoIdValid(a.id)||ids.has(a.id)||!photoDataValid(a.data))return false;ids.add(a.id);total+=a.data.length;if(total>PHOTO_TOTAL_LIMIT)return false;}
+ return photoRecords(d).every(r=>r&&(r.photoId===undefined||r.photoId===null||r.photoId===''||photoIdValid(r.photoId)&&ids.has(r.photoId)));
+}
+function photoPrepareDb(next,asset){
+ const refs=photoRefs(next),assets=[...(next.photoAssets||[])];
+ if(asset&&!assets.some(a=>a.id===asset.id))assets.push(asset);
+ const kept=assets.filter(a=>refs.has(a.id));
+ if(next.photoAssets===undefined&&!kept.length)return next;
+ return {...next,photoAssets:kept};
+}
+function photoLookup(id){return (db.photoAssets||[]).find(a=>a.id===id)||null;}
+function photoUsage(){return (db.photoAssets||[]).reduce((n,a)=>n+a.data.length,0);}
+function photoMarkup(key,label){
+ return `<div class="record-photo"><label for="${key}-photo-file">${label}（任意・1枚）</label><input type="file" id="${key}-photo-file" accept="image/*"><img id="${key}-photo-preview" hidden alt="登録する写真のプレビュー"><button type="button" id="${key}-photo-remove" hidden>写真を外す</button><p class="note" id="${key}-photo-status" aria-live="polite">写真なし</p></div>`;
+}
+function photoHistory(record,label){
+ const a=photoLookup(record.photoId);
+ return a&&photoDataValid(a.data)?`<details class="record-photo-history"><summary>${label}</summary><img loading="lazy" decoding="async" src="${a.data}" alt="${label}"></details>`:'';
+}
+function photoRender(key){
+ const s=photoDrafts.get(key),img=$(key+'-photo-preview'),status=$(key+'-photo-status');
+ if(!img||!status)return;
+ const a=s?.asset;img.hidden=!a;if(a)img.src=a.data;else img.removeAttribute('src');
+ $(key+'-photo-remove').hidden=!a&&!s?.busy;
+ status.textContent=s?.message||(a?'写真あり（保存時に反映）':'写真なし');
+}
+function photoLoad(key,id){
+ const input=$(key+'-photo-file');if(input)input.value='';
+ photoDrafts.set(key,{asset:photoLookup(id),busy:false,message:''});
+ photoRender(key);
+}
+function photoApply(key,record){
+ const state=photoDrafts.get(key);
+ if(state?.busy){alert('写真を処理中です。完了してから保存してください。');return null;}
+ if(state?.asset)record.photoId=state.asset.id;else delete record.photoId;
+ return record;
+}
+function photoPendingAsset(key){return photoDrafts.get(key)?.asset||null;}
+async function photoCompress(file){
+ if(!file||file.size<=0||file.size>PHOTO_FILE_LIMIT)throw Error('写真は20MB以下の画像を選択してください。');
+ const url=URL.createObjectURL(file);
+ try{
+  const img=new Image();
+  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('画像を読み込めません。JPEG・PNGなどをお試しください。'));img.src=url;});
+  if(!img.naturalWidth||!img.naturalHeight)throw Error('画像を読み込めません。');
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  if(!ctx)throw Error('この端末で画像を処理できません。');
+  for(const max of [768,640,512,384,256]){
+   const ratio=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+   canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio));
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   for(const q of [.8,.65,.5,.35]){
+    const data=canvas.toDataURL('image/jpeg',q);if(photoDataValid(data))return data;
+   }
+  }
+  throw Error('写真を圧縮できません。別の画像を選択してください。');
+ }finally{URL.revokeObjectURL(url);}
+}
+async function photoChoose(key,file){
+ if(!file)return;
+ const previous=photoDrafts.get(key)?.asset||null;
+ const state={asset:previous,busy:true,message:'写真を圧縮中…'};photoDrafts.set(key,state);photoRender(key);
+ try{const data=await photoCompress(file);if(photoDrafts.get(key)!==state)return;state.asset={id:uid(),data};state.message='写真を準備しました。記録を保存すると登録されます。';}
+ catch(e){if(photoDrafts.get(key)!==state)return;state.message=e?.message||'写真を処理できませんでした。';}
+ finally{if(photoDrafts.get(key)===state){state.busy=false;const input=$(key+'-photo-file');if(input)input.value='';photoRender(key);}}
+}
+function photoBind(key){
+ $(key+'-photo-file').addEventListener('change',e=>photoChoose(key,e.target.files?.[0]));
+ $(key+'-photo-remove').onclick=()=>photoLoad(key,null);photoLoad(key,null);
+}
+function photoRefreshUsage(){
+ const el=$('photo-storage-state');if(el)el.textContent=`登録写真 ${(db.photoAssets||[]).length}枚 / 写真容量 ${Math.round(photoUsage()/PHOTO_TOTAL_LIMIT*100)}%（圧縮データ）`;
+}
+const fontKey=TEST?'eging-lab-test-font-v149':'eging-lab-font-v149';
+const fontSizes={small:14,normal:16,large:18};
+function applyFontSize(value,save=false){
+ if(!Object.hasOwn(fontSizes,value))value='normal';
+ document.documentElement.dataset.uiFontSize=value;
+ if($('settings-font'))$('settings-font').value=value;
+ if(save)try{localStorage.setItem(fontKey,value);}catch(e){alert('文字サイズの設定を保存できませんでした。');}
+}
+function initFontSize(){let value='normal';try{value=localStorage.getItem(fontKey)||'normal';}catch(e){}applyFontSize(value);$('settings-font').onchange=()=>applyFontSize($('settings-font').value,true);}
+
+function valid(d){return d&&Array.isArray(d.egis)&&Array.isArray(d.catches)&&d.egis.every(validEgi)&&d.catches.every(validCatch)&&(d.trips===undefined||(Array.isArray(d.trips)&&d.trips.every(t=>t&&['id','date','field','egiId','name'].every(k=>typeof t[k]==='string')&&Number.isSafeInteger(t.count)&&t.count>=0)))&&(d.forecastSnapshots===undefined||(Array.isArray(d.forecastSnapshots)&&d.forecastSnapshots.every(validTripForecast)))&&validPhotoDb(d);}
 let db={egis:[],catches:[]},editing=null,editingCatch=null,rotation=0,spinning=false,locked=false;
 try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(!valid(d))throw Error('invalid');db=d;}}catch(e){locked=true;alert('保存データを読み込めません。上書きを停止しました。');}
-function commit(next){if(locked){alert('バックアップから復元してください。');return false;}try{localStorage.setItem(KEY,JSON.stringify(next));db=next;return true;}catch(e){alert('保存できませんでした。');return false;}}
+function commit(next,asset=null){if(locked){alert('バックアップから復元してください。');return false;}try{const prepared=photoPrepareDb(next,asset);if(!validPhotoDb(prepared)){alert('写真の保存容量を超えたか、写真データに問題があります。不要な写真を外すか、バックアップを確認してください。');return false;}localStorage.setItem(KEY,JSON.stringify(prepared));db=prepared;}catch(e){alert('保存できませんでした。端末の保存容量を確認してください。');return false;}photoRefreshUsage();return true;}
 const main=document.querySelector('main'),header=main.querySelector('header'),footer=main.querySelector('footer'),original=[...main.querySelectorAll(':scope > section')];
 const night=[...main.querySelectorAll('section')].find(e=>e.querySelector('h2')?.textContent.includes('NIGHT CONDITION'));if(night&&!original.includes(night))original.push(night);
 const nav=document.createElement('nav');nav.className='lab-nav';nav.innerHTML=[['selector','COLOR SELECTOR'],['roulette','EGI ROULETTE'],['box','EGI BOX'],['catch','CATCH LOG'],['trip','FISHING LOG'],['analysis','DATA ANALYSIS'],['backup','BACKUP']].map(([id,n])=>`<button data-page="${id}">${n}</button>`).join('');header.after(nav);
@@ -518,12 +620,12 @@ document.title=TEST?'EGING LAB / TEST BUILD':'EGING LAB';
 if(TEST){const badge=document.createElement('p');badge.textContent='TEST BUILD / テスト専用データ';badge.style.cssText='color:#ffc66d;background:#49351d;padding:4px 8px;border-radius:5px;font-weight:bold';header.querySelector('.header-info').append(badge);document.querySelector('link[rel=manifest]')?.remove();}
 for(const el of header.querySelectorAll('h1,h2')) el.textContent=el.textContent.replace(/YUTARO\s+/gi,'');
 function page(id,html){const el=document.createElement('section');el.id='lab-'+id;el.className='panel lab-page';el.hidden=true;el.innerHTML=html;footer?footer.before(el):main.append(el);}
-function egiForm(p,quick=false){return `<form id="${p}egi-form"><label>メーカー</label><input id="${p}maker" placeholder="YAMASHITA" required><label>エギ名称</label><input id="${p}name" placeholder="エギ王 K" required><label>カラー名称</label><input id="${p}color" placeholder="軍艦グリーン" required><label>カラー系統</label><select id="${p}family">${opts(palette.map(c=>c[0]))}</select><label>下地</label><select id="${p}base">${opts(['金','銀','赤','紫','虹','グロー','ケイムラ','その他','不明'])}</select><div class="lab-grid"><div><label>号数</label><select id="${p}size">${opts(['1.8','2.0','2.5','3.0','3.5','4.0','不明'],'3.5')}</select></div><div><label>沈下タイプ</label><select id="${p}type">${opts([...types,'その他・自由入力'],'ノーマル')}</select></div></div><div id="${p}detail-wrap" hidden><label>詳細沈下タイプ</label><input id="${p}detail" placeholder="スーパーシャローなど"></div><label>沈下速度（秒/m）・任意</label><input id="${p}sink-rate" type="number" min="0.1" step="any" placeholder="8.0"><label>FABRIC / 布の種類</label><select id="${p}fabric">${opts(fabrics)}</select><label>RATTLE / ラトル</label><select id="${p}rattle">${opts(rattles)}</select><label>MEMO / 特徴・備考</label><textarea id="${p}egi-memo" placeholder="カラー番号、限定モデル、特徴など"></textarea><button id="${p}egi-save" type="submit">${quick?'ADD & SELECT / 登録して選択':'ADD EGI / 登録'}</button><button id="${p}egi-cancel" type="button" ${quick?'':'hidden'}> ${quick?'閉じる':'編集キャンセル'}</button></form>`;}
+function egiForm(p,quick=false){return `<form id="${p}egi-form"><label>メーカー</label><input id="${p}maker" placeholder="YAMASHITA" required><label>エギ名称</label><input id="${p}name" placeholder="エギ王 K" required><label>カラー名称</label><input id="${p}color" placeholder="軍艦グリーン" required><label>カラー系統</label><select id="${p}family">${opts(palette.map(c=>c[0]))}</select><label>下地</label><select id="${p}base">${opts(['金','銀','赤','紫','虹','グロー','ケイムラ','その他','不明'])}</select><div class="lab-grid"><div><label>号数</label><select id="${p}size">${opts(['1.8','2.0','2.5','3.0','3.5','4.0','不明'],'3.5')}</select></div><div><label>沈下タイプ</label><select id="${p}type">${opts([...types,'その他・自由入力'],'ノーマル')}</select></div></div><div id="${p}detail-wrap" hidden><label>詳細沈下タイプ</label><input id="${p}detail" placeholder="スーパーシャローなど"></div><label>沈下速度（秒/m）・任意</label><input id="${p}sink-rate" type="number" min="0.1" step="any" placeholder="8.0"><label>FABRIC / 布の種類</label><select id="${p}fabric">${opts(fabrics)}</select><label>RATTLE / ラトル</label><select id="${p}rattle">${opts(rattles)}</select><label>MEMO / 特徴・備考</label><textarea id="${p}egi-memo" placeholder="カラー番号、限定モデル、特徴など"></textarea>${photoMarkup(p+"egi","エギ写真")}<button id="${p}egi-save" type="submit">${quick?'ADD & SELECT / 登録して選択':'ADD EGI / 登録'}</button><button id="${p}egi-cancel" type="button" ${quick?'':'hidden'}> ${quick?'閉じる':'編集キャンセル'}</button></form>`;}
 page('roulette',`<h2>EGI ROULETTE</h2><small>LET FATE CHOOSE YOUR COLOR.</small><label>MODE / 抽選モード</label><select id="lab-mode"><option value="random">RANDOM / 全カラー</option><option value="smart">SMART / 推奨上位3色</option><option value="my">MY EGI / 手持ちエギ</option></select><div class="lab-wheel-wrap"><div class="lab-pointer"></div><div class="lab-wheel" id="lab-wheel"></div><div class="lab-wheel-center"><img src="./icon-192.png" alt=""></div></div><div id="lab-candidates" class="note"></div><div id="lab-selected" class="lab-result">READY</div><button id="lab-spin">SPIN ROULETTE</button>`);
 page('box',`<h2>EGI BOX</h2><small>YOUR EGI COLLECTION</small>${egiForm('lab-')}<h2>MY COLLECTION</h2><div id="lab-egi-list"></div>`);
-page('catch',`<h2>CATCH LOG</h2><small>RECORD YOUR SUCCESS.</small><div id="quick-wrap" hidden><h2>QUICK EGI REGISTRATION</h2>${egiForm('quick-',true)}</div><form id="lab-catch-form"><label>釣行日（手入力）</label><input id="lab-date" placeholder="YYYY-MM-DD" required><div class="lab-grid"><div><label>カレンダー選択</label><input type="date" id="lab-calendar"></div><div><label>今日の日付</label><button type="button" id="lab-today">TODAY / 今日</button></div></div><label>フィールド</label><input id="lab-field" list="lab-fields" required placeholder="釣り場を入力"><datalist id="lab-fields">${opts(['大田尾','三角','大矢野','龍ヶ岳'])}</datalist><label>エリア・任意</label><input id="lab-area"><label>魚種</label><select id="lab-species">${opts(['不明','アオリイカ','モンゴウイカ','コウイカ','ケンサキイカ','その他'])}</select><label>サイズ(cm)・任意</label><input id="lab-length" type="number" min="0.1" step="any"><label>ヒットエギ</label><select id="lab-hit-egi" required></select><button type="button" id="lab-quick-open">＋ NEW EGI / 新規エギ登録</button><div class="lab-grid"><div><label>重量(g)・任意</label><input type="number" id="lab-weight" min="1" step="1" placeholder="1000"></div><div><label>釣果数(杯)</label><input type="number" id="lab-count" min="1" step="1" value="1" required></div></div><label>ヒット時刻・任意（24時間）</label><input id="lab-hit-time" placeholder="05:42" pattern="([01][0-9]|2[0-3]):[0-5][0-9]"><label>時間帯</label><select id="lab-time">${opts(['朝まずめ','日中','夕まずめ','夜間'])}</select><label>潮の濁り</label><select id="lab-water">${opts(['澄み潮','薄濁り','強い濁り','不明'],'不明')}</select><label>メモ</label><textarea id="lab-memo" placeholder="潮流、ヒット状況など"></textarea><button id="lab-catch-save" type="submit">SAVE CATCH / 釣果登録</button><button id="lab-catch-cancel" type="button" hidden>編集キャンセル</button></form><h2>CATCH HISTORY</h2><div id="lab-catch-list"></div>`);
+page('catch',`<h2>CATCH LOG</h2><small>RECORD YOUR SUCCESS.</small><div id="quick-wrap" hidden><h2>QUICK EGI REGISTRATION</h2>${egiForm('quick-',true)}</div><form id="lab-catch-form"><label>釣行日（手入力）</label><input id="lab-date" placeholder="YYYY-MM-DD" required><div class="lab-grid"><div><label>カレンダー選択</label><input type="date" id="lab-calendar"></div><div><label>今日の日付</label><button type="button" id="lab-today">TODAY / 今日</button></div></div><label>フィールド</label><input id="lab-field" list="lab-fields" required placeholder="釣り場を入力"><datalist id="lab-fields">${opts(['大田尾','三角','大矢野','龍ヶ岳'])}</datalist><label>エリア・任意</label><input id="lab-area"><label>魚種</label><select id="lab-species">${opts(['不明','アオリイカ','モンゴウイカ','コウイカ','ケンサキイカ','その他'])}</select><label>サイズ(cm)・任意</label><input id="lab-length" type="number" min="0.1" step="any"><label>ヒットエギ</label><select id="lab-hit-egi" required></select><button type="button" id="lab-quick-open">＋ NEW EGI / 新規エギ登録</button><div class="lab-grid"><div><label>重量(g)・任意</label><input type="number" id="lab-weight" min="1" step="1" placeholder="1000"></div><div><label>釣果数(杯)</label><input type="number" id="lab-count" min="1" step="1" value="1" required></div></div><label>ヒット時刻・任意（24時間）</label><input id="lab-hit-time" placeholder="05:42" pattern="([01][0-9]|2[0-3]):[0-5][0-9]"><label>時間帯</label><select id="lab-time">${opts(['朝まずめ','日中','夕まずめ','夜間'])}</select><label>潮の濁り</label><select id="lab-water">${opts(['澄み潮','薄濁り','強い濁り','不明'],'不明')}</select><label>メモ</label><textarea id="lab-memo" placeholder="潮流、ヒット状況など"></textarea>${photoMarkup("catch","釣果写真")}<button id="lab-catch-save" type="submit">SAVE CATCH / 釣果登録</button><button id="lab-catch-cancel" type="button" hidden>編集キャンセル</button></form><h2>CATCH HISTORY</h2><div id="lab-catch-list"></div>`);
 page('analysis',`<h2>DATA ANALYSIS</h2><div class="lab-grid"><div class="lab-stat"><small>TOTAL CATCH</small><strong id="lab-total">0</strong>杯</div><div class="lab-stat"><small>MAX WEIGHT</small><strong id="lab-max">0</strong>g</div></div>${[['color','HIT COLOR RANKING'],['egi','HIT EGI RANKING'],['field','FIELD RANKING'],['rattle','RATTLE ANALYSIS'],['fabric','FABRIC ANALYSIS']].map(([id,n])=>`<h2>${n}</h2><div id="lab-${id}-ranking"></div>`).join('')}<p class="note">登録された釣果数による集計です。使用回数に対するヒット率ではありません。</p>`);
-page('backup',`<h2>DATA BACKUP</h2><p class="note">データはこの端末のブラウザ内に保存されます。定期的にバックアップしてください。</p><button id="lab-export">EXPORT DATA / 書き出し</button><label>RESTORE / データ復元</label><input id="lab-import-file" type="file" accept=".json,application/json"><button id="lab-import">RESTORE DATA / 復元</button>`);
+page('backup',`<h2>DATA BACKUP</h2><p class="note">データはこの端末のブラウザ内に保存されます。写真も同じJSONに含めて保存・復元できます。定期的にバックアップしてください。</p><button id="lab-export">EXPORT DATA / 書き出し</button><label>RESTORE / データ復元</label><input id="lab-import-file" type="file" accept=".json,application/json"><button id="lab-import">RESTORE DATA / 復元</button>`);
 const style=document.createElement('style');style.textContent='[hidden]{display:none!important} #quick-wrap{padding:16px;margin:16px 0;border:1px solid #52758c;border-radius:14px}.lab-item small{white-space:normal;line-height:1.7}.lab-page input[type=date]{color-scheme:dark;min-width:0;width:100%;box-sizing:border-box}#lab-quick-open{margin:8px 0 12px}';document.head.append(style);
 function showPage(id){original.forEach(e=>e.hidden=id!=='selector');document.querySelectorAll('.lab-page').forEach(e=>e.hidden=e.id!=='lab-'+id);nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='roulette'&&!spinning)drawWheel();if(id==='analysis')renderAnalysis();}
 nav.onclick=e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page);};
@@ -532,26 +634,26 @@ function candidates(){const mode=$('lab-mode').value;if(mode==='my')return db.eg
 function drawWheel(){const list=candidates(),w=$('lab-wheel');w.style.transition='none';w.style.transform='rotate(0deg)';rotation=0;if(list.length){const step=360/list.length,line=Math.min(.8,step/5),base='conic-gradient('+list.map((c,i)=>`${c.hex} ${i*step}deg ${(i+1)*step}deg`).join(',')+')';w.style.background=list.length>1?`repeating-conic-gradient(#111e2b 0deg ${line}deg,transparent ${line}deg ${step}deg),${base}`:base;}else w.style.background='#30475b';$('lab-candidates').innerHTML=list.length?list.map(c=>`<span style="color:${c.hex}">●</span> ${esc(c.name)}`).join('　'):'抽選候補がありません。';$('lab-spin').disabled=!list.length;$('lab-selected').textContent='READY';$('lab-selected').style.color='#edf3f8';}
 $('lab-mode').onchange=drawWheel;$('lab-spin').onclick=()=>{if(spinning)return;const list=candidates();if(!list.length)return;spinning=true;$('lab-spin').disabled=true;$('lab-mode').disabled=true;const i=Math.floor(Math.random()*list.length),target=(360-(i+.5)*360/list.length)%360;rotation+=1800+(target-rotation%360+360)%360;const w=$('lab-wheel');w.style.transition='';void w.offsetWidth;w.style.transform=`rotate(${rotation}deg)`;$('lab-selected').textContent='SPINNING...';$('lab-selected').style.color='#edf3f8';setTimeout(()=>{$('lab-selected').textContent=list[i].name;$('lab-selected').style.color=list[i].hex;$('lab-mode').disabled=false;$('lab-spin').disabled=false;spinning=false;},3100);};
 function syncType(p){const custom=$(p+'type').value==='その他・自由入力';$(p+'detail-wrap').hidden=!custom;$(p+'detail').required=custom;}
-function readEgi(p,id){const v=k=>$(p+k).value.trim();const item={id:id||uid(),maker:v('maker'),name:v('name'),color:v('color'),family:v('family'),base:v('base'),size:v('size'),type:v('type')==='その他・自由入力'?v('detail'):v('type'),fabric:v('fabric'),rattle:v('rattle'),sinkRate:v('sink-rate')?Number(v('sink-rate')):null,memo:v('egi-memo')};if(!item.maker||!item.name||!item.color||!item.type||!validEgi(item)){alert('エギの入力内容を確認してください。');return null;}return item;}
+function readEgi(p,id){const v=k=>$(p+k).value.trim();const item={id:id||uid(),maker:v('maker'),name:v('name'),color:v('color'),family:v('family'),base:v('base'),size:v('size'),type:v('type')==='その他・自由入力'?v('detail'):v('type'),fabric:v('fabric'),rattle:v('rattle'),sinkRate:v('sink-rate')?Number(v('sink-rate')):null,memo:v('egi-memo')};if(!item.maker||!item.name||!item.color||!item.type||!validEgi(item)){alert('エギの入力内容を確認してください。');return null;}return photoApply(p+'egi',item);}
 const norm=v=>String(v??'').normalize('NFKC').trim().toLowerCase();
 function same(a,b){return ['maker','name','color','size','type','base'].every(k=>norm(a[k])===norm(b[k]))&&['fabric','rattle'].every(k=>!a[k]||a[k]==='不明'||b[k]==='不明'||a[k]===b[k]);}
-function resetEgi(){editing=null;$('lab-egi-form').reset();syncType('lab-');$('lab-egi-save').textContent='ADD EGI / 登録';$('lab-egi-cancel').hidden=true;}
-function closeQuick(){$('quick-wrap').hidden=true;$('quick-egi-form').reset();syncType('quick-');}
+function resetEgi(){editing=null;$('lab-egi-form').reset();photoLoad('lab-egi',null);syncType('lab-');$('lab-egi-save').textContent='ADD EGI / 登録';$('lab-egi-cancel').hidden=true;}
+function closeQuick(){$('quick-wrap').hidden=true;$('quick-egi-form').reset();photoLoad('quick-egi',null);syncType('quick-');}
 for(const p of ['lab-','quick-'])$(p+'type').onchange=()=>syncType(p);
 $('lab-egi-cancel').onclick=resetEgi;$('quick-egi-cancel').onclick=closeQuick;
-$('lab-egi-form').onsubmit=e=>{e.preventDefault();const item=readEgi('lab-',editing);if(!item)return;if(db.egis.some(x=>x.id!==editing&&same(x,item))){alert('同じエギが登録されています。');return;}if(commit({...db,egis:editing?db.egis.map(x=>x.id===editing?item:x):[...db.egis,item],catches:editing?db.catches.map(c=>c.egi.id===editing?{...c,egi:{...item}}:c):db.catches})){resetEgi();render();}};
+$('lab-egi-form').onsubmit=e=>{e.preventDefault();const item=readEgi('lab-',editing);if(!item)return;if(db.egis.some(x=>x.id!==editing&&same(x,item))){alert('同じエギが登録されています。複製の場合はカラー・号数などを変更してください。');return;}if(commit({...db,egis:editing?db.egis.map(x=>x.id===editing?item:x):[...db.egis,item],catches:editing?db.catches.map(c=>c.egi.id===editing?{...c,egi:{...item}}:c):db.catches},photoPendingAsset('lab-egi'))){resetEgi();render();}};
 $('lab-quick-open').onclick=()=>{const w=$('quick-wrap');w.hidden=!w.hidden;if(!w.hidden)w.scrollIntoView({behavior:'smooth'});};
-$('quick-egi-form').onsubmit=e=>{e.preventDefault();const item=readEgi('quick-');if(!item)return;const existing=db.egis.find(x=>same(x,item));if(!existing&&!commit({...db,egis:[...db.egis,item]}))return;render();$('lab-hit-egi').value=(existing||item).id;closeQuick();$('lab-hit-egi').scrollIntoView({behavior:'smooth'});alert(existing?'登録済みのエギを選択しました。':'エギを登録しました！');};
+$('quick-egi-form').onsubmit=e=>{e.preventDefault();const item=readEgi('quick-');if(!item)return;const existing=db.egis.find(x=>same(x,item));if(!existing&&!commit({...db,egis:[...db.egis,item]},photoPendingAsset('quick-egi')))return;render();$('lab-hit-egi').value=(existing||item).id;closeQuick();$('lab-hit-egi').scrollIntoView({behavior:'smooth'});alert(existing?'登録済みのエギを選択しました。写真を追加する場合は EGI BOX から編集してください。':'エギを登録しました！');};
 function renderHitOptions(){const s=$('lab-hit-egi'),prev=s.value,old=db.catches.find(c=>c.id===editingCatch),list=[...db.egis];if(old&&old.egi.id!=='unknown'&&!list.some(e=>e.id===old.egi.id))list.push({...old.egi,deleted:true});s.innerHTML='<option value="unknown">使用エギ不明</option>'+list.map(e=>`<option value="${esc(e.id)}">${esc(e.name+' / '+e.color+' / '+e.size+'号 / '+e.type+(e.deleted?'（削除済み）':''))}</option>`).join('');if(prev==='unknown'||list.some(e=>e.id===prev))s.value=prev;else if(old)s.value=old.egi.id;}
-function renderEgis(){$('lab-egi-list').innerHTML=db.egis.length?db.egis.map(e=>`<div class="lab-item"><strong><span style="color:${hex(e.family)}">●</span> ${esc(e.name)}</strong><small>${esc(e.maker)} / ${esc(e.color)}<br>${esc(e.size)}号 / ${esc(e.type)}<br>${esc(e.family)}系 / 下地：${esc(e.base)}<br>布：${esc(e.fabric||'不明')} / ラトル：${esc(e.rattle||'不明')}${e.sinkRate!=null?'<br>沈下速度：'+esc(e.sinkRate)+'秒/m':''}${e.memo?'<br>MEMO：'+esc(e.memo):''}</small><div class="lab-grid"><button data-edit="${esc(e.id)}">編集</button><button class="lab-delete" data-delete="${esc(e.id)}">削除</button></div></div>`).join(''):'<div class="lab-empty">エギが未登録です</div>';renderHitOptions();}
-$('lab-egi-list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.edit){const x=db.egis.find(e=>e.id===b.dataset.edit);if(!x)return;editing=x.id;for(const k of ['maker','name','color','family','base','size'])$('lab-'+k).value=x[k];$('lab-type').value=types.includes(x.type)?x.type:'その他・自由入力';$('lab-detail').value=types.includes(x.type)?'':x.type;$('lab-fabric').value=x.fabric||'不明';$('lab-rattle').value=x.rattle||'不明';$('lab-sink-rate').value=x.sinkRate??'';$('lab-egi-memo').value=x.memo||'';syncType('lab-');$('lab-egi-save').textContent='UPDATE EGI / 更新';$('lab-egi-cancel').hidden=false;$('lab-egi-form').scrollIntoView({behavior:'smooth'});}else if(b.dataset.delete&&confirm('このエギを削除しますか？釣果記録は残ります。')){if(commit({...db,egis:db.egis.filter(x=>x.id!==b.dataset.delete)})){resetEgi();render();}}};
+function renderEgis(){$('lab-egi-list').innerHTML=db.egis.length?db.egis.map(e=>`<div class="lab-item"><strong><span style="color:${hex(e.family)}">●</span> ${esc(e.name)}</strong><small>${esc(e.maker)} / ${esc(e.color)}<br>${esc(e.size)}号 / ${esc(e.type)}<br>${esc(e.family)}系 / 下地：${esc(e.base)}<br>布：${esc(e.fabric||'不明')} / ラトル：${esc(e.rattle||'不明')}${e.sinkRate!=null?'<br>沈下速度：'+esc(e.sinkRate)+'秒/m':''}${e.memo?'<br>MEMO：'+esc(e.memo):''}</small>${photoHistory(e,"エギ写真")}<div class="lab-grid egi-actions"><button data-edit="${esc(e.id)}">編集</button><button data-copy="${esc(e.id)}">複製</button><button class="lab-delete" data-delete="${esc(e.id)}">削除</button></div></div>`).join(''):'<div class="lab-empty">エギが未登録です</div>';renderHitOptions();}
+$('lab-egi-list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.edit||b.dataset.copy){const copying=!!b.dataset.copy,x=db.egis.find(e=>e.id===(b.dataset.edit||b.dataset.copy));if(!x)return;editing=copying?null:x.id;photoLoad('lab-egi',x.photoId);for(const k of ['maker','name','color','family','base','size'])$('lab-'+k).value=x[k];$('lab-type').value=types.includes(x.type)?x.type:'その他・自由入力';$('lab-detail').value=types.includes(x.type)?'':x.type;$('lab-fabric').value=x.fabric||'不明';$('lab-rattle').value=x.rattle||'不明';$('lab-sink-rate').value=x.sinkRate??'';$('lab-egi-memo').value=x.memo||'';syncType('lab-');$('lab-egi-save').textContent=copying?'COPY EGI / 複製登録':'UPDATE EGI / 更新';$('lab-egi-cancel').hidden=false;$('lab-egi-form').scrollIntoView({behavior:'smooth'});}else if(b.dataset.delete&&confirm('このエギを削除しますか？釣果記録は残ります。')){if(commit({...db,egis:db.egis.filter(x=>x.id!==b.dataset.delete)})){resetEgi();render();}}};
 function setDate(v){$('lab-date').value=v;$('lab-calendar').value=dateValue(v);if(TIDE_FEATURES)syncCatchTide();}
 $('lab-date').oninput=()=>{$('lab-calendar').value=dateValue($('lab-date').value);};$('lab-calendar').onchange=()=>{if($('lab-calendar').value)setDate($('lab-calendar').value);};$('lab-today').onclick=()=>setDate(today());
-function resetCatch(){editingCatch=null;$('lab-catch-form').reset();setDate(today());$('lab-catch-save').textContent='SAVE CATCH / 釣果登録';$('lab-catch-cancel').hidden=true;closeQuick();renderHitOptions();}
+function resetCatch(){editingCatch=null;$('lab-catch-form').reset();photoLoad('catch',null);setDate(today());$('lab-catch-save').textContent='SAVE CATCH / 釣果登録';$('lab-catch-cancel').hidden=true;closeQuick();renderHitOptions();}
 $('lab-catch-cancel').onclick=resetCatch;
-$('lab-catch-form').onsubmit=e=>{e.preventDefault();const date=dateValue($('lab-date').value),old=db.catches.find(c=>c.id===editingCatch),id=$('lab-hit-egi').value,item=id==='unknown'?unknownEgi():db.egis.find(x=>x.id===id)||(old?.egi.id===id?old.egi:null);if(!date||!item){alert('釣行日とヒットエギを確認してください。');return;}const record={...old,id:editingCatch||uid(),date,area:$('lab-area').value.trim(),species:$('lab-species').value,length:Number($('lab-length').value)||null,source:old?.source||'DIRECT',field:$('lab-field').value.trim(),egi:{...item},weight:Number($('lab-weight').value)||0,count:Number($('lab-count').value),time:$('lab-time').value,hitTime:$('lab-hit-time').value.trim(),water:$('lab-water').value,memo:$('lab-memo').value.trim()};if(TIDE_FEATURES)record.tide=catchTideSnapshot(date,record.hitTime,catchTideSelected(),old);if(!record.field||!validCatch(record)){alert('釣果の入力内容を確認してください。');return;}const was=!!editingCatch;if(commit({...db,catches:was?db.catches.map(c=>c.id===editingCatch?record:c):[...db.catches,record]})){if(was)resetCatch();else{setDate(date);$('lab-weight').value='';$('lab-count').value='1';$('lab-memo').value='';$('lab-hit-time').value='';}if(TIDE_FEATURES)syncCatchTide();render();alert(was?'釣果を更新しました！':'釣果を登録しました！');}};
-function renderCatches(){const list=[...db.catches].sort((a,b)=>b.date.localeCompare(a.date)||(b.hitTime||'').localeCompare(a.hitTime||''));$('lab-catch-list').innerHTML=list.length?list.map(c=>`<div class="lab-item"><strong>${esc(c.field)} / ${esc(c.species||'不明')} / ${c.count}杯</strong><small>${esc(c.date)} ${esc(c.hitTime||'')} / ${esc(c.time)}<br>${esc(c.egi.name)} / ${esc(c.egi.color)}<br>${c.weight?c.weight+'g':'重量未計測'}${c.length?' / '+esc(c.length)+'cm':''}<br>${esc(c.area||'')} / ${esc(c.source||'DIRECT')}<br>潮：${esc(c.water||'不明')}<br>布：${esc(c.egi.fabric||'不明')} / ラトル：${esc(c.egi.rattle||'不明')}${c.memo?'<br>'+esc(c.memo):''}</small>${TIDE_FEATURES?catchTideHistoryMarkup(c):''}<div class="lab-grid"><button data-catch-edit="${esc(c.id)}">記録を編集</button><button class="lab-delete" data-catch-delete="${esc(c.id)}">記録を削除</button></div></div>`).join(''):'<div class="lab-empty">釣果記録がありません</div>';}
-$('lab-catch-list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.catchEdit){const c=db.catches.find(x=>x.id===b.dataset.catchEdit);if(!c)return;editingCatch=c.id;renderHitOptions();setDate(c.date);$('lab-area').value=c.area||'';$('lab-species').value=c.species||'不明';$('lab-length').value=c.length||'';$('lab-field').value=c.field;$('lab-hit-egi').value=c.egi.id;$('lab-weight').value=c.weight||'';$('lab-count').value=c.count;$('lab-time').value=c.time;$('lab-hit-time').value=c.hitTime||'';$('lab-water').value=c.water||'不明';if(!$('lab-water').value)$('lab-water').value='不明';$('lab-memo').value=c.memo||'';if(TIDE_FEATURES)loadCatchTideEdit(c);$('lab-catch-save').textContent='UPDATE CATCH / 釣果更新';$('lab-catch-cancel').hidden=false;closeQuick();$('lab-catch-form').scrollIntoView({behavior:'smooth'});}else if(b.dataset.catchDelete&&confirm('この釣果記録を削除しますか？')){if(commit({...db,catches:db.catches.filter(c=>c.id!==b.dataset.catchDelete)})){if(editingCatch===b.dataset.catchDelete)resetCatch();render();}}};
+$('lab-catch-form').onsubmit=e=>{e.preventDefault();const date=dateValue($('lab-date').value),old=db.catches.find(c=>c.id===editingCatch),id=$('lab-hit-egi').value,item=id==='unknown'?unknownEgi():db.egis.find(x=>x.id===id)||(old?.egi.id===id?old.egi:null);if(!date||!item){alert('釣行日とヒットエギを確認してください。');return;}const record={...old,id:editingCatch||uid(),date,area:$('lab-area').value.trim(),species:$('lab-species').value,length:Number($('lab-length').value)||null,source:old?.source||'DIRECT',field:$('lab-field').value.trim(),egi:{...item},weight:Number($('lab-weight').value)||0,count:Number($('lab-count').value),time:$('lab-time').value,hitTime:$('lab-hit-time').value.trim(),water:$('lab-water').value,memo:$('lab-memo').value.trim()};if(TIDE_FEATURES)record.tide=catchTideSnapshot(date,record.hitTime,catchTideSelected(),old);if(!record.field||!validCatch(record)){alert('釣果の入力内容を確認してください。');return;}if(!photoApply('catch',record))return;const was=!!editingCatch;if(commit({...db,catches:was?db.catches.map(c=>c.id===editingCatch?record:c):[...db.catches,record]},photoPendingAsset('catch'))){if(was)resetCatch();else{setDate(date);$('lab-weight').value='';$('lab-count').value='1';$('lab-memo').value='';$('lab-hit-time').value='';photoLoad('catch',null);}if(TIDE_FEATURES)syncCatchTide();render();alert(was?'釣果を更新しました！':'釣果を登録しました！');}};
+function renderCatches(){const list=[...db.catches].sort((a,b)=>b.date.localeCompare(a.date)||(b.hitTime||'').localeCompare(a.hitTime||''));$('lab-catch-list').innerHTML=list.length?list.map(c=>`<div class="lab-item"><strong>${esc(c.field)} / ${esc(c.species||'不明')} / ${c.count}杯</strong><small>${esc(c.date)} ${esc(c.hitTime||'')} / ${esc(c.time)}<br>${esc(c.egi.name)} / ${esc(c.egi.color)}<br>${c.weight?c.weight+'g':'重量未計測'}${c.length?' / '+esc(c.length)+'cm':''}<br>${esc(c.area||'')} / ${esc(c.source||'DIRECT')}<br>潮：${esc(c.water||'不明')}<br>布：${esc(c.egi.fabric||'不明')} / ラトル：${esc(c.egi.rattle||'不明')}${c.memo?'<br>'+esc(c.memo):''}</small>${photoHistory(c,'釣果写真')}${TIDE_FEATURES?catchTideHistoryMarkup(c):''}<div class="lab-grid"><button data-catch-edit="${esc(c.id)}">記録を編集</button><button class="lab-delete" data-catch-delete="${esc(c.id)}">記録を削除</button></div></div>`).join(''):'<div class="lab-empty">釣果記録がありません</div>';}
+$('lab-catch-list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.catchEdit){const c=db.catches.find(x=>x.id===b.dataset.catchEdit);if(!c)return;editingCatch=c.id;renderHitOptions();setDate(c.date);$('lab-area').value=c.area||'';$('lab-species').value=c.species||'不明';$('lab-length').value=c.length||'';$('lab-field').value=c.field;$('lab-hit-egi').value=c.egi.id;$('lab-weight').value=c.weight||'';$('lab-count').value=c.count;$('lab-time').value=c.time;$('lab-hit-time').value=c.hitTime||'';$('lab-water').value=c.water||'不明';if(!$('lab-water').value)$('lab-water').value='不明';$('lab-memo').value=c.memo||'';photoLoad('catch',c.photoId);if(TIDE_FEATURES)loadCatchTideEdit(c);$('lab-catch-save').textContent='UPDATE CATCH / 釣果更新';$('lab-catch-cancel').hidden=false;closeQuick();$('lab-catch-form').scrollIntoView({behavior:'smooth'});}else if(b.dataset.catchDelete&&confirm('この釣果記録を削除しますか？')){if(commit({...db,catches:db.catches.filter(c=>c.id!==b.dataset.catchDelete)})){if(editingCatch===b.dataset.catchDelete)resetCatch();render();}}};
 function ranking(id,key,color){const m=new Map();filtered().forEach(c=>{const n=key(c);m.set(n,(m.get(n)||0)+c.count);});const list=[...m].sort((a,b)=>b[1]-a[1]);$(id).innerHTML=list.length?list.map(([n,v],i)=>`<div>${i+1}. ${esc(n)} — ${v}杯<div class="lab-bar"><div class="lab-bar-fill" style="width:${v/list[0][1]*100}%;background:${color(n)}"></div></div></div>`).join(''):'<div class="lab-empty">データ蓄積待ち</div>';}
 function renderAnalysis(){$('lab-total').textContent=filtered().reduce((s,c)=>s+c.count,0);$('lab-max').textContent=filtered().reduce((s,c)=>Math.max(s,c.weight),0);ranking('lab-color-ranking',c=>c.egi.family,hex);ranking('lab-egi-ranking',c=>c.egi.name+' / '+c.egi.color,()=> '#9ac5da');ranking('lab-field-ranking',c=>c.field,()=> '#529568');ranking('lab-rattle-ranking',c=>c.egi.rattle||'不明',()=> '#9ac5da');ranking('lab-fabric-ranking',c=>c.egi.fabric||'不明',()=> '#529568');if(TIDE_FEATURES)renderTideAnalysis();}
 $('lab-export').onclick=()=>{const raw=locked?localStorage.getItem(KEY):JSON.stringify(db,null,2);const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=(TEST?'eging-lab-test-':'eging-lab-')+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
@@ -585,7 +687,7 @@ let editingTrip=null;
 page('trip',`<h2>FISHING LOG</h2><p class="note">釣果0杯・現地調査も記録できます。</p><form id="trip-form"><p id="trip-edit-state" class="note" hidden>記録を編集中</p><label for="trip-date">釣行日</label><input id="trip-date" type="date" required><label for="trip-time">時刻（任意）</label><input id="trip-time" type="time"><label for="trip-field">フィールド</label><input id="trip-field" required placeholder="釣り場名"><label for="trip-purpose">目的</label><select id="trip-purpose">${opts(purposes)}</select><label for="trip-egi">使用エギ</label><select id="trip-egi"></select><div id="trip-effort"><label for="trip-casts">投数（任意）</label><input id="trip-casts" type="number" min="1" step="1"><label for="trip-count">釣果数</label><input id="trip-count" type="number" min="0" step="1" value="0" required></div>
 <div class="trip-condition"><h3>FIELD CONDITION / 現地状況</h3><p class="note">現場で確認した状況を選択。不明な項目はそのままでOK。</p><div class="trip-condition-grid">${tripFields.map(([k,label,values])=>`<div><label for="trip-cond-${k}">${label}</label><select id="trip-cond-${k}">${opts(values)}</select></div>`).join('')}</div></div>
 <div class="trip-condition"><h3>FORECAST CHECK / 予報の答え合わせ</h3><label for="trip-forecast">保存済み予報（任意）</label><select id="trip-forecast"><option value="">連携なし</option></select><p id="trip-forecast-preview" class="note" aria-live="polite"></p><p class="note">釣行日と時刻（時間帯）が一致する保存済み予報を選択してください。予報と現地情報は別々に保存されます。</p><button type="button" id="trip-forecast-open">予報画面へ</button></div>
-<h2>SQUID OBSERVATION</h2><label for="trip-seen">目視状況</label><select id="trip-seen">${opts(['未確認','あり','なし'])}</select><div id="trip-observation" hidden><label for="trip-species">魚種</label><select id="trip-species">${opts(speciesList)}</select><label for="trip-number">目視個体数（概算）</label><select id="trip-number">${opts(['不明','1杯','2〜5杯','6〜10杯','11杯以上'])}</select><label for="trip-size">推定サイズ</label><select id="trip-size">${opts(['不明','新子','小型','中型','大型','キロアップ相当'])}</select><label>行動（複数選択可）</label>${tripBehaviors.map(v=>`<label><input type="checkbox" name="trip-behavior" value="${v}"> ${v}</label>`).join('')}</div><label for="trip-memo">観察メモ</label><textarea id="trip-memo"></textarea><button id="trip-save">記録登録</button><button type="button" id="trip-cancel" hidden>編集をキャンセル</button></form><h2>使用実績</h2><div id="trip-stats"></div><h2>現地調査・目視実績</h2><div id="trip-research"></div><div id="trip-list"></div>`);
+<h2>SQUID OBSERVATION</h2><label for="trip-seen">目視状況</label><select id="trip-seen">${opts(['未確認','あり','なし'])}</select><div id="trip-observation" hidden><label for="trip-species">魚種</label><select id="trip-species">${opts(speciesList)}</select><label for="trip-number">目視個体数（概算）</label><select id="trip-number">${opts(['不明','1杯','2〜5杯','6〜10杯','11杯以上'])}</select><label for="trip-size">推定サイズ</label><select id="trip-size">${opts(['不明','新子','小型','中型','大型','キロアップ相当'])}</select><label>行動（複数選択可）</label>${tripBehaviors.map(v=>`<label><input type="checkbox" name="trip-behavior" value="${v}"> ${v}</label>`).join('')}</div><label for="trip-memo">観察メモ</label><textarea id="trip-memo"></textarea>${photoMarkup("trip","釣り場・現地調査写真")}<button id="trip-save">記録登録</button><button type="button" id="trip-cancel" hidden>編集をキャンセル</button></form><h2>使用実績</h2><div id="trip-stats"></div><h2>現地調査・目視実績</h2><div id="trip-research"></div><div id="trip-list"></div>`);
 function tripOld(){return (db.trips||[]).find(t=>t.id===editingTrip);}
 function tripEgi(id){
  return db.egis.find(e=>e.id===id)||(id&&tripOld()?.egiId===id?{id,name:tripOld().name,deleted:true}:null);
@@ -613,12 +715,12 @@ function renderTrips(){
  $('trip-research').textContent=`調査記録 ${trips.filter(t=>t.purpose===purposes[1]||t.purpose===purposes[2]).length}件 / 目視あり ${trips.filter(t=>t.seen==='あり').length}件`;
  $('trip-list').innerHTML=[...trips].sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||'')).map(t=>{
   const f=tripForecastSaved(t),item=db.egis.find(e=>e.id===t.egiId),name=t.egiId?(item?item.name+' / '+item.color:t.name):'エギ未使用';
-  return `<div class="lab-item"><strong>${esc(t.date)} ${esc(t.time||'')} / ${esc(t.field)}</strong><small>${esc(t.purpose||purposes[0])}<br>${esc(name)}${t.egiId?' / '+t.count+'杯'+(t.casts?' / '+t.casts+'投':''):''}<br>目視：${esc(t.seen||'未確認')}${t.seen==='あり'?'<br>'+esc([t.species,t.number,t.size,...(Array.isArray(t.behavior)?t.behavior:[])].filter(Boolean).join(' / ')):''}<br>${TIDE_FEATURES?esc(tideSnapshotText(tideSaved(t)))+'<br>':''}${esc(t.memo||'')}</small><details class="trip-record-detail"><summary>現地状況・保存予報</summary><p class="note">${esc(tripConditionsText(t))}</p><p class="note">${f?esc(tripForecastText(f)):'予報：未記録'}</p></details><div class="lab-grid"><button type="button" data-trip-edit="${esc(t.id)}">編集</button><button type="button" data-trip-delete="${esc(t.id)}">削除</button></div></div>`;
+  return `<div class="lab-item"><strong>${esc(t.date)} ${esc(t.time||'')} / ${esc(t.field)}</strong><small>${esc(t.purpose||purposes[0])}<br>${esc(name)}${t.egiId?' / '+t.count+'杯'+(t.casts?' / '+t.casts+'投':''):''}<br>目視：${esc(t.seen||'未確認')}${t.seen==='あり'?'<br>'+esc([t.species,t.number,t.size,...(Array.isArray(t.behavior)?t.behavior:[])].filter(Boolean).join(' / ')):''}<br>${TIDE_FEATURES?esc(tideSnapshotText(tideSaved(t)))+'<br>':''}${esc(t.memo||'')}</small>${photoHistory(t,'釣り場・現地調査写真')}<details class="trip-record-detail"><summary>現地状況・保存予報</summary><p class="note">${esc(tripConditionsText(t))}</p><p class="note">${f?esc(tripForecastText(f)):'予報：未記録'}</p></details><div class="lab-grid"><button type="button" data-trip-edit="${esc(t.id)}">編集</button><button type="button" data-trip-delete="${esc(t.id)}">削除</button></div></div>`;
  }).join('');
 }
 function setTripSelect(id,value,fallback){const el=$(id);el.value=value??fallback;if(!el.value&&fallback)el.value=fallback;}
 function resetTrip(){
- editingTrip=null;$('trip-form').reset();$('trip-date').value=today();$('trip-time').value=clock();$('trip-count').value='0';
+ editingTrip=null;$('trip-form').reset();photoLoad('trip',null);$('trip-date').value=today();$('trip-time').value=clock();$('trip-count').value='0';
  $('trip-edit-state').hidden=true;$('trip-save').textContent='記録登録';$('trip-cancel').hidden=true;
  if($('trip-tide-station'))$('trip-tide-station').value='auto';
  renderTrips();if(TIDE_FEATURES)syncTripTide();
@@ -632,7 +734,7 @@ function editTrip(id){
  setTripSelect('trip-seen',t.seen,'未確認');setTripSelect('trip-species',t.species,speciesList[0]);setTripSelect('trip-number',t.number,'不明');setTripSelect('trip-size',t.size,'不明');
  for(const el of document.querySelectorAll('[name="trip-behavior"]'))el.checked=Array.isArray(t.behavior)&&t.behavior.includes(el.value);
  for(const [k,v] of Object.entries(tripConditionData(t)))$('trip-cond-'+k).value=v;
- $('trip-memo').value=t.memo||'';
+ $('trip-memo').value=t.memo||'';photoLoad('trip',t.photoId);
  if(TIDE_FEATURES&&$('trip-tide-station')){$('trip-tide-station').value=tideSaved(t)?.station??'';syncTripTide();}
  $('trip-edit-state').hidden=false;$('trip-save').textContent='記録を更新';$('trip-cancel').hidden=false;
  syncTrip();syncTripForecast(tripForecastSaved(t)?.id||'');$('trip-form').scrollIntoView({behavior:'smooth',block:'start'});
@@ -665,7 +767,8 @@ $('trip-form').onsubmit=e=>{
  const record=buildTripRecord(old,{date,time,field,purpose,egiId:item?.id||'',name:item?(item.deleted?item.name:item.name+' / '+item.color):'なし',count,casts,seen,
  species:seen==='あり'?$('trip-species').value:'不明',number:seen==='あり'?$('trip-number').value:'不明',size:seen==='あり'?$('trip-size').value:'不明',
  behavior:seen==='あり'?[...document.querySelectorAll('[name="trip-behavior"]:checked')].map(x=>x.value):[],memo:$('trip-memo').value.trim(),fieldConditions,forecast,station:TIDE_FEATURES?tripTideSelected():''});
- if(commit({...db,trips:old?trips.map(t=>t.id===old.id?record:t):[...trips,record]})){if(old)resetTrip();else{renderTrips();$('trip-memo').value='';}if(TIDE_FEATURES){syncTripTide();renderTideAnalysis();}alert(old?'記録を更新しました！':'記録を登録しました！');}
+ if(!photoApply('trip',record))return;
+ if(commit({...db,trips:old?trips.map(t=>t.id===old.id?record:t):[...trips,record]},photoPendingAsset('trip'))){if(old)resetTrip();else{renderTrips();$('trip-memo').value='';photoLoad('trip',null);}if(TIDE_FEATURES){syncTripTide();renderTideAnalysis();}alert(old?'記録を更新しました！':'記録を登録しました！');}
 };
 $('trip-list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tripEdit){editTrip(b.dataset.tripEdit);return;}const id=b.dataset.tripDelete;if(id&&confirm('釣行記録を削除しますか？')&&commit({...db,trips:(db.trips||[]).filter(t=>t.id!==id)})){if(editingTrip===id)resetTrip();else renderTrips();if(TIDE_FEATURES)renderTideAnalysis();}};
 const baseRender=render;render=function(){baseRender();renderTrips();};
@@ -778,7 +881,8 @@ function savedForecastMarkup(open){
 
 const mapSVG='<svg viewBox="0 0 340 345" preserveAspectRatio="none" role="img" aria-label="熊本沿岸の概略図"><rect width="340" height="345" fill="#102635"/><path d="M130 0L170 26 187 43 219 32 244 0H340V345H169L182 310 160 294 177 270 204 254 216 227 210 195 227 166 214 139 186 121 158 120 132 135 119 124 145 105 180 73 164 42 140 23Z" fill="#354b49" stroke="#68807a" stroke-width="1.3"/><path d="M105 119L132 116 149 135 135 151 107 148 89 135Z M77 151L107 149 130 174 139 200 125 230 91 245 69 219 58 191Z M40 142L57 166 45 193 52 217 42 241 58 265 49 292 62 313 39 335 15 315 24 288 10 266 19 230 12 202 25 171Z" fill="#354b49" stroke="#68807a" stroke-width="1.3"/><text x="18" y="57" fill="#83a2b5" font-size="12">有明海</text><text x="146" y="185" fill="#83a2b5" font-size="12">八代海</text><text x="266" y="91" fill="#a4b4aa" font-size="13">熊本県</text></svg>';
 page('dashboard','<div id="dashboard-content"></div>');
-page('settings',`<h2>SETTINGS / 設定</h2><label>対象地方</label><select disabled><option>九州</option></select><label>都道府県</label><select disabled><option>熊本県</option></select><p class="note">現在対応：熊本県7エリア。地域ID・緯度経度で管理しているため、今後九州・全国へ追加可能です。</p><label>お気に入り地域</label><select id="settings-region">${regions.map(r=>'<option value="'+r.id+'">'+r.name+'</option>').join('')}</select><button data-open="backup">BACKUP / 保存・復元</button><h3>気象・海況データ</h3><p class="note"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。独自の加工・参考スコアを含みます。非商用利用向け。</p><p class="note">海況の値は近隣のモデル格子の参考値。港内・岸辺の実測ではありません。</p><p class="note"><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁の防災気象情報</a>　<a href="https://www6.kaiho.mlit.go.jp/keihou_chuihou.html" target="_blank" rel="noopener">海の安全情報</a></p>`);
+page('settings',`<h2>SETTINGS / 設定</h2><label for="settings-font">文字サイズ</label><select id="settings-font"><option value="small">小さめ</option><option value="normal">標準</option><option value="large">大きめ</option></select><p class="note">地図のピン・グラフなど一部は固定サイズです。</p><h3>写真ストレージ</h3><p id="photo-storage-state" class="note"></p><p class="note">各記録1枚、端末内に圧縮保存。容量には上限があります。原画像は端末に残してください。</p><label>対象地方</label><select disabled><option>九州</option></select><label>都道府県</label><select disabled><option>熊本県</option></select><p class="note">現在対応：熊本県7エリア。地域ID・緯度経度で管理しているため、今後九州・全国へ追加可能です。</p><label>お気に入り地域</label><select id="settings-region">${regions.map(r=>'<option value="'+r.id+'">'+r.name+'</option>').join('')}</select><button data-open="backup">BACKUP / 保存・復元</button><h3>気象・海況データ</h3><p class="note"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。独自の加工・参考スコアを含みます。非商用利用向け。</p><p class="note">海況の値は近隣のモデル格子の参考値。港内・岸辺の実測ではありません。</p><p class="note"><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁の防災気象情報</a>　<a href="https://www6.kaiho.mlit.go.jp/keihou_chuihou.html" target="_blank" rel="noopener">海の安全情報</a></p>`);
+for(const key of ['lab-egi','quick-egi','catch','trip'])photoBind(key);initFontSize();photoRefreshUsage();
 $('settings-region').onchange=()=>chooseRegion($('settings-region').value);$('settings-region').value=prefs.region;
 const tideStations={KU:'熊本',MS:'三角',HS:'本渡瀬戸',RH:'苓北',O5:'八代',O7:'水俣'};
 const tideYears=[2026,2027];
@@ -1257,7 +1361,7 @@ function renderDashboard(){
  const linkedTide=TIDE_FEATURES?forecastTideModel(r.id,chosenDate,chosenHour):null;
  const quickOpen=root.querySelector('#forecast-quick')?.open===true,savedOpen=root.querySelector('#fc-saved-list')?.open===true;
  let h='<div class="fc-title"><h2 style="margin:0">九州 / 熊本県</h2><button data-open="settings">地域設定</button></div>';
- h+='<p class="note" style="margin:8px 0">データ：'+esc(fcState)+(loadedAt?' / '+esc(new Date(loadedAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',hour12:false})):'')+' <button type="button" data-fc="refresh" style="width:auto;margin:0 0 0 4px;padding:4px 8px;font-size:11px" '+(loading?'disabled':'')+'>更新</button></p>';
+ h+='<p class="note" style="margin:8px 0">データ：'+esc(fcState)+(loadedAt?' / '+esc(new Date(loadedAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',hour12:false})):'')+' <button type="button" data-fc="refresh" style="width:auto;margin:0 0 0 4px;padding:4px 8px;font-size:0.6875rem" '+(loading?'disabled':'')+'>更新</button></p>';
  h+=safetyAlerts(r,w,m);
  {h+='<div class="weather-card"><small>TODAY’S WEATHER / '+esc(r.name)+'</small><div class="weather-main"><div class="wx-icon">'+weatherIcon(now.weather_code)+'</div><div class="temp">'+fmt(now.temperature_2m,'℃',0)+'</div><div class="wx-detail"><b>'+weatherName(now.weather_code)+'</b><br>最高 '+fmt(td.temperature_2m_max,'°',0)+' / 最低 '+fmt(td.temperature_2m_min,'°',0)+'<br>降水確率最大 '+fmt(td.precipitation_probability_max,'%',0)+'</div></div>'+metrics([['風速',fmt(now.wind_speed_10m,'m/s')],['湿度',fmt(now.relative_humidity_2m,'%',0)],['日の入り',td.sunset?.slice(11)||'—']])+(TIDE_FEATURES?tideHomeMarkup(r):'')+'</div>';}
  {h+='<details id="forecast-quick" class="forecast-quick" '+(quickOpen?'open':'')+'><summary>QUICK ACCESS / ショートカット</summary><div class="quick-grid">'+[['selector','COLOR SELECTOR','カラー選択','egi'],['roulette','EGI ROULETTE','抽選','egi'],['box','EGI BOX','手持ちエギ','egi'],['catch','CATCH LOG','釣果登録','log'],['trip','FISHING LOG','釣行・現地調査','log'],['analysis','DATA ANALYSIS','分析','analysis']].map(([id,n,j,g])=>'<button data-open="'+id+'">'+icon(g)+'<span>'+n+'<small>'+j+'</small></span></button>').join('')+'</div></details>';}
@@ -1273,14 +1377,14 @@ function renderDashboard(){
  h+='<div class="fc-title" style="margin-top:20px"><h2 style="margin:0">'+r.name+' / HOURLY</h2><b style="color:'+(level?scoreColors[level-1]:'#8295a4')+'">'+(level?level+' / 5':'— / 5')+'</b></div><p class="note">'+dateLabel+' / '+(level?scoreLabels[level-1]:'未評価')+'</p>';
  h+=forecastHourlyMarkup(r,chosenDate,chosenHour,linkedTide);
  if(linkedTide)h+=forecastTideMarkup(linkedTide);
- h+='<button type="button" data-fc="now" style="width:auto;margin:8px 0;padding:5px 12px;font-size:12px">現在日時に戻す</button><label for="fc-hour">選択時刻（24時間）</label><select id="fc-hour">'+Array.from({length:24},(_,i)=>'<option value="'+i+'" '+(i===chosenHour?'selected':'')+'>'+String(i).padStart(2,'0')+':00</option>').join('')+'</select>';
+ h+='<button type="button" data-fc="now" style="width:auto;margin:8px 0;padding:5px 12px;font-size:0.75rem">現在日時に戻す</button><label for="fc-hour">選択時刻（24時間）</label><select id="fc-hour">'+Array.from({length:24},(_,i)=>'<option value="'+i+'" '+(i===chosenHour?'selected':'')+'>'+String(i).padStart(2,'0')+':00</option>').join('')+'</select>';
  h+='<div class="trip-condition"><h3>予報を保存 / 答え合わせ</h3><p class="note">選択中の地域・日時の参考スコアと気象・海況を保存し、後日 FISHING LOG で連携できます。</p><button type="button" data-fc="save-forecast" '+(forecastSaveAllowed(w)?'':'disabled')+'>この予報を保存</button>'+savedForecastMarkup(savedOpen)+'</div>';
  h+=metrics([['天候',weatherName(w.weather_code)],['気温',fmt(w.temperature_2m,'℃')],['風速',fmt(w.wind_speed_10m,'m/s')],['降水確率',fmt(w.precipitation_probability,'%',0)],['風向',windLabel(w)],['突風',fmt(w.wind_gusts_10m,'m/s')],['月齢（概算）',fmt(moonAge(chosenDate,chosenHour),'日')],['波高（参考）',fmt(m.wave_height,'m')],['海面水温（参考）',fmt(m.sea_surface_temperature,'℃')],['潮位偏差※',fmt(m.sea_level_height_msl,'m',2)]]);
  h+='<p class="note">海況：'+marineState+'。※海面高さは平均海面基準のモデル値。港の潮見表・干満時刻ではありません。潮流・濁りは手動設定。</p>';
  h+='<div class="notice">'+(w.weather_code>=95?'雷雨の予報あり。屋外での活動は避け、公式情報を確認してください。<br>':'')+'このスコアで安全性は判断できません。荒天時や警報・注意報発表時は無理な釣行を避けてください。公式警報は現在の発表状況であり、選択した未来時刻の警報ではありません。表示がなくても安全を保証しません。矢印は風が吹いていく方向です。<br><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁</a> ・ <a href="https://www6.kaiho.mlit.go.jp/keihou_chuihou.html" target="_blank" rel="noopener">海の安全情報</a></div>';
  h+='<button data-fc="link" '+(!hasWeather||!num(w.weather_code)||Date.now()-loadedAt>=6*3600000?'disabled':'')+'>この地域・時刻を COLOR SELECTOR へ</button><p class="note">参考スコア：風速、降水確率、朝夕の時間帯を使った未検証の独自指数。釣果・水温・潮汐の学習は未導入。</p><p class="note">データ提供：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）。天気・海況は地域代表地点のモデル予測。</p>';
  {h+='<h2 style="margin-top:20px">MY STATISTICS</h2>'+metrics([['TOTAL',db.catches.reduce((s,c)=>s+c.count,0)+'杯'],['MAX',Math.max(0,...db.catches.map(c=>c.weight))+'g'],['EGI BOX',db.egis.length+'本']]);}
- h+='<details class="ul-roadmap"><summary>COMING SOON / 今後の搭載予定</summary><ul><li>文字サイズ変更</li><li>防災UIの他アプリ共通化・位置取得の拡充</li><li>詳細地図・予報地点拡充</li><li>写真登録・詳細分析</li><li>クラウド同期・ウィジェット</li><li>多言語対応・ひと休み</li></ul><small>未実装。内容・時期は変更される場合があります。</small></details>';
+ h+='<details class="ul-roadmap"><summary>COMING SOON / 今後の搭載予定</summary><ul><li>写真容量拡張・複数枚対応</li><li>防災UIの他アプリ共通化・位置取得の拡充</li><li>詳細地図・予報地点拡充</li><li>詳細分析の拡充</li><li>クラウド同期・ウィジェット</li><li>多言語対応・ひと休み</li></ul><small>未実装。内容・時期は変更される場合があります。</small></details>';
  root.innerHTML=h;if(linkedTide&&(activePage==='forecast'))drawForecastTide(linkedTide);const visible=new Set([...root.querySelectorAll("[data-alert-key]")].map(e=>e.dataset.alertKey));for(const k of alertStates.keys())if(!visible.has(k))alertStates.delete(k);
 }
 $('dashboard-content').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.region)chooseRegion(b.dataset.region);else if(b.dataset.mode){fcMode=b.dataset.mode;renderDashboard();}else if(b.dataset.day){chosenDate=b.dataset.day;dayPinned=true;renderDashboard();}else if(b.dataset.hour!==undefined){chosenHour=Number(b.dataset.hour);dayPinned=true;renderDashboard();}else if(b.dataset.fc==='now'){dayPinned=false;chosenDate=today();chosenHour=new Date().getHours();renderDashboard();}else if(b.dataset.fc==='tide-detail'&&TIDE_FEATURES)openForecastTide();else if(b.dataset.fc==='save-forecast')saveForecastSnapshot();else if(b.dataset.fc==='delete-saved')deleteForecastSnapshot(b.dataset.savedId);else if(b.dataset.fc==='refresh')refreshForecast(true);else if(b.dataset.fc==='link')linkForecast();});
@@ -1291,12 +1395,12 @@ const finalRender=render;render=function(){finalRender();if(activePage==='foreca
 if(TEST){
  const tools=document.createElement('div');tools.className='notice';tools.innerHTML='<strong>TEST BUILD / テスト専用操作</strong><p>本番データは読み込みません。サンプルは架空の記録です。</p><button type="button" id="test-sample">サンプルデータ追加</button><button type="button" id="test-reset">テストデータのみ初期化</button><a href="./index.html" style="display:block;text-align:center;margin-top:12px;padding:12px;border:1px solid #e4c47c;border-radius:10px;color:#e4c47c;text-decoration:none">本番環境へ戻る</a>'; $('lab-settings').append(tools);
  $('test-sample').onclick=()=>{if(locked)return alert('先にテストデータを初期化してください。');if(db.egis.some(e=>e.id==='test-sample-egi'))return alert('サンプル登録済みです。');const egi={id:'test-sample-egi',maker:'TEST',name:'サンプルエギ',color:'サンプル橙',family:'オレンジ',base:'金',size:'3.5',type:'ノーマル',memo:'架空のデータ'};const c={id:uid(),date:today(),field:'架空フィールド',time:'日中',water:'不明',memo:'テスト専用',egi:{...egi},count:2,weight:500,species:'アオリイカ'};const t={id:uid(),date:today(),field:'架空フィールド',egiId:egi.id,name:egi.name,count:2,purpose:'通常釣行'};if(commit({...db,egis:[...db.egis,egi],catches:[...db.catches,c],trips:[...(db.trips||[]),t]}))render();};
- $('test-reset').onclick=()=>{if(!confirm('テスト専用の記録と地域設定を削除しますか？ 本番データは変更しません。'))return;try{localStorage.removeItem(KEY);localStorage.removeItem(forecastKey);localStorage.removeItem(tideRefKey);localStorage.removeItem('eging-lab-test-location-v148');location.reload();}catch(e){alert('初期化できませんでした。');}};
+ $('test-reset').onclick=()=>{if(!confirm('テスト専用の記録と地域設定を削除しますか？ 本番データは変更しません。'))return;try{localStorage.removeItem(KEY);localStorage.removeItem(forecastKey);localStorage.removeItem(tideRefKey);localStorage.removeItem('eging-lab-test-location-v148');localStorage.removeItem(fontKey);location.reload();}catch(e){alert('初期化できませんでした。');}};
 }
 resetEgi();resetCatch();render();applyAuto();showPage('forecast');
-header.querySelector('p').textContent=TEST?'VERSION / V1.4.8 TEST':'VERSION / V1.4.8';document.getElementById('boot-warning').hidden=true;
+header.querySelector('p').textContent=TEST?'VERSION / V1.4.9 TEST':'VERSION / V1.4.9';document.getElementById('boot-warning').hidden=true;
 
 })();
 </script>
 </body></html>
-<!-- EGING LAB V1.4.8 END -->
+<!-- EGING LAB V1.4.9 END -->

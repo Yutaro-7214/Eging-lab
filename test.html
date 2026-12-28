@@ -45,13 +45,25 @@ footer{text-align:center;padding:12px}
 .bottom-nav{position:fixed;z-index:50;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,600px);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#112333;border-top:1px solid #385367;box-shadow:0 -4px 22px #0004}
 .bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:0;padding:7px 2px;background:transparent;border:0;color:var(--muted);font-size:0.6875rem}.bottom-nav .active{color:var(--gold);background:#273b49}.bottom-nav svg{width:23px;height:23px}.subnav{display:flex;gap:6px;margin-bottom:13px}.subnav button{flex:1;margin:0;font-size:0.75rem;padding:9px 3px}.subnav button.active,.fc-tabs button.active{border-color:var(--gold);color:var(--gold);background:#304658}
 .fc-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.fc-title button{width:auto;margin:0;font-size:0.75rem;padding:7px 10px}.weather-card{padding:15px;border-radius:14px;background:#223d50;margin-bottom:14px}.weather-main{display:flex;align-items:center;gap:13px}.weather-main .wx-icon{font-size:2.8125rem;line-height:1}.weather-main .temp{font-size:2.5rem;line-height:1.1;font-weight:700;letter-spacing:-2px}.weather-main .wx-detail{margin-left:auto;text-align:right;font-size:0.8125rem}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.metrics>div{background:#142737;border-radius:8px;padding:9px 6px;text-align:center;min-width:0}.metrics b{display:block;font-size:0.9375rem;overflow-wrap:anywhere}.metrics small{font-size:0.625rem}
+/* V1.6.1: daylight and dawn/dusk guides */
+.weather-card .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.weather-card .metrics>div:nth-child(3) b{color:#f2c27b}
+.weather-card .metrics>div:nth-child(4) b{color:#c7b7f5}
+.solar-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 12px}
+.solar-detail>div{background:#142737;padding:7px 6px;border-radius:8px;min-width:0;text-align:center}
+.solar-detail b{display:block;font-size:1rem;font-variant-numeric:tabular-nums}
+.solar-detail small{display:block;overflow-wrap:anywhere}
+.solar-rise{color:#f2c27b}.solar-set{color:#c7b7f5}
+.solar-note{margin:6px 0;font-size:.6875rem;color:var(--muted)}
+.solar-guide{position:absolute;top:0;bottom:0;border-left:2px dashed currentColor;pointer-events:none;z-index:2}
+.solar-guide::before{content:"";position:absolute;top:0;left:-4px;width:7px;height:7px;border-radius:50%;background:currentColor}
 .fc-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}.fc-tabs button{font-size:0.75rem;padding:9px 4px;margin:0}
 .map-wrap{position:relative;background:#102635;border-radius:12px;overflow:hidden;aspect-ratio:1/1.02}.map-wrap>svg{display:block;width:100%;height:100%}.map-pin{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;width:68px;min-height:54px;margin:0;padding:0;transform:translate(-50%,-50%);background:transparent;border:0;font-size:11px;line-height:1.2;text-shadow:0 1px 4px #000,0 0 5px #000}.map-pin:hover{background:#263c4955}.map-pin.active{outline:1px dashed var(--gold);border-radius:12px}.map-pin span{white-space:nowrap;font-weight:bold}.map-pin svg{flex-shrink:0}.legend{display:flex;justify-content:space-between;gap:2px;margin:10px 0}.legend span{font-size:0.625rem;display:flex;align-items:center;gap:2px}
 .fc-row{display:flex;align-items:center;gap:8px;background:#142737;text-align:left;padding:10px 9px;margin:6px 0;font-size:0.8125rem}.fc-row.active{border-color:var(--gold)}.fc-row .grow{flex:1}.fc-row b{font-size:0.9375rem}.fc-bar{height:6px;border-radius:6px;background:#354959;flex:1;overflow:hidden}.fc-bar i{display:block;height:100%;border-radius:6px}
 .fc-linked-hourly{grid-template-columns:repeat(25,minmax(0,1fr));gap:0;margin:0 8px 0 34px;position:relative}
 .fc-linked-hourly button{position:relative;width:calc(100% - 2px);margin:0 1px}
 .fc-linked-hourly button.active::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--gold);pointer-events:none}
-.fc-current-guide{position:absolute;top:0;bottom:0;border-left:1px dashed #b8f29d;pointer-events:none;z-index:1}
+.fc-current-guide{position:absolute;top:0;bottom:0;border-left:1px dashed #b8f29d;pointer-events:none;z-index:3}
 .fc-linked-axis{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));margin:4px 8px 10px 34px}
 .fc-linked-axis span{justify-self:center;white-space:nowrap}
 .fc-tide-inline{margin:12px 0 8px;padding:10px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
@@ -992,7 +1004,7 @@ async function refreshForecast(force=false){
  const mReq=forecastBatches('https://marine-api.open-meteo.com/v1/marine',{...common,cell_selection:'sea',hourly:'wave_height,sea_surface_temperature,sea_level_height_msl,ocean_current_velocity'},'marine');
  try{
   await Promise.all([
-   wReq.then(({data,count})=>{if(!count)throw Error('no weather');wx=data;loadedAt=Date.now();fcState=batchStatus(count);if(conditionMode==='auto')applyAuto();}).catch(()=>{fcState=loadedAt?'更新失敗・前回データ':'取得できません';}).finally(renderDashboard),
+   wReq.then(({data,count})=>{if(!count)throw Error('no weather');wx=data;loadedAt=Date.now();fcState=batchStatus(count);if(conditionMode==='auto')applyAuto();}).catch(()=>{fcState=loadedAt?'更新失敗・前回データ':'取得できません';}).finally(()=>{renderDashboard();if(activePage==='tide'&&TIDE_FEATURES)renderTide();}),
    mReq.then(({data,count})=>{if(!count)throw Error('no marine');marine=data;marineState=batchStatus(count);}).catch(()=>{marine={};marineState='取得できません';}).finally(renderDashboard)
   ]);
   await warningReq;
@@ -1416,6 +1428,39 @@ async function loadTide(manual){
  }catch(e){if(task!==tideTask)return;tideMsg=manual?'読み込み失敗：地点・年・ファイル形式を確認してください。':'自動取得できません。下の公式TXT読み込みをお試しください。';$('tide-manual').open=true;}
  finally{clearTimeout(timeout);if(task===tideTask){tideBusy=false;renderTide();syncTripTide();syncCatchTide();if(activePage==='forecast')renderDashboard();}}
 }
+// Daylight is for the selected WEATHER point, not the separate reference tide station.
+// Missing and mismatched dates are never replaced with today's values.
+function solarMinute(value,date){
+ if(typeof value!=='string'||value.slice(0,11)!==date+'T')return null;
+ const match=/^([01]\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?$/.exec(value.slice(11));
+ return match?Number(match[1])*60+Number(match[2]):null;
+}
+function solarDay(rid,date){
+ const day=daily(wx[rid],date);
+ return {rise:solarMinute(day.sunrise,date),set:solarMinute(day.sunset,date)};
+}
+function solarClock(minute){
+ if(!Number.isFinite(minute))return '—';
+ return String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');
+}
+function solarWindow(minute){
+ return minute===null?'未取得':solarClock(Math.max(0,minute-60))+'–'+solarClock(Math.min(1440,minute+60));
+}
+function solarDetailMarkup(sun,locationName){
+ return '<div class="solar-detail"><div><small class="solar-rise">日の出</small><b class="solar-rise">'+solarClock(sun.rise)+'</b><small>朝マズメ目安 '+solarWindow(sun.rise)+'</small></div><div><small class="solar-set">日の入り</small><b class="solar-set">'+solarClock(sun.set)+'</b><small>夕マズメ目安 '+solarWindow(sun.set)+'</small></div></div><p class="solar-note">日の出・日の入り：'+esc(locationName)+'の予報地点（JST）。マズメは前後1時間の目安。釣果や安全を保証するものではありません。'+(sun.rise===null||sun.set===null?' 未取得の時刻は表示しません。':'')+'</p>';
+}
+function solarGuideMarkup(sun){
+ return [['rise','日の出'],['set','日の入り']].map(([key,label])=>sun[key]===null?'':'<span class="solar-guide solar-'+key+'" aria-hidden="true" title="'+label+' '+solarClock(sun[key])+'" style="left:'+((sun[key]/60+.5)/25*100)+'%"></span>').join('');
+}
+function solarCanvasGuides(ctx,sun,x,top,bottom){
+ if(!sun)return;
+ for(const [key,color] of [['rise','#f2c27b'],['set','#c7b7f5']]){
+  if(sun[key]===null)continue;
+  const xx=x(sun[key]/60);
+  ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,bottom);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.arc(xx,top+3,3,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+ }
+}
 function renderTide(){
  const s=tideSelection(),entry=tideCache.get(s.key),row=s.valid?entry?.rows.get(s.date):null;
  const url=s.valid?tideUrl(s.code,s.year):'https://ds.data.jma.go.jp/gmd/kaiyou/db/tide/suisan/';
@@ -1426,9 +1471,10 @@ function renderTide(){
  tideLinkStatus();$('tide-calendar').innerHTML=tideCalendarMarkup(s.date);
  const root=$('tide-view');
  if(!s.valid){root.textContent=!s.code?'潮位表掲載地点を選択してください。':'2026年または2027年の日付を選択してください。';return;}
- if(!row){root.innerHTML='<div class="tide-empty">潮位データはまだありません。<br><small>公式データを取得するか、公式ファイルを読み込んでください。</small></div>';return;}
+ const solar=solarDay(region().id,s.date),solarInfo=solarDetailMarkup(solar,region().name);
+ if(!row){root.innerHTML=solarInfo+'<div class="tide-empty">潮位データはまだありません。<br><small>公式データを取得するか、公式ファイルを読み込んでください。</small></div>';return;}
  const events=row.events;
- root.innerHTML='<h3>'+esc(tideStations[s.code])+' / '+s.date.replaceAll('-','/')+'</h3><div class="tide-graph"><canvas id="tide-canvas" aria-label="毎時の予測潮位グラフ" role="img"></canvas></div><div class="tide-key"><span>● 毎時潮位</span><span>▲ 満潮</span><span>▼ 干潮</span></div><p id="tide-now-status" hidden></p><div class="tide-events">'+(events.length?events.map(e=>'<div class="tide-event '+e.type+'"><span>'+(e.type==='high'?'▲ 満潮':'▼ 干潮')+'</span><b>'+String(e.hour).padStart(2,'0')+':'+String(e.minute).padStart(2,'0')+'</b><strong>'+e.height+' <small>cm</small></strong></div>').join(''):'<p class="note">この日に予測された満潮・干潮はありません。</p>')+'</div><details><summary>毎時の潮位（24時間）</summary><div class="tide-hour-table">'+row.hourly.map((v,i)=>'<div><span>'+String(i).padStart(2,'0')+':00</span><b>'+v+' cm</b></div>').join('')+'</div></details>';
+ root.innerHTML='<h3>'+esc(tideStations[s.code])+' / '+s.date.replaceAll('-','/')+'</h3>'+solarInfo+'<div class="tide-graph"><canvas id="tide-canvas" aria-label="毎時の予測潮位グラフ" role="img"></canvas></div><div class="tide-key"><span>● 毎時潮位</span><span>▲ 満潮</span><span>▼ 干潮</span></div><p id="tide-now-status" hidden></p><div class="tide-events">'+(events.length?events.map(e=>'<div class="tide-event '+e.type+'"><span>'+(e.type==='high'?'▲ 満潮':'▼ 干潮')+'</span><b>'+String(e.hour).padStart(2,'0')+':'+String(e.minute).padStart(2,'0')+'</b><strong>'+e.height+' <small>cm</small></strong></div>').join(''):'<p class="note">この日に予測された満潮・干潮はありません。</p>')+'</div><details><summary>毎時の潮位（24時間）</summary><div class="tide-hour-table">'+row.hourly.map((v,i)=>'<div><span>'+String(i).padStart(2,'0')+':00</span><b>'+v+' cm</b></div>').join('')+'</div></details>';
  drawTide(row,s);
 }
 function tideNowPoint(row,s,now=new Date()){
@@ -1458,10 +1504,12 @@ function drawTide(row,s=tideSelection(),now=new Date()){
  ctx.beginPath();points.forEach((v,i)=>i===0?ctx.moveTo(x(i),y(v)):ctx.lineTo(x(i),y(v)));ctx.strokeStyle='#84d9e5';ctx.lineWidth=2;ctx.stroke();
  row.hourly.forEach((v,i)=>{ctx.beginPath();ctx.arc(x(i),y(v),1.7,0,Math.PI*2);ctx.fillStyle='#84d9e5';ctx.fill();});
  for(const e of row.events){const xx=x(e.hour+e.minute/60),yy=y(e.height),dir=e.type==='high'?-1:1;ctx.beginPath();ctx.moveTo(xx,yy+dir*5);ctx.lineTo(xx-4,yy-dir*3);ctx.lineTo(xx+4,yy-dir*3);ctx.closePath();ctx.fillStyle=e.type==='high'?'#e4c47c':'#80c9f0';ctx.fill();}
+ const sun=solarDay(region().id,s.date);
+ solarCanvasGuides(ctx,sun,x,top,bottom);
  const marker=tideNowPoint(row,s,now),status=$('tide-now-status');
  const label=marker?(marker.height===null?'現在 '+marker.time+' JST ／ 潮位データ未取得':'● 現在 '+marker.time+' JST ／ 予測 約 '+Math.round(marker.height)+' cm（補間）'):'';
  if(status){status.hidden=!marker;if(status.textContent!==label)status.textContent=label;}
- canvas.setAttribute('aria-label','毎時の予測潮位グラフ'+(label?'。'+label:''));
+ canvas.setAttribute('aria-label','毎時の予測潮位グラフ。予報地点の日の出 '+solarClock(sun.rise)+'、日の入り '+solarClock(sun.set)+(label?'。'+label:''));
  if(marker){
   const xx=x(marker.hour);
   ctx.strokeStyle='#b8f29d';ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,bottom);ctx.stroke();ctx.setLineDash([]);
@@ -1470,7 +1518,7 @@ function drawTide(row,s=tideSelection(),now=new Date()){
 }
 function forecastTideModel(rid,date,hour,now=new Date()){
  const code=tideReference(rid),row=code&&dateValue(date)?tideRow(code,date):null,clock=new Date(+now+9*3600000),today=clock.toISOString().slice(0,10),currentHour=clock.getUTCHours()+clock.getUTCMinutes()/60;
- return {code,date,hour,row,
+ return {code,date,hour,row,solar:solarDay(rid,date),
   nextStart:row?tideRow(code,tideShift(date,1))?.hourly[0]:null,
   selectedHeight:row&&Number.isFinite(row.hourly[hour])?row.hourly[hour]:null,
   now:row?tideNowPoint(row,{code,date},now):null,
@@ -1480,13 +1528,13 @@ function forecastTideModel(rid,date,hour,now=new Date()){
 }
 function forecastHourlyMarkup(r,date,hour,model){
  const current=model&&model.currentHour!==null?'<span class="fc-current-guide" aria-hidden="true" style="left:'+((model.currentHour+.5)/25*100)+'%"></span>':'';
- return '<div class="hourly'+(model?' fc-linked-hourly':'')+'">'+Array.from({length:24},(_,i)=>{const s=score(r.id,date,i);return '<button type="button" data-hour="'+i+'" class="'+(i===hour?'active':'')+'" aria-pressed="'+(i===hour?'true':'false')+'" aria-label="'+i+'時 '+(s?s+'/5':'未取得')+'"><i style="height:'+(s?s*19:3)+'%;background:'+(s?scoreColors[s-1]:'#8295a4')+'"></i></button>';}).join('')+current+'</div><div class="axis'+(model?' fc-linked-axis':'')+'">'+[0,6,12,18,24].map((i)=>'<span'+(model?' style="grid-column:'+(i+1)+'"':'')+'>'+i+':00</span>').join('')+'</div>';
+ return '<div class="hourly'+(model?' fc-linked-hourly':'')+'">'+Array.from({length:24},(_,i)=>{const s=score(r.id,date,i);return '<button type="button" data-hour="'+i+'" class="'+(i===hour?'active':'')+'" aria-pressed="'+(i===hour?'true':'false')+'" aria-label="'+i+'時 '+(s?s+'/5':'未取得')+'"><i style="height:'+(s?s*19:3)+'%;background:'+(s?scoreColors[s-1]:'#8295a4')+'"></i></button>';}).join('')+(model?solarGuideMarkup(model.solar):'')+current+'</div><div class="axis'+(model?' fc-linked-axis':'')+'">'+[0,6,12,18,24].map((i)=>'<span'+(model?' style="grid-column:'+(i+1)+'"':'')+'>'+i+':00</span>').join('')+'</div>';
 }
 function forecastTideMarkup(model){
  const name=model.code?esc(tideStations[model.code]):'未設定';
  const selected='選択 '+tidePad(model.hour)+':00 ／ '+(model.selectedHeight===null?'潮位未取得':model.selectedHeight+' cm（予測）');
  const current=model.currentTime?'<p class="fc-tide-now">● 現在 '+model.currentTime+' JST ／ '+(model.now?.height!=null?'約 '+Math.round(model.now.height)+' cm（予測）':'潮位未取得')+'</p>':'';
- const chart=model.row?'<canvas id="fc-tide-canvas" role="img" aria-label="'+esc('天文潮位予測・'+selected+(model.currentTime?'・現在 '+model.currentTime:''))+'"></canvas>':'<p class="fc-tide-missing">'+(model.code?'選択日の潮位データは未取得です。詳細画面で公式データを取得できます。':'参考地点が設定されていません。詳細画面で選択してください。')+'</p>';
+ const chart=model.row?'<canvas id="fc-tide-canvas" role="img" aria-label="'+esc('天文潮位予測・'+selected+'・予報地点の日の出 '+solarClock(model.solar.rise)+'・日の入り '+solarClock(model.solar.set)+(model.currentTime?'・現在 '+model.currentTime:''))+'"></canvas>':'<p class="fc-tide-missing">'+(model.code?'選択日の潮位データは未取得です。詳細画面で公式データを取得できます。':'参考地点が設定されていません。詳細画面で選択してください。')+'</p>';
  return '<section class="fc-tide-inline" aria-label="予報連動潮位"><div class="fc-title"><h3>TIDE / 潮位</h3><small>参考：'+name+'</small></div>'+chart+'<p class="fc-tide-selected">● '+selected+'</p>'+current+'<small>天文潮位・JST。参考地点の予測値で、実測値・水深・安全判定ではありません。スコア算出には未使用。</small><button type="button" data-fc="tide-detail">潮汐表の詳細を見る</button></section>';
 }
 function drawForecastTide(model){
@@ -1507,6 +1555,7 @@ function drawForecastTide(model){
  ctx.beginPath();points.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.strokeStyle='#84d9e5';ctx.lineWidth=2;ctx.stroke();
  function guide(t,color,dash){ctx.strokeStyle=color;ctx.lineWidth=1;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(x(t),top);ctx.lineTo(x(t),bottom);ctx.stroke();ctx.setLineDash([]);}
  function dot(t,v,color,r){if(!Number.isFinite(v))return;ctx.beginPath();ctx.arc(x(t),y(v),r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.stroke();}
+ solarCanvasGuides(ctx,model.solar,x,top,bottom);
  guide(model.hour,'#e4c47c',[4,3]);dot(model.hour,model.selectedHeight,'#e4c47c',6);
  if(model.currentHour!==null){guide(model.currentHour,'#b8f29d',[2,3]);dot(model.currentHour,model.now?.height,'#b8f29d',4);}
 }
@@ -1816,7 +1865,7 @@ function renderDashboard(){
  h+='<p class="note" style="margin:8px 0">データ：'+esc(fcState)+(loadedAt?' / '+esc(new Date(loadedAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',hour12:false})):'')+' <button type="button" data-fc="refresh" style="width:auto;margin:0 0 0 4px;padding:4px 8px;font-size:0.6875rem" '+(loading?'disabled':'')+'>更新</button></p>';
  h+=coastPicker(r);
  h+=safetyAlerts(r,w,m);
- {h+='<div class="weather-card"><small>TODAY’S WEATHER / '+esc(r.name)+'</small><div class="weather-main"><div class="wx-icon">'+weatherIcon(now.weather_code)+'</div><div class="temp">'+fmt(now.temperature_2m,'℃',0)+'</div><div class="wx-detail"><b>'+weatherName(now.weather_code)+'</b><br>最高 '+fmt(td.temperature_2m_max,'°',0)+' / 最低 '+fmt(td.temperature_2m_min,'°',0)+'<br>降水確率最大 '+fmt(td.precipitation_probability_max,'%',0)+'</div></div>'+metrics([['風速',fmt(now.wind_speed_10m,'m/s')],['湿度',fmt(now.relative_humidity_2m,'%',0)],['日の入り',td.sunset?.slice(11)||'—']])+(TIDE_FEATURES?tideHomeMarkup(r):'')+'</div>';}
+ {h+='<div class="weather-card"><small>TODAY’S WEATHER / '+esc(r.name)+'</small><div class="weather-main"><div class="wx-icon">'+weatherIcon(now.weather_code)+'</div><div class="temp">'+fmt(now.temperature_2m,'℃',0)+'</div><div class="wx-detail"><b>'+weatherName(now.weather_code)+'</b><br>最高 '+fmt(td.temperature_2m_max,'°',0)+' / 最低 '+fmt(td.temperature_2m_min,'°',0)+'<br>降水確率最大 '+fmt(td.precipitation_probability_max,'%',0)+'</div></div>'+metrics([['風速',fmt(now.wind_speed_10m,'m/s')],['湿度',fmt(now.relative_humidity_2m,'%',0)],['日の出',solarClock(solarDay(r.id,today()).rise)],['日の入り',solarClock(solarDay(r.id,today()).set)]])+(TIDE_FEATURES?tideHomeMarkup(r):'')+'</div>';}
  {h+='<details id="forecast-quick" class="forecast-quick" '+(quickOpen?'open':'')+'><summary>QUICK ACCESS / ショートカット</summary><div class="quick-grid">'+[['selector','COLOR SELECTOR','カラー選択','egi'],['roulette','EGI ROULETTE','抽選','egi'],['box','EGI BOX','手持ちエギ','egi'],['catch','CATCH LOG','釣果登録','log'],['trip','FISHING LOG','釣行・現地調査','log'],['analysis','DATA ANALYSIS','分析','analysis']].map(([id,n,j,g])=>'<button data-open="'+id+'">'+icon(g)+'<span>'+n+'<small>'+j+'</small></span></button>').join('')+'</div></details>';}
  h+='<div class="fc-title"><h2 style="margin:0">EGING FORECAST</h2><small>参考スコア</small></div><div class="fc-tabs">'+[['map','MAP'],['list','LIST'],['weekly','WEEKLY']].map(([v,t])=>'<button data-mode="'+v+'" class="'+(fcMode===v?'active':'')+'">'+t+'</button>').join('')+'</div>';
  if(fcMode==='map'){
@@ -1828,6 +1877,7 @@ function renderDashboard(){
  }
  h+='<div class="fc-select coast-date"><div><label for="fc-date">日付</label><select id="fc-date">'+allDates.map(a=>'<option '+(a===chosenDate?'selected':'')+'>'+a+'</option>').join('')+'</select></div></div>';
  h+='<div class="fc-title" style="margin-top:20px"><h2 style="margin:0">'+r.name+' / HOURLY</h2><b style="color:'+(level?scoreColors[level-1]:'#8295a4')+'">'+(level?level+' / 5':'— / 5')+'</b></div><p class="note">'+dateLabel+' / '+(level?scoreLabels[level-1]:'未評価')+'</p>';
+ h+=solarDetailMarkup(solarDay(r.id,chosenDate),r.name);
  h+=forecastHourlyMarkup(r,chosenDate,chosenHour,linkedTide);
  if(linkedTide)h+=forecastTideMarkup(linkedTide);
  h+='<button type="button" data-fc="now" style="width:auto;margin:8px 0;padding:5px 12px;font-size:0.75rem">現在日時に戻す</button><label for="fc-hour">選択時刻（24時間）</label><select id="fc-hour">'+Array.from({length:24},(_,i)=>'<option value="'+i+'" '+(i===chosenHour?'selected':'')+'>'+String(i).padStart(2,'0')+':00</option>').join('')+'</select>';
@@ -1859,9 +1909,9 @@ if(TEST){
  $('test-reset').onclick=()=>{if(!confirm('テスト専用の記録と地域設定を削除しますか？ 本番データは変更しません。'))return;try{localStorage.removeItem(KEY);localStorage.removeItem(forecastKey);localStorage.removeItem(tideRefKey);localStorage.removeItem('eging-lab-test-location-v148');localStorage.removeItem(fontKey);location.reload();}catch(e){alert('初期化できませんでした。');}};
 }
 resetEgi();resetCatch();render();applyAuto();showPage('forecast');
-header.querySelector('p').textContent=TEST?'VERSION / V1.6.0 TEST':'VERSION / V1.6.0';document.getElementById('boot-warning').hidden=true;
+header.querySelector('p').textContent=TEST?'VERSION / V1.6.1 TEST':'VERSION / V1.6.1';document.getElementById('boot-warning').hidden=true;
 
 })();
 </script>
 </body></html>
-<!-- EGING LAB V1.6.0 END -->
+<!-- EGING LAB V1.6.1 END -->

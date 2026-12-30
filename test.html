@@ -938,7 +938,39 @@ const additionalRegions=[
  ['shimoda','天草町・下田','shimoshima','天草市',32.412,130.032,'4321500',''],
  ['sakitsu','河浦・崎津','shimoshima','天草市',32.312,130.027,'4321500',''],
  ['yatsushiro','八代','yatsushiro-sea','八代市',32.516,130.553,'4320200','O5'],
- ['tsunagi','津奈木・福浜','yatsushiro-sea','津奈木町',32.261,130.434,'4348400','O7']
+ ['tsunagi','津奈木・福浜','yatsushiro-sea','津奈木町',32.261,130.434,'4348400','O7'] ,
+ // V1.6.3 A — additional Kumamoto coastal / island representative points.
+ // Positions rounded to 0.001°; municipality and region membership retained separately.
+ // Iwa: https://geoshape.ex.nii.ac.jp/city/resource/43B0120002.html
+ ['iwa','維和島（千束・蔵々方面）','uki-north','上天草市',32.576,130.466,'4321200',''],
+ // Nogama: https://infokontak.com/ja/%E9%87%8E%E9%87%9C%E5%B3%B6
+ ['nogama','野釜島','uki-north','上天草市',32.583,130.386,'4321200',''],
+ // Hiai: Wikipedia geographical coordinate (32.54028,130.40139)
+ ['hiai','樋合島','uki-north','上天草市',32.540,130.401,'4321200',''],
+ // Nagaura: https://www.fiddlercrab.info/locations/Nagaura_Island_-_Kami-Amakusa_-_Kumamoto_-_Kyushu_-_Japan.html
+ ['nagaura','永浦島','uki-north','上天草市',32.542,130.417,'4321200',''],
+ // Hino: GeoNames 1862575
+ ['hino','龍ヶ岳・樋島','kamishima','上天草市',32.385,130.420,'4321200',''],
+ // Tsuji: https://www.t-island.jp/blog/8600
+ ['tsuji','五和・通詞島','shimoshima','天草市',32.551,130.114,'4321500',''],
+ // Akasaki: https://geoshape.ex.nii.ac.jp/nrct/resource/44/440000335200.html
+ ['ariake-akasaki','有明・赤崎','kamishima','天草市',32.517,130.318,'4321500',''],
+ // Sumoto: https://geoshape.ex.nii.ac.jp/nrct/resource/44/440000338400.html
+ ['sumoto','栖本・湯船原','kamishima','天草市',32.416,130.275,'4321500',''],
+ // Shinhwa Otao: GeoNames 11254941
+ ['shinwa-otao','新和・大多尾','shimoshima','天草市',32.357,130.214,'4321500',''],
+ // Komiyaji: https://geoshape.ex.nii.ac.jp/nrct/resource/44/440000339300.html
+ ['shinwa-komiyaji','新和・小宮地','shimoshima','天草市',32.341,130.178,'4321500',''],
+ // Fukami: GeoNames 11246897
+ ['fukami','深海','shimoshima','天草市',32.253,130.097,'4321500',''],
+ // Tororo: https://funeco.jp/port/tororo-port/feed/
+ ['tororo','苓北・都呂々','shimoshima','苓北町',32.471,130.036,'4353100',''],
+ // Tanoura: https://funeco.jp/port/tanoura-port/feed/
+ ['tanoura','芦北・田浦','yatsushiro-sea','芦北町',32.352,130.490,'4348200',''],
+ // Kawachi: GeoNames 11209314
+ ['kawachi','熊本・河内','ariake','熊本市',32.831,130.582,'4310000',''],
+ // Ouda: https://geoshape.ex.nii.ac.jp/ka/resource/43/432110570.html (town centroid, not exact harbor)
+ ['ouda','宇土・網田','ariake','宇土市',32.661,130.546,'4321100','']
 ].map(([id,name,group,city,lat,lon,warning,tide])=>({id,name,group,city,pref:'熊本県',district:'九州',lat,lon,seaLat:lat,seaLon:lon,warning,tide,overview:false}));
 regions.push(...additionalRegions);
 const groupFor=r=>coastalGroups.find(g=>g.id===r?.group)||coastalGroups[0];
@@ -1748,7 +1780,7 @@ function windDraw(w,h){
 }
 function windWeakMarkup(){
  const data=windAvailable()?regions.map(r=>({r,w:at(wx[r.id],chosenDate,chosenHour)})).filter(x=>Number.isFinite(x.w.wind_speed_10m)&&x.w.wind_speed_10m>=0).sort((a,b)=>a.w.wind_speed_10m-b.w.wind_speed_10m).slice(0,5):[];
- return '<div class="wind-weak"><b>風速が比較的小さい予報地点</b><small>選択日・時刻の熊本29代表地点で比較。安全性・実際の風裏は判定しません。</small>'+data.map(({r,w})=>'<button type="button" data-geo="wind-focus" data-id="'+esc(r.id)+'">'+esc(r.name)+' <strong>'+fmt(w.wind_speed_10m,'m/s')+'</strong> <small>'+esc(windLabel(w))+'</small></button>').join('')+(!data.length?'<p class="note">有効な風速予報がありません。</p>':'')+'</div>';
+ return '<div class="wind-weak"><b>風速が比較的小さい予報地点</b><small>選択日・時刻の熊本'+regions.length+'代表地点で比較。安全性・実際の風裏は判定しません。</small>'+data.map(({r,w})=>'<button type="button" data-geo="wind-focus" data-id="'+esc(r.id)+'">'+esc(r.name)+' <strong>'+fmt(w.wind_speed_10m,'m/s')+'</strong> <small>'+esc(windLabel(w))+'</small></button>').join('')+(!data.length?'<p class="note">有効な風速予報がありません。</p>':'')+'</div>';
 }
 function windFieldMarkup(s){
  const logs=(db.trips||[]).filter(t=>t.spotId===s.id).sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||'')).slice(0,5);
@@ -1814,7 +1846,7 @@ function geoMarkup(){
   <div id="geo-wind-controls" class="geo-wind-controls" hidden>
    <button type="button" data-geo="wind-fetch" id="geo-wind-fetch">表示範囲の海岸線を取得</button><p id="geo-wind-status" class="note" aria-live="polite"></p>
    <div class="wind-key"><span><i style="background:#48c995"></i>追い風</span><span><i style="background:#eac55f"></i>横風</span><span><i style="background:#ef6363"></i>向かい風</span><span><i style="background:#8295a4"></i>無風・不明</span></div>
-   <p class="note">海岸線から海へ直角に投げる想定。最寄りの予報代表地点（15km以内）の風向を使用。緑でも強風・高波・立入可否や安全性とは無関係です。風裏・堤防の風は再現しません。海岸線は <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>（ODbL）/ <a href="https://overpass.private.coffee/" target="_blank" rel="noopener">Private.coffee Overpass</a>。取得時に地図の表示範囲を送信します。</p><div id="geo-wind-weak"></div>
+   <p class="note">海岸線から海へ直角に投げる想定。最寄りの予報代表地点（15km以内）の風向を使用。緑でも強風・高波・立入可否や安全性とは無関係です。風裏・堤防の風は再現しません。 代表地点の位置：<a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>、<a href="https://geoshape.ex.nii.ac.jp/" target="_blank" rel="noopener">Geoshape</a>（CODH作成『日本歴史地名大系』地名項目データセット・国勢調査町丁字境界等、CC BY 4.0）、公開港湾・島の位置情報。参考地点であり、釣り場への立入・航行を保証しません。海岸線は <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>（ODbL）/ <a href="https://overpass.private.coffee/" target="_blank" rel="noopener">Private.coffee Overpass</a>。取得時に地図の表示範囲を送信します。</p><div id="geo-wind-weak"></div>
   </div>
   <div class="geo-legend"><span>数字の丸：複数地点</span><span class="geo-personal-key">◆ マイ釣り場</span></div>
   <div id="geo-cluster-list" hidden></div><div id="geo-selected" class="geo-selected"></div>
@@ -2231,9 +2263,9 @@ function draftInit(){
 }
 
 resetEgi();resetCatch();render();draftInit();applyAuto();showPage('forecast');
-header.querySelector('p').textContent=TEST?'VERSION / V1.6.2 TEST':'VERSION / V1.6.2';document.getElementById('boot-warning').hidden=true;
+header.querySelector('p').textContent=TEST?'VERSION / V1.6.3 TEST':'VERSION / V1.6.3';document.getElementById('boot-warning').hidden=true;
 
 })();
 </script>
 </body></html>
-<!-- EGING LAB V1.6.2 END -->
+<!-- EGING LAB V1.6.3 A END -->

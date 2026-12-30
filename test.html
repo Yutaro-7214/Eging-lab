@@ -970,7 +970,41 @@ const additionalRegions=[
  // Kawachi: GeoNames 11209314
  ['kawachi','熊本・河内','ariake','熊本市',32.831,130.582,'4310000',''],
  // Ouda: https://geoshape.ex.nii.ac.jp/ka/resource/43/432110570.html (town centroid, not exact harbor)
- ['ouda','宇土・網田','ariake','宇土市',32.661,130.546,'4321100','']
+ ['ouda','宇土・網田','ariake','宇土市',32.661,130.546,'4321100',''],
+ // V1.6.3 B — fill gaps on the Yatsushiro Sea and Amakusa south/west coast.
+ // Town/island/coastal facility references — not fishing access coordinates.
+ // Hinagu: https://funeco.jp/port/hinagu-port/
+ ['hinagu','八代・日奈久','yatsushiro-sea','八代市',32.435,130.554,'4320200',''],
+ // Futami: https://geoshape.ex.nii.ac.jp/ka/resource/43/432021370.html
+ ['futami','八代・二見','yatsushiro-sea','八代市',32.416,130.553,'4320200',''],
+ // Oniki: https://arealog.net/64304/ (coastal reference, Onikizaki beach)
+ ['oniki','魚貫・魚貫崎','shimoshima','天草市',32.246,129.985,'4321500',''],
+ // Mogushi: https://arealog.net/64302/ (coastal reference, Mogushi beach)
+ ['mogushi','牛深・茂串','shimoshima','天草市',32.204,129.997,'4321500',''],
+ // Geshushima: Wikipedia island position 32.17861,130.02667
+ ['gesushima','牛深・下須島','shimoshima','天草市',32.179,130.027,'4321500',''],
+ // Kutama Yamanoura: https://geoshape.ex.nii.ac.jp/ka/resource/43/43215041002.html
+ ['kutama-yamanoura','久玉・山の浦','shimoshima','天草市',32.216,130.091,'4321500',''],
+ // Oe: https://geoshape.ex.nii.ac.jp/ka/resource/43/432150750.html
+ ['oe','天草町・大江','shimoshima','天草市',32.282,129.999,'4321500',''],
+ // Ikusagaura: https://geoshape.ex.nii.ac.jp/nrct/resource/44/440000343800.html
+ ['ikusagaura','軍ヶ浦・羊角湾方面','shimoshima','天草市',32.330,129.993,'4321500',''],
+ // Uminoura: https://geoshape.ex.nii.ac.jp/ka/resource/43/434820460.html
+ ['uminoura','芦北・海浦','yatsushiro-sea','芦北町',32.328,130.487,'4348200',''],
+ // Sashiki: https://funeco.jp/port/sashiki-port/
+ ['sashiki','芦北・佐敷','yatsushiro-sea','芦北町',32.298,130.478,'4348200',''],
+ // Nishiyunoko: GeoNames 11402827
+ ['yunoko','水俣・湯の児方面','yatsushiro-sea','水俣市',32.233,130.412,'4320500',''],
+ // Fukuro: https://geoshape.ex.nii.ac.jp/ka/resource/43/432050570.html
+ ['fukuro','水俣・袋','yatsushiro-sea','水俣市',32.161,130.388,'4320500',''],
+ // Hyakkan: https://funeco.jp/port/hyakkan-port/
+ ['hyakkan','熊本・百貫','ariake','熊本市',32.800,130.595,'4310000',''],
+ // Akase: https://geoshape.ex.nii.ac.jp/ka/resource/43/432110590.html
+ ['akase','宇土・赤瀬','ariake','宇土市',32.653,130.516,'4321100',''],
+ // Sumiyoshi: https://geoshape.ex.nii.ac.jp/ka/resource/43/432110540.html
+ ['sumiyoshi','宇土・住吉','ariake','宇土市',32.704,130.595,'4321100',''],
+ // Hatonokama: Google Maps listed point 32.5826487,130.4022804 (Hatonokama fishing port)
+ ['hatonokama','大矢野・鳩之釜','uki-north','上天草市',32.583,130.402,'4321200','']
 ].map(([id,name,group,city,lat,lon,warning,tide])=>({id,name,group,city,pref:'熊本県',district:'九州',lat,lon,seaLat:lat,seaLon:lon,warning,tide,overview:false}));
 regions.push(...additionalRegions);
 const groupFor=r=>coastalGroups.find(g=>g.id===r?.group)||coastalGroups[0];
@@ -2263,9 +2297,9 @@ function draftInit(){
 }
 
 resetEgi();resetCatch();render();draftInit();applyAuto();showPage('forecast');
-header.querySelector('p').textContent=TEST?'VERSION / V1.6.3 TEST':'VERSION / V1.6.3';document.getElementById('boot-warning').hidden=true;
+header.querySelector('p').textContent=TEST?'VERSION / V1.6.3B TEST':'VERSION / V1.6.3B';document.getElementById('boot-warning').hidden=true;
 
 })();
 </script>
 </body></html>
-<!-- EGING LAB V1.6.3 A END -->
+<!-- EGING LAB V1.6.3 B END -->

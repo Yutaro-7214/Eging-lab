@@ -1007,21 +1007,162 @@ const additionalRegions=[
  ['hatonokama','大矢野・鳩之釜','uki-north','上天草市',32.583,130.402,'4321200','']
 ].map(([id,name,group,city,lat,lon,warning,tide])=>({id,name,group,city,pref:'熊本県',district:'九州',lat,lon,seaLat:lat,seaLon:lon,warning,tide,overview:false}));
 regions.push(...additionalRegions);
+// V1.7 stage 1: Kyushu representative weather/marine model points.
+// Ports, tidal stations and coastal-area AMeDAS stations are approximate model references only.
+// No implication of access, fishing permission or local wind exposure.
+for(const g of coastalGroups)g.pref='熊本県';
+const kyushuPrefs=['福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県'];
+coastalGroups.push(...[{"id":"ky-fg","name":"糸島・玄界灘","pref":"福岡県","defaultId":"ky-fg-001"},{"id":"ky-fh","name":"博多湾・離島","pref":"福岡県","defaultId":"ky-fh-002"},{"id":"ky-fm","name":"宗像・遠賀","pref":"福岡県","defaultId":"ky-fm-005"},{"id":"ky-fb","name":"北九州・周防灘","pref":"福岡県","defaultId":"ky-fb-010"},{"id":"ky-fa","name":"有明海","pref":"福岡県","defaultId":"ky-fa-012"},{"id":"ky-sg","name":"唐津・玄界灘","pref":"佐賀県","defaultId":"ky-sg-014"},{"id":"ky-si","name":"伊万里湾","pref":"佐賀県","defaultId":"ky-si-017"},{"id":"ky-sa","name":"有明海","pref":"佐賀県","defaultId":"ky-sa-019"},{"id":"ky-ns","name":"大村湾・島原","pref":"長崎県","defaultId":"ky-ns-020"},{"id":"ky-ng","name":"五島列島","pref":"長崎県","defaultId":"ky-ng-021"},{"id":"ky-nm","name":"長崎・西彼","pref":"長崎県","defaultId":"ky-nm-023"},{"id":"ky-nn","name":"佐世保・平戸・松浦","pref":"長崎県","defaultId":"ky-nn-027"},{"id":"ky-nt","name":"対馬","pref":"長崎県","defaultId":"ky-nt-030"},{"id":"ky-ni","name":"壱岐","pref":"長崎県","defaultId":"ky-ni-031"},{"id":"ky-ob","name":"別府湾・佐賀関","pref":"大分県","defaultId":"ky-ob-032"},{"id":"ky-on","name":"中津・国東・姫島","pref":"大分県","defaultId":"ky-on-033"},{"id":"ky-os","name":"臼杵・津久見・佐伯","pref":"大分県","defaultId":"ky-os-035"},{"id":"ky-mn","name":"延岡・日向","pref":"宮崎県","defaultId":"ky-mn-040"},{"id":"ky-mc","name":"宮崎中部","pref":"宮崎県","defaultId":"ky-mc-044"},{"id":"ky-ms","name":"日南・串間","pref":"宮崎県","defaultId":"ky-ms-045"},{"id":"ky-kk","name":"甑島","pref":"鹿児島県","defaultId":"ky-kk-050"},{"id":"ky-kn","name":"出水・長島・阿久根","pref":"鹿児島県","defaultId":"ky-kn-051"},{"id":"ky-ko","name":"大隅半島","pref":"鹿児島県","defaultId":"ky-ko-053"},{"id":"ky-kb","name":"鹿児島湾","pref":"鹿児島県","defaultId":"ky-kb-054"},{"id":"ky-ky","name":"種子島・屋久島・三島","pref":"鹿児島県","defaultId":"ky-ky-055"},{"id":"ky-kw","name":"薩摩西岸","pref":"鹿児島県","defaultId":"ky-kw-082"},{"id":"ky-kt","name":"トカラ列島","pref":"鹿児島県","defaultId":"ky-kt-085"},{"id":"ky-ka","name":"奄美群島","pref":"鹿児島県","defaultId":"ky-ka-086"}]);
+const kyushuRegions=[
+["ky-fg-001","姫島港","ky-fg","糸島市","福岡県",33.567,130.052,"姫島港(糸島市) | フネコ - Funeco (https://funeco.jp/port/himeshima-port-itoshima/)"],
+["ky-fh-002","相島港","ky-fh","新宮町","福岡県",33.758,130.37,"相島港(新宮町) | フネコ - Funeco (https://funeco.jp/port/aishima-port-shingu/)"],
+["ky-fh-003","玄界島港","ky-fh","福岡市","福岡県",33.682,130.235,"玄界島港 | フネコ - Funeco (https://funeco.jp/port/genkaijima-port/)"],
+["ky-fh-004","新宮港","ky-fh","新宮町","福岡県",33.715,130.431,"新宮港(福岡県) | フネコ - Funeco (https://funeco.jp/port/shingu-port-fukuoka/)"],
+["ky-fm-005","神湊港","ky-fm","宗像市","福岡県",33.853,130.483,"神湊港(宗像市) | フネコ - Funeco (https://funeco.jp/port/kaminato-port-munakata/)"],
+["ky-fm-006","芦屋港","ky-fm","芦屋町","福岡県",33.899,130.656,"芦屋港 | フネコ - Funeco (https://funeco.jp/port/ashiya-port/)"],
+["ky-fh-007","志賀島港","ky-fh","福岡市","福岡県",33.662,130.314,"志賀島港 | フネコ - Funeco (https://funeco.jp/port/shikanoshima-port/)"],
+["ky-fg-008","岐志港","ky-fg","糸島市","福岡県",33.573,130.12,"岐志港 | フネコ - Funeco (https://funeco.jp/port/kishi-port/)"],
+["ky-fh-009","能古港","ky-fh","福岡市","福岡県",33.612,130.31,"能古港 | フネコ - Funeco (https://funeco.jp/port/nokonoshima-port/)"],
+["ky-fb-010","宇島港","ky-fb","豊前市","福岡県",33.639,131.123,"宇島港 | フネコ - Funeco (https://funeco.jp/port/unoshima-port/)"],
+["ky-fb-011","藍島港","ky-fb","北九州市","福岡県",33.993,130.817,"藍島港 | フネコ - Funeco (https://funeco.jp/port/aishima-port-kitakyushu/)"],
+["ky-fa-012","三池港","ky-fa","大牟田市","福岡県",33.006,130.387,"三池港(福岡県) | フネコ - Funeco (https://funeco.jp/port/miike-port-fukuoka/)"],
+["ky-fb-013","若松港","ky-fb","北九州市","福岡県",33.903,130.813,"若松港 | フネコ - Funeco (https://funeco.jp/port/wakamatsu-port-kitakyushu/)"],
+["ky-sg-014","加唐島港","ky-sg","唐津市","佐賀県",33.599,129.858,"加唐島港 | フネコ - Funeco (https://funeco.jp/port/kakarashima-port/)"],
+["ky-sg-015","呼子港","ky-sg","唐津市","佐賀県",33.537,129.881,"呼子港 | フネコ - Funeco (https://funeco.jp/port/yobuko-port/)"],
+["ky-sg-016","馬渡島港","ky-sg","唐津市","佐賀県",33.569,129.763,"馬渡島港 | フネコ - Funeco (https://funeco.jp/port/madarashima-port/)"],
+["ky-si-017","伊万里港","ky-si","伊万里市","佐賀県",33.29,129.84,"伊万里港 | フネコ - Funeco (https://funeco.jp/port/imari-port/)"],
+["ky-sg-018","名護屋港","ky-sg","唐津市","佐賀県",33.53,129.87,"名護屋港(唐津市) | フネコ - Funeco (https://funeco.jp/port/nagoya-port-karatsu/)"],
+["ky-sa-019","鹿島港","ky-sa","鹿島市","佐賀県",33.082,130.145,"鹿島港(佐賀県) | フネコ - Funeco (https://funeco.jp/port/kashima-port-saga/)"],
+["ky-ns-020","小長井港","ky-ns","諫早市","長崎県",32.926,130.202,"小長井港 | フネコ - Funeco (https://funeco.jp/port/konagai-port/)"],
+["ky-ng-021","奈留港","ky-ng","五島市","長崎県",32.822,128.939,"奈留港 | フネコ - Funeco (https://funeco.jp/port/naru-port/)"],
+["ky-ng-022","奈良尾港","ky-ng","新上五島町","長崎県",32.846,129.059,"奈良尾港 | フネコ - Funeco (https://funeco.jp/port/narao-port/feed/)"],
+["ky-nm-023","茂木港","ky-nm","長崎市","長崎県",32.703,129.917,"茂木港 | フネコ - Funeco (https://funeco.jp/port/mogi-port/)"],
+["ky-nm-024","伊王島港","ky-nm","長崎市","長崎県",32.702,129.783,"伊王島港 | フネコ - Funeco (https://funeco.jp/port/iojima-port/)"],
+["ky-ng-025","宇久平港","ky-ng","佐世保市","長崎県",33.255,129.134,"宇久平港 | フネコ - Funeco (https://funeco.jp/port/ukutaira-port/)"],
+["ky-ng-026","小値賀港","ky-ng","小値賀町","長崎県",33.186,129.063,"小値賀港 | フネコ - Funeco (https://funeco.jp/port/ojika-port/)"],
+["ky-nn-027","相浦港","ky-nn","佐世保市","長崎県",33.191,129.653,"相浦港(佐世保市) | フネコ - Funeco (https://funeco.jp/port/ainoura-port-sasebo/)"],
+["ky-nm-028","池島港","ky-nm","長崎市","長崎県",32.884,129.596,"池島港 | フネコ - Funeco (https://funeco.jp/port/ikeshima-port/)"],
+["ky-ng-029","福江港","ky-ng","五島市","長崎県",32.695,128.851,"福江港(長崎県) | フネコ - Funeco (https://funeco.jp/port/fukue-port-nagasaki/)"],
+["ky-nt-030","比田勝港","ky-nt","対馬市","長崎県",34.656,129.469,"比田勝港 | フネコ - Funeco (https://funeco.jp/port/hitakatsu-port/)"],
+["ky-ni-031","郷ノ浦港","ky-ni","壱岐市","長崎県",33.743,129.685,"郷ノ浦港 | フネコ - Funeco (https://funeco.jp/port/gonoura-port/)"],
+["ky-ob-032","日出港","ky-ob","日出町","大分県",33.364,131.532,"日出港 | フネコ - Funeco (https://funeco.jp/port/hiji-port/)"],
+["ky-on-033","姫島港","ky-on","姫島村","大分県",33.722,131.649,"姫島港 | フネコ - Funeco (https://funeco.jp/port/himeshima-port/)"],
+["ky-on-034","伊美港","ky-on","国東市","大分県",33.687,131.601,"伊美港 | フネコ - Funeco (https://funeco.jp/port/imi-port/)"],
+["ky-os-035","津久見港","ky-os","津久見市","大分県",33.088,131.872,"津久見港 | フネコ - Funeco (https://funeco.jp/port/tsukumi-port/)"],
+["ky-os-036","深島港","ky-os","佐伯市","大分県",32.725,131.927,"深島港 | フネコ - Funeco (https://funeco.jp/port/fukashima-port/)"],
+["ky-os-037","蒲江港","ky-os","佐伯市","大分県",32.793,131.922,"蒲江港 | フネコ - Funeco (https://funeco.jp/port/kamae-port/)"],
+["ky-os-038","丸市尾港","ky-os","佐伯市","大分県",32.788,131.874,"丸市尾港 | フネコ - Funeco (https://funeco.jp/port/maruichibi-port/)"],
+["ky-os-039","保戸島港","ky-os","津久見市","大分県",33.105,132.006,"保戸島港 | フネコ - Funeco (https://funeco.jp/port/hotojima-port/)"],
+["ky-mn-040","美々津港","ky-mn","日向市","宮崎県",32.332,131.619,"美々津港 | フネコ - Funeco (https://funeco.jp/port/mimitsu-port/)"],
+["ky-mn-041","延岡港","ky-mn","延岡市","宮崎県",32.584,131.715,"延岡港 | フネコ - Funeco (https://funeco.jp/port/nobeoka-port/)"],
+["ky-mn-042","浦城港","ky-mn","延岡市","宮崎県",32.646,131.767,"浦城港 | フネコ - Funeco (https://funeco.jp/port/urashiro-port-nobeoka/)"],
+["ky-mn-043","島浦港","ky-mn","延岡市","宮崎県",32.664,131.811,"島浦港(中央) | フネコ - Funeco (https://funeco.jp/port/shimaura-chuo-port/)"],
+["ky-mc-044","高鍋港","ky-mc","高鍋町","宮崎県",32.126,131.538,"高鍋港 | フネコ - Funeco (https://funeco.jp/port/takanabe-port/)"],
+["ky-ms-045","大納港","ky-ms","串間市","宮崎県",31.41,131.346,"大納港 | フネコ - Funeco (https://funeco.jp/port/ono-port/)"],
+["ky-ms-046","目井津港","ky-ms","日南市","宮崎県",31.556,131.386,"目井津港 | フネコ - Funeco (https://funeco.jp/port/meitsu-port/)"],
+["ky-ms-047","外浦港","ky-ms","日南市","宮崎県",31.51,131.379,"外浦港 | フネコ - Funeco (https://funeco.jp/port/tonoura-port/)"],
+["ky-ms-048","大島港","ky-ms","日南市","宮崎県",31.533,131.403,"大島港(宮崎県) | フネコ - Funeco (https://funeco.jp/port/oshima-port-miyazaki/)"],
+["ky-ms-049","福島港","ky-ms","串間市","宮崎県",31.441,131.205,"福島港(宮崎県) | フネコ - Funeco (https://funeco.jp/port/fukushima-port-miyazaki/)"],
+["ky-kk-050","長浜港","ky-kk","薩摩川内市","鹿児島県",31.702,129.741,"長浜港(鹿児島県) | フネコ - Funeco (https://funeco.jp/port/nagahama-port-kagoshima/)"],
+["ky-kn-051","蔵之元港","ky-kn","長島町","鹿児島県",32.191,130.101,"蔵之元港 | フネコ - Funeco (https://funeco.jp/port/kuranomoto-port/feed/)"],
+["ky-kn-052","獅子島港","ky-kn","長島町","鹿児島県",32.294,130.232,"獅子島港 | フネコ - Funeco (https://funeco.jp/port/shishijima-port-kagoshima/)"],
+["ky-ko-053","根占港","ky-ko","南大隅町","鹿児島県",31.216,130.763,"根占港 | フネコ - Funeco (https://funeco.jp/port/nejime-port/)"],
+["ky-kb-054","垂水港","ky-kb","垂水市","鹿児島県",31.484,130.692,"垂水港 | フネコ - Funeco (https://funeco.jp/port/tarumizu-port/)"],
+["ky-ky-055","安房港","ky-ky","屋久島町","鹿児島県",30.317,130.659,"安房港 | フネコ - Funeco (https://funeco.jp/port/anbo-port/)"],
+["ky-kb-056","加治木港","ky-kb","姶良市","鹿児島県",31.73,130.665,"加治木港 | フネコ - Funeco (https://funeco.jp/port/kajiki-port/)"],
+["ky-kb-057","山川港","ky-kb","指宿市","鹿児島県",31.205,130.638,"山川港 | フネコ - Funeco (https://funeco.jp/port/yamakawa-port/)"],
+["ky-ky-058","島間港","ky-ky","南種子町","鹿児島県",30.464,130.863,"島間港 | フネコ - Funeco (https://funeco.jp/port/shimama-port/)"],
+["ky-ky-059","片泊港","ky-ky","三島村","鹿児島県",30.828,129.907,"片泊港 | フネコ - Funeco (https://funeco.jp/port/katadomari-port/)"],
+["ky-ky-060","硫黄島港","ky-ky","三島村","鹿児島県",30.778,130.279,"硫黄島港 | フネコ - Funeco (https://funeco.jp/port/iojima-port-kagoshima/)"],
+["ky-ky-061","口永良部港","ky-ky","屋久島町","鹿児島県",30.462,130.191,"口永良部港 | フネコ - Funeco (https://funeco.jp/port/kuchinoerabu-port/feed/)"],
+["ky-ky-062","竹島港","ky-ky","三島村","鹿児島県",30.818,130.419,"竹島港 | フネコ - Funeco (https://funeco.jp/port/takeshima-port/)"],
+["ky-fh-063","博多","ky-fh","福岡市","福岡県",33.617,130.4,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-fb-064","苅田","ky-fb","苅田町","福岡県",33.8,131,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-sg-065","唐津","ky-sg","唐津市","佐賀県",33.467,129.967,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-sg-066","仮屋","ky-sg","玄海町","佐賀県",33.467,129.85,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-sa-067","大浦","ky-sa","太良町","佐賀県",32.983,130.217,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-ns-068","口之津","ky-ns","南島原市","長崎県",32.6,130.2,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-nm-069","長崎","ky-nm","長崎市","長崎県",32.733,129.867,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-nn-070","佐世保","ky-nn","佐世保市","長崎県",33.15,129.717,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-nn-071","平戸瀬戸","ky-nn","平戸市","長崎県",33.367,129.583,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-nt-072","厳原","ky-nt","対馬市","長崎県",34.2,129.3,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-ob-073","別府","ky-ob","別府市","大分県",33.3,131.5,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-ob-074","大分","ky-ob","大分市","大分県",33.267,131.683,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-os-075","佐伯","ky-os","佐伯市","大分県",32.95,131.967,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-mn-076","細島","ky-mn","日向市","宮崎県",32.433,131.667,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-mc-077","宮崎","ky-mc","宮崎市","宮崎県",31.9,131.45,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-ms-078","油津","ky-ms","日南市","宮崎県",31.583,131.417,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-ko-079","志布志","ky-ko","志布志市","鹿児島県",31.483,131.117,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-ko-080","大泊","ky-ko","南大隅町","鹿児島県",31.017,130.683,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-kb-081","鹿児島","ky-kb","鹿児島市","鹿児島県",31.6,130.567,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-kw-082","枕崎","ky-kw","枕崎市","鹿児島県",31.267,130.3,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-kn-083","阿久根","ky-kn","阿久根市","鹿児島県",32.017,130.183,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-ky-084","西之表","ky-ky","西之表市","鹿児島県",30.733,131,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-kt-085","中之島","ky-kt","十島村","鹿児島県",29.85,129.85,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-ka-086","名瀬","ky-ka","奄美市","鹿児島県",28.4,129.5,"気象庁 2027年潮位表地点 https://www.data.jma.go.jp/kaiyou/db/tide/suisan/"],
+["ky-fg-087","小呂島","ky-fg","福岡市","福岡県",33.863,130.035,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-fm-088","宗像","ky-fm","宗像市","福岡県",33.808,130.538,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-sa-089","川副","ky-sa","佐賀市","佐賀県",33.148,130.302,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-nt-090","鰐浦","ky-nt","対馬市","長崎県",34.698,129.445,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-nt-091","美津島","ky-nt","対馬市","長崎県",34.285,129.33,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ni-092","壱岐・芦辺","ky-ni","壱岐市","長崎県",33.8,129.722,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ni-093","壱岐・石田","ky-ni","壱岐市","長崎県",33.748,129.785,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-nn-094","松浦","ky-nn","松浦市","長崎県",33.342,129.712,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-nm-095","西海","ky-nm","西海市","長崎県",33.013,129.652,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ng-096","有川","ky-ng","新上五島町","長崎県",32.982,129.118,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ns-097","大村","ky-ns","大村市","長崎県",32.917,129.913,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ns-098","島原","ky-ns","島原市","長崎県",32.76,130.362,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-nm-099","脇岬","ky-nm","長崎市","長崎県",32.582,129.777,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-on-100","中津","ky-on","中津市","大分県",33.587,131.245,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-on-101","豊後高田","ky-on","豊後高田市","大分県",33.57,131.433,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-on-102","武蔵","ky-on","国東市","大分県",33.478,131.737,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ob-103","佐賀関","ky-ob","大分市","大分県",33.248,131.865,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-os-104","臼杵","ky-os","臼杵市","大分県",33.132,131.797,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-mn-105","北浦・古江","ky-mn","延岡市","宮崎県",32.712,131.82,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-mc-106","都農","ky-mc","都農町","宮崎県",32.283,131.542,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-mc-107","赤江","ky-mc","宮崎市","宮崎県",31.877,131.448,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-kn-108","出水","ky-kn","出水市","鹿児島県",32.093,130.352,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-kk-109","中甑","ky-kk","薩摩川内市","鹿児島県",31.835,129.867,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-kw-110","東市来","ky-kw","日置市","鹿児島県",31.668,130.328,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-kb-111","喜入","ky-kb","鹿児島市","鹿児島県",31.387,130.54,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-kb-112","指宿","ky-kb","指宿市","鹿児島県",31.25,130.637,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ko-113","内之浦","ky-ko","肝付町","鹿児島県",31.277,131.055,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ko-114","佐多","ky-ko","南大隅町","鹿児島県",31.093,130.69,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ky-115","屋久島・小瀬田","ky-ky","屋久島町","鹿児島県",30.385,130.658,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ky-116","屋久島・尾之間","ky-ky","屋久島町","鹿児島県",30.235,130.555,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-kt-117","平島","ky-kt","十島村","鹿児島県",29.683,129.528,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-kt-118","諏訪之瀬島","ky-kt","十島村","鹿児島県",29.61,129.705,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-kt-119","小宝島","ky-kt","十島村","鹿児島県",29.225,129.328,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-kt-120","宝島","ky-kt","十島村","鹿児島県",29.152,129.202,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ka-121","喜界島","ky-ka","喜界町","鹿児島県",28.32,129.927,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ka-122","古仁屋","ky-ka","瀬戸内町","鹿児島県",28.143,129.315,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ka-123","徳之島・天城","ky-ka","天城町","鹿児島県",27.835,128.88,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ka-124","徳之島・伊仙","ky-ka","伊仙町","鹿児島県",27.677,128.973,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ka-125","沖永良部・国頭","ky-ka","和泊町","鹿児島県",27.432,128.705,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
+["ky-ka-126","与論","ky-ka","与論町","鹿児島県",27.043,128.402,"気象庁 地域気象観測所一覧 https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"]
+].map(([id,name,group,city,pref,lat,lon,source])=>({id,name,group,city,pref,district:'九州',lat,lon,seaLat:lat,seaLon:lon,warning:'',tide:'',overview:false,source}));
+regions.push(...kyushuRegions);
+const prefSites=pref=>regions.filter(r=>r.pref===pref);
+const prefGroups=pref=>coastalGroups.filter(g=>g.pref===pref);
+const prefOptions=pref=>kyushuPrefs.map(p=>'<option value="'+esc(p)+'" '+(p===pref?'selected':'')+'>'+esc(p)+'（'+prefSites(p).length+'）</option>').join('');
+function choosePref(pref){const g=prefGroups(pref)[0];if(g&&region().pref!==pref)return chooseRegion(g.defaultId);}
+
 const groupFor=r=>coastalGroups.find(g=>g.id===r?.group)||coastalGroups[0];
 const groupSites=id=>regions.filter(r=>r.group===id);
 const groupPointOptions=(id,selected)=>groupSites(id).map(a=>'<option value="'+esc(a.id)+'" '+(selected===a.id?'selected':'')+'>'+esc(a.name)+'</option>').join('');
 function allPointOptions(selected){
- return coastalGroups.map(g=>'<optgroup label="'+esc(g.name)+'">'+groupPointOptions(g.id,selected)+'</optgroup>').join('');
+ return coastalGroups.map(g=>'<optgroup label="'+esc(g.pref+' / '+g.name)+'">'+groupPointOptions(g.id,selected)+'</optgroup>').join('');
 }
 function chooseGroup(id){
  const g=coastalGroups.find(g=>g.id===id);if(!g)return;
- if(groupFor(region()).id!==g.id)chooseRegion(g.defaultId);
+ if(groupFor(region()).id!==g.id)return chooseRegion(g.defaultId);
 }
 
 const forecastKey=TEST?'eging-lab-test-forecast-v130':'eging-lab-forecast-v130';
 let prefs={region:'ryugatake'},wx={},marine={},loadedAt=0,fcState='未取得',marineState='未取得',loading=false,lastAttempt=0,activePage='forecast',fcMode='map',chosenDate=today(),chosenHour=new Date().getHours(),dayPinned=false,conditionMode='auto',manualFields=new Set(),linkedLabel='';
 try{const p=JSON.parse(localStorage.getItem(forecastKey)||'null');if(p&&regions.some(r=>r.id===p.region))prefs.region=p.region;}catch(e){}
 const region=()=>regions.find(r=>r.id===prefs.region)||regions[3];
+let forecastEpoch=0;
 const num=v=>typeof v==='number'&&Number.isFinite(v);
 const fmt=(v,u='',d=1)=>num(v)?Number(v.toFixed(d))+u:'—';
 const localNow=()=>new Date();
@@ -1038,13 +1179,13 @@ const warningNames={'02':'暴風雪警報','03':'大雨警報','04':'洪水警�
 let warningData=null,warningAt=0,warningState='未取得';
 function windLabel(w){const d=w.wind_direction_10m;return num(d)?['北','北北東','北東','東北東','東','東南東','南東','南南東','南','南南西','南西','西南西','西','西北西','北西','北北西'][Math.round(((d%360+360)%360)/22.5)%16]+'の風':'風向未取得';}
 function windArrow(w){const v=w.wind_speed_10m,d=w.wind_direction_10m;if(!num(v)||v<0||!num(d))return '<span class="wind-arrow" title="風情報未取得">—</span>';if(v===0)return '<span class="wind-arrow" title="無風">○</span>';const i=v<2?0:v<4?1:v<6?2:v<8?3:4,c=['#42b883','#42b883','#eab308','#f97316','#ef4444'][i],z=[12,17,22,27,32][i];return `<span class="wind-arrow" title="${windLabel(w)} ${fmt(v,'m/s')}" aria-label="${windLabel(w)} ${fmt(v,'m/s')}"><svg width="${z}" height="${z}" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2L36 19H25V38H15V19H4Z" fill="${c}" transform="rotate(${(d+180)%360} 20 20)"/></svg></span>`;}
-async function refreshWarnings(){warningState='取得中';warningData=null;renderDashboard();const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const res=await fetch('https://www.jma.go.jp/bosai/warning/data/warning/430000.json',{signal:c.signal,cache:'no-store'});if(!res.ok)throw Error('HTTP');const j=await res.json();if(!Array.isArray(j.areaTypes))throw Error('format');warningData=j;warningAt=Date.now();warningState='取得済み';}catch(e){warningState='取得不可';}finally{clearTimeout(t);renderDashboard();}}
-function warningFor(r){if(!warningData||Date.now()-warningAt>30*60000)return null;const a=warningData.areaTypes.flatMap(x=>Array.isArray(x.areas)?x.areas:[]).find(x=>x.code===warningCity[r.id]);if(!a||!Array.isArray(a.warnings)||!a.warnings.length)return null;const active=[];for(const w of a.warnings){if(['解除','発表警報・注意報はなし'].includes(w.status))continue;if(!['発表','継続','特別警報から警報','警報から注意報','特別警報から注意報'].includes(w.status)||!warningNames[w.code])return null;active.push({name:warningNames[w.code],level:Number(w.code)>=32?3:Number(w.code)<10?2:1});}return active;}
+async function refreshWarnings(token=forecastEpoch,pref=region().pref){if(pref!=='熊本県'){warningData=null;warningAt=0;warningState='連携準備中';return;}warningState='取得中';warningData=null;renderDashboard();const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const res=await fetch('https://www.jma.go.jp/bosai/warning/data/warning/430000.json',{signal:c.signal,cache:'no-store'});if(!res.ok)throw Error('HTTP');const j=await res.json();if(!Array.isArray(j.areaTypes))throw Error('format');if(token!==forecastEpoch)return;warningData=j;warningAt=Date.now();warningState='取得済み';}catch(e){if(token===forecastEpoch)warningState='取得不可';}finally{clearTimeout(t);if(token===forecastEpoch)renderDashboard();}}
+function warningFor(r){if(r.pref!=='熊本県'||!warningData||Date.now()-warningAt>30*60000)return null;const a=warningData.areaTypes.flatMap(x=>Array.isArray(x.areas)?x.areas:[]).find(x=>x.code===warningCity[r.id]);if(!a||!Array.isArray(a.warnings)||!a.warnings.length)return null;const active=[];for(const w of a.warnings){if(['解除','発表警報・注意報はなし'].includes(w.status))continue;if(!['発表','継続','特別警報から警報','警報から注意報','特別警報から注意報'].includes(w.status)||!warningNames[w.code])return null;active.push({name:warningNames[w.code],level:Number(w.code)>=32?3:Number(w.code)<10?2:1});}return active;}
 const alertStates=new Map();
  function safetyCard(color,title,body){const key=JSON.stringify([region().id,title,body]);let state=alertStates.get(key);if(!state){state={since:Date.now(),manual:null};alertStates.set(key,state);}const auto=title.startsWith('独自注意喚起');const collapsed=state.manual??(auto&&Date.now()-state.since>=30000);return `<div class="safety-card" data-alert-key="${esc(key)}" data-collapsed="${collapsed}" style="--alert:${color}"><strong>${esc(title)}</strong><div class="alert-detail">${esc(body)}</div><button type="button" class="alert-toggle" data-alert-toggle aria-expanded="${!collapsed}">${collapsed?'詳細を表示':'確認済み・縮小'}</button></div>`;}
  function syncAlertCards(){for(const el of document.querySelectorAll('[data-alert-key]')){const st=alertStates.get(el.dataset.alertKey);if(!st)continue;const auto=el.querySelector('strong').textContent.startsWith('独自注意喚起');const collapsed=st.manual??(auto&&Date.now()-st.since>=30000);el.dataset.collapsed=String(collapsed);const b=el.querySelector('[data-alert-toggle]');b.textContent=collapsed?'詳細を表示':'確認済み・縮小';b.setAttribute('aria-expanded',String(!collapsed));}}
  document.addEventListener('click',e=>{const b=e.target.closest('[data-alert-toggle]');if(!b)return;const el=b.closest('[data-alert-key]'),st=alertStates.get(el.dataset.alertKey);if(st){st.manual=el.dataset.collapsed!=='true';syncAlertCards();}});setInterval(syncAlertCards,1000);
-function safetyAlerts(r,w,m){const a=warningFor(r);let h='';if(a===null)h+=safetyCard('#a6bccd','公式気象情報 '+(warningState==='取得中'?'取得中':'未確認'),'気象庁の最新情報を直接確認してください。');else if(a.length){const l=Math.max(...a.map(x=>x.level));h+=safetyCard(['','#f97316','#ef4444','#ef4444'][l],'気象庁 / 現在の'+r.name+'周辺',a.map(x=>x.name).join('・')+'。'+(l>=2?'釣行は中止し、公式情報を確認してください。':'最新の公式情報を確認してください。'));}const risks=[];if(num(w.wind_speed_10m)&&w.wind_speed_10m>=6)risks.push('強風');if(num(w.wind_gusts_10m)&&w.wind_gusts_10m>=10)risks.push('突風');if(num(m.wave_height)&&m.wave_height>=1)risks.push('波高');if(num(w.weather_code)&&w.weather_code>=95)risks.push('雷雨');if(risks.length)h+=safetyCard('#f97316','独自注意喚起 / 選択時刻',risks.join('・')+'の予報。公式の注意報ではありません。');if(!num(w.wind_speed_10m)||!num(w.wind_gusts_10m)||!num(m.wave_height)||!num(w.weather_code)||fcState!=='取得済み'||marineState!=='取得済み')h+=safetyCard('#a6bccd','予報情報未確認','一部の予報が未取得または更新できていません。');return h;}
+function safetyAlerts(r,w,m){const a=warningFor(r);let h='';if(a===null)h+=safetyCard('#a6bccd','公式気象情報 '+(r.pref!=='熊本県'?'連携準備中':warningState==='取得中'?'取得中':'未確認'),(r.pref!=='熊本県'?'県外の気象警報・注意報の自動連携は次段階で対応予定です。':'')+'気象庁の最新情報を直接確認してください。');else if(a.length){const l=Math.max(...a.map(x=>x.level));h+=safetyCard(['','#f97316','#ef4444','#ef4444'][l],'気象庁 / 現在の'+r.name+'周辺',a.map(x=>x.name).join('・')+'。'+(l>=2?'釣行は中止し、公式情報を確認してください。':'最新の公式情報を確認してください。'));}const risks=[];if(num(w.wind_speed_10m)&&w.wind_speed_10m>=6)risks.push('強風');if(num(w.wind_gusts_10m)&&w.wind_gusts_10m>=10)risks.push('突風');if(num(m.wave_height)&&m.wave_height>=1)risks.push('波高');if(num(w.weather_code)&&w.weather_code>=95)risks.push('雷雨');if(risks.length)h+=safetyCard('#f97316','独自注意喚起 / 選択時刻',risks.join('・')+'の予報。公式の注意報ではありません。');if(!num(w.wind_speed_10m)||!num(w.wind_gusts_10m)||!num(m.wave_height)||!num(w.weather_code)||fcState!=='取得済み'||marineState!=='取得済み')h+=safetyCard('#a6bccd','予報情報未確認','一部の予報が未取得または更新できていません。');return h;}
 function weatherName(c){if(!num(c))return '未取得';if(c===0)return '晴れ';if(c<=3)return c===1?'晴れ時々曇り':'曇り';if(c<=48)return '霧';if(c>=95)return '雷雨';if((c>=71&&c<=77)||c===85||c===86)return '雪';return '雨';}
 function weatherIcon(c){if(!num(c))return '—';if(c===0)return '☀️';if(c===1||c===2)return '🌤️';if(c===3)return '☁️';if(c<=48)return '🌫️';if(c>=95)return '⛈️';if((c>=71&&c<=77)||c===85||c===86)return '❄️';return '🌧️';}
 function weatherChoice(c){return !num(c)?null:c<=1?'晴れ':c<=48?'曇り':'雨';}
@@ -1062,9 +1203,9 @@ async function api(url,params){const controller=new AbortController(),timer=setT
 // Request coordinates in bounded batches; never shift a partial response onto the wrong site.
 // On partial weather success discard unsuccessful locations instead of assigning stale data a new timestamp.
 const FORECAST_BATCH_SIZE=10;
-async function forecastBatches(url,params,kind){
+async function forecastBatches(url,params,kind,sites=prefSites(region().pref)){
  const batches=[];
- for(let i=0;i<regions.length;i+=FORECAST_BATCH_SIZE)batches.push(regions.slice(i,i+FORECAST_BATCH_SIZE));
+ for(let i=0;i<sites.length;i+=FORECAST_BATCH_SIZE)batches.push(sites.slice(i,i+FORECAST_BATCH_SIZE));
  const results=await Promise.allSettled(batches.map(async batch=>{
   const latitude=batch.map(r=>kind==='marine'?r.seaLat:r.lat).join(','),longitude=batch.map(r=>kind==='marine'?r.seaLon:r.lon).join(',');
   const rows=await api(url,{...params,latitude,longitude});
@@ -1080,21 +1221,22 @@ async function forecastBatches(url,params,kind){
  const entries=results.flatMap(result=>result.status==='fulfilled'?result.value:[]);
  return {data:Object.fromEntries(entries),count:entries.length};
 }
-function batchStatus(count){return count===regions.length?'取得済み':'一部取得（'+count+'/'+regions.length+'地点）';}
+function batchStatus(count,total=prefSites(region().pref).length){return count===total?'取得済み':'一部取得（'+count+'/'+total+'地点）';}
 async function refreshForecast(force=false){
  if(loading)return;
  if(!force&&((loadedAt&&Date.now()-loadedAt<30*60000)||(lastAttempt&&Date.now()-lastAttempt<5*60000)))return;
+ const pref=region().pref,sites=prefSites(pref),token=++forecastEpoch,current=()=>token===forecastEpoch&&region().pref===pref;
  lastAttempt=Date.now();loading=true;fcState='取得中';marineState='取得中';renderDashboard();
- const warningReq=refreshWarnings(),common={timezone:'Asia/Tokyo',forecast_days:'7'};
- const wReq=forecastBatches('https://api.open-meteo.com/v1/forecast',{...common,current:'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m',hourly:'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,precipitation_probability,wind_gusts_10m',daily:'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max',wind_speed_unit:'ms'},'weather');
- const mReq=forecastBatches('https://marine-api.open-meteo.com/v1/marine',{...common,cell_selection:'sea',hourly:'wave_height,sea_surface_temperature,sea_level_height_msl,ocean_current_velocity'},'marine');
+ const warningReq=refreshWarnings(token,pref),common={timezone:'Asia/Tokyo',forecast_days:'7'};
+ const wReq=forecastBatches('https://api.open-meteo.com/v1/forecast',{...common,current:'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m',hourly:'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,precipitation_probability,wind_gusts_10m',daily:'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max',wind_speed_unit:'ms'},'weather',sites);
+ const mReq=forecastBatches('https://marine-api.open-meteo.com/v1/marine',{...common,cell_selection:'sea',hourly:'wave_height,sea_surface_temperature,sea_level_height_msl,ocean_current_velocity'},'marine',sites);
  try{
   await Promise.all([
-   wReq.then(({data,count})=>{if(!count)throw Error('no weather');wx=data;loadedAt=Date.now();fcState=batchStatus(count);if(conditionMode==='auto')applyAuto();}).catch(()=>{fcState=loadedAt?'更新失敗・前回データ':'取得できません';}).finally(()=>{renderDashboard();if(activePage==='tide'&&TIDE_FEATURES)renderTide();}),
-   mReq.then(({data,count})=>{if(!count)throw Error('no marine');marine=data;marineState=batchStatus(count);}).catch(()=>{marine={};marineState='取得できません';}).finally(renderDashboard)
+   wReq.then(({data,count})=>{if(!current())return;if(!count)throw Error('no weather');wx=data;loadedAt=Date.now();fcState=batchStatus(count,sites.length);if(conditionMode==='auto')applyAuto();}).catch(()=>{if(current())fcState=loadedAt?'更新失敗・前回データ':'取得できません';}).finally(()=>{if(current()){renderDashboard();if(activePage==='tide'&&TIDE_FEATURES)renderTide();}}),
+   mReq.then(({data,count})=>{if(!current())return;if(!count)throw Error('no marine');marine=data;marineState=batchStatus(count,sites.length);}).catch(()=>{if(current()){marine={};marineState='取得できません';}}).finally(()=>{if(current())renderDashboard();})
   ]);
   await warningReq;
- }finally{loading=false;renderDashboard();}
+ }finally{if(current()){loading=false;renderDashboard();}}
 }
 function applyAuto(){if(conditionMode!=='auto')return;const now=localNow(),date=today(),h=now.getHours(),w=at(wx[region().id],date,h),c=loadedAt&&Date.now()-loadedAt<6*3600000?weatherChoice(w.weather_code):null;const values={season:season(date),time:band(date,h,now.getMinutes(),region().id),weather:c,moon:moonChoice(moonAge(date,h))};for(const [k,v] of Object.entries(values))if(v&&!manualFields.has(k))$(k).value=v;update();renderCondition();}
 function renderCondition(){const status=$('condition-sync');if(!status)return;status.textContent=conditionMode==='forecast'?linkedLabel+'（予報条件・手動変更可）':conditionMode==='auto'?(region().name+' / 現在日時 AUTO'+(loadedAt&&Date.now()-loadedAt<6*3600000&&num(at(wx[region().id],today(),new Date().getHours()).weather_code)?'・天候連携':'・天候未連携')+(manualFields.size?' / 手動項目あり':'')):'MANUAL / 手動';}
@@ -1102,7 +1244,17 @@ for(const id of ['season','time','weather','moon'])$(id).addEventListener('chang
 autoButton.textContent='AUTO / 現在の条件に戻す';autoButton.onclick=()=>{conditionMode='auto';manualFields.clear();applyAuto();};
 document.addEventListener('condition-reset',()=>{conditionMode='auto';manualFields.clear();applyAuto();});
 function linkForecast(){const r=region(),w=at(wx[r.id],chosenDate,chosenHour),c=weatherChoice(w.weather_code);if(!c||!loadedAt||Date.now()-loadedAt>=6*3600000){alert('有効な天気予報がありません。更新してください。');return;}conditionMode='forecast';manualFields.clear();linkedLabel=r.name+' / '+chosenDate+' '+String(chosenHour).padStart(2,'0')+':00';$('season').value=season(chosenDate);$('time').value=band(chosenDate,chosenHour,0,r.id);$('weather').value=c;$('moon').value=moonChoice(moonAge(chosenDate,chosenHour));update();renderCondition();showPage('selector');}
-function chooseRegion(id){if(!regions.some(r=>r.id===id))return;if(prefs.region!==id)alertStates.clear();prefs.region=id;try{localStorage.setItem(forecastKey,JSON.stringify(prefs));}catch(e){}if(conditionMode==='auto')applyAuto();if(TIDE_FEATURES){syncTripTide();syncCatchTide();}renderDashboard();}
+function chooseRegion(id){
+ const next=regions.find(r=>r.id===id);if(!next)return;
+ const changedPref=region().pref!==next.pref;
+ if(prefs.region!==id)alertStates.clear();
+ if(changedPref){
+  ++forecastEpoch;wx={};marine={};loadedAt=0;lastAttempt=0;loading=false;fcState='未取得';marineState='未取得';warningData=null;warningAt=0;warningState=next.pref==='熊本県'?'未取得':'連携準備中';
+ }
+ prefs.region=id;try{localStorage.setItem(forecastKey,JSON.stringify(prefs));}catch(e){}
+ if(conditionMode==='auto')applyAuto();if(TIDE_FEATURES){syncTripTide();syncCatchTide();}renderDashboard();
+ if(changedPref)return refreshForecast(true);
+}
 function tripForecastSaved(t){return validTripForecast(t?.forecast)&&forecastMatches(t.forecast,t.date,t.time||'')?t.forecast:null;}
 function forecastMatches(f,date,time){return f.date===date&&/^([01]\d|2[0-3]):[0-5]\d$/.test(time||'')&&f.hour===Number(time.slice(0,2));}
 function savedForecasts(){return Array.isArray(db.forecastSnapshots)?db.forecastSnapshots.filter(validTripForecast):[];}
@@ -1150,7 +1302,7 @@ function savedForecastMarkup(open){
 
 const mapSVG='<svg viewBox="0 0 340 345" preserveAspectRatio="none" role="img" aria-label="熊本沿岸の概略図"><rect width="340" height="345" fill="#102635"/><path d="M130 0L170 26 187 43 219 32 244 0H340V345H169L182 310 160 294 177 270 204 254 216 227 210 195 227 166 214 139 186 121 158 120 132 135 119 124 145 105 180 73 164 42 140 23Z" fill="#354b49" stroke="#68807a" stroke-width="1.3"/><path d="M105 119L132 116 149 135 135 151 107 148 89 135Z M77 151L107 149 130 174 139 200 125 230 91 245 69 219 58 191Z M40 142L57 166 45 193 52 217 42 241 58 265 49 292 62 313 39 335 15 315 24 288 10 266 19 230 12 202 25 171Z" fill="#354b49" stroke="#68807a" stroke-width="1.3"/><text x="18" y="57" fill="#83a2b5" font-size="12">有明海</text><text x="146" y="185" fill="#83a2b5" font-size="12">八代海</text><text x="266" y="91" fill="#a4b4aa" font-size="13">熊本県</text></svg>';
 page('dashboard','<div id="dashboard-content"></div>');
-page('settings',`<h2>SETTINGS / 設定</h2><label for="settings-font">文字サイズ</label><select id="settings-font"><option value="small">小さめ</option><option value="normal">標準</option><option value="large">大きめ</option></select><p class="note">地図のピン・グラフなど一部は固定サイズです。</p><h3>写真ストレージ</h3><p id="photo-storage-state" class="note"></p><p class="note">各記録1枚、端末内に圧縮保存。容量には上限があります。原画像は端末に残してください。</p><label>対象地方</label><select disabled><option>九州</option></select><label>都道府県</label><select disabled><option>熊本県</option></select><p class="note">現在対応：熊本県 ${coastalGroups.length}エリア・${regions.length}代表地点（試験拡充）。地点は地域の代表位置であり、釣り可能な場所・立入許可を示しません。</p><label>お気に入り地域</label><select id="settings-region">${allPointOptions(prefs.region)}</select><button data-open="backup">BACKUP / 保存・復元</button><h3>気象・海況データ</h3><p class="note"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。独自の加工・参考スコアを含みます。非商用利用向け。</p><p class="note">海況の値は近隣のモデル格子の参考値。港内・岸辺の実測ではありません。</p><p class="note">代表地点の選定参考：<a href="https://www.biodic.go.jp/moni1000/seitaikei_6.html" target="_blank" rel="noopener">環境省沿岸調査</a>・<a href="https://geoshape.ex.nii.ac.jp/ka/" target="_blank" rel="noopener">国勢調査町丁・字等境界データ</a>・<a href="https://www.mlit.go.jp/kokudoseisaku/chirit/kokudoseisaku_chirit_tk_000049.html" target="_blank" rel="noopener">国土交通省離島情報</a>。</p><p class="note"><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁の防災気象情報</a>　<a href="https://www6.kaiho.mlit.go.jp/keihou_chuihou.html" target="_blank" rel="noopener">海の安全情報</a></p>`);
+page('settings',`<h2>SETTINGS / 設定</h2><label for="settings-font">文字サイズ</label><select id="settings-font"><option value="small">小さめ</option><option value="normal">標準</option><option value="large">大きめ</option></select><p class="note">地図のピン・グラフなど一部は固定サイズです。</p><h3>写真ストレージ</h3><p id="photo-storage-state" class="note"></p><p class="note">各記録1枚、端末内に圧縮保存。容量には上限があります。原画像は端末に残してください。</p><label>対象地方</label><select disabled><option>九州</option></select><p class="note">現在対応：九州7県・${regions.length}代表地点（試験拡充）。県別に予報取得。潮汐と気象警報の自動連携は熊本県のみ。地点は地域の代表位置であり、釣り可能な場所・立入許可を示しません。</p><label>お気に入り地域</label><select id="settings-region">${allPointOptions(prefs.region)}</select><button data-open="backup">BACKUP / 保存・復元</button><h3>気象・海況データ</h3><p class="note"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。独自の加工・参考スコアを含みます。非商用利用向け。</p><p class="note">海況の値は近隣のモデル格子の参考値。港内・岸辺の実測ではありません。</p><p class="note">代表地点の選定参考：<a href="https://www.data.jma.go.jp/kaiyou/db/tide/suisan/" target="_blank" rel="noopener">気象庁潮位表</a>・<a href="https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf" target="_blank" rel="noopener">地域気象観測所一覧</a>・<a href="https://www.biodic.go.jp/moni1000/seitaikei_6.html" target="_blank" rel="noopener">環境省沿岸調査</a>・<a href="https://geoshape.ex.nii.ac.jp/ka/" target="_blank" rel="noopener">国勢調査町丁・字等境界データ</a>・<a href="https://www.mlit.go.jp/kokudoseisaku/chirit/kokudoseisaku_chirit_tk_000049.html" target="_blank" rel="noopener">国土交通省離島情報</a>。</p><p class="note"><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁の防災気象情報</a>　<a href="https://www6.kaiho.mlit.go.jp/keihou_chuihou.html" target="_blank" rel="noopener">海の安全情報</a></p>`);
 for(const key of ['lab-egi','quick-egi','catch','trip'])photoBind(key);for(const key of ['catch','trip'])spotBind(key);initFontSize();photoRefreshUsage();
 $('settings-region').onchange=()=>chooseRegion($('settings-region').value);$('settings-region').value=prefs.region;
 const tideStations={KU:'熊本',MS:'三角',HS:'本渡瀬戸',RH:'苓北',O5:'八代',O7:'水俣'};
@@ -1230,9 +1382,9 @@ if(TIDE_FEATURES)try{
  const x=JSON.parse(localStorage.getItem(tideRefKey)||'{}');
  if(x&&typeof x==='object')for(const id of Object.keys(tideRegionDefaults))if(Object.hasOwn(x,id)&&(x[id]===''||Object.hasOwn(tideStations,x[id])))tideOverrides[id]=x[id];
 }catch(e){}
-function tideReference(rid=prefs.region){return Object.hasOwn(tideOverrides,rid)?tideOverrides[rid]:tideRegionDefaults[rid]||'';}
+function tideReference(rid=prefs.region){if(regions.some(r=>r.id===rid&&r.pref!=='熊本県'))return '';return Object.hasOwn(tideOverrides,rid)?tideOverrides[rid]:tideRegionDefaults[rid]||'';}
 function tideSetReference(code){
- if(!TIDE_FEATURES||!(code===''||Object.hasOwn(tideStations,code)))return;
+ if(!TIDE_FEATURES||regions.some(r=>r.id===prefs.region&&r.pref!=='熊本県')||!(code===''||Object.hasOwn(tideStations,code)))return;
  tideOverrides[prefs.region]=code;
  try{localStorage.setItem(tideRefKey,JSON.stringify(tideOverrides));}catch(e){tideMsg='参考地点は今回の利用中のみ変更されます（保存不可）。';}
  syncTripTide();syncCatchTide();
@@ -1255,6 +1407,7 @@ function tideNextEvents(code,now=new Date()){
  return out;
 }
 function tideHomeMarkup(r){
+ if(r.pref&&r.pref!=='熊本県')return '<div class="tide-home"><small>潮汐表 / 県外の地点連動は準備中。<a target="_blank" rel="noopener" href="https://www.data.jma.go.jp/kaiyou/db/tide/suisan/">気象庁の潮位表</a>で確認してください。</small></div>';
  const code=tideReference(r.id),next=tideNextEvents(code),cal=tideCalendar(next.date);
  const show=e=>e?'<b>'+(e.date===next.date?'':'明日 ')+tideClock(e)+'</b><small>'+e.height+' cm</small>':'<b>—</b><small>未取得／該当なし</small>';
  return '<div class="tide-home"><div class="tide-homehead"><small>潮汐 / 参考：'+(code?esc(tideStations[code]):'未設定')+'</small><span class="tide-badge">'+(cal?cal.group:'未対応')+'</span></div><div class="tide-homegrid"><div><small>次の満潮</small>'+show(next.high)+'</div><div><small>次の干潮</small>'+show(next.low)+'</div></div><small class="tide-home-note">天文潮位・JST／潮名は旧暦方式。釣り場の実測値ではありません。'+(code?'':'潮汐表で参考地点を設定できます。')+'</small></div>';
@@ -1268,7 +1421,7 @@ function tideSyncForecast(date){
 function tideLinkStatus(){
  const current=tideReference(),selected=$('tide-station').value;
  $('tide-linked').textContent='予報エリア：'+region().name+' → 参考地点：'+(current?tideStations[current]:'未設定')+(selected!==current?'（閲覧中の地点とは別）':'');
- $('tide-ref-save').disabled=!selected||selected===current;
+ $('tide-ref-save').disabled=region().pref&&region().pref!=='熊本県'||!selected||selected===current;
  $('tide-ref-reset').disabled=!Object.hasOwn(tideOverrides,prefs.region);
 }
 function tideEstimate(code,date,time){
@@ -1664,7 +1817,7 @@ function metrics(data){return '<div class="metrics">'+data.map(([l,v])=>'<div><s
 function mapMetrics(w,m){const value=(v,u)=>num(v)&&v>=0?v.toFixed(1)+u:'--'+u;return '<div class="pin-metrics"><span>'+value(w.wind_speed_10m,'m/s')+'</span><span class="pin-wave"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4Q3 1 5 4T9 4T13 4M1 9Q3 6 5 9T9 9T13 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'+value(m.wave_height,'m')+'</span></div>';}
 function coastPicker(r){
  const g=groupFor(r),members=groupSites(g.id);
- return '<div class="coast-picker"><div class="coast-head"><strong>予報地点</strong><small>'+regions.length+'地点 / '+coastalGroups.length+'エリア</small></div><div class="coast-fields"><div><label for="fc-group">エリア</label><select id="fc-group">'+coastalGroups.map(a=>'<option value="'+a.id+'" '+(g.id===a.id?'selected':'')+'>'+esc(a.name)+'（'+groupSites(a.id).length+'）</option>').join('')+'</select></div><div><label for="fc-region">地点</label><select id="fc-region">'+groupPointOptions(g.id,r.id)+'</select></div></div><p class="note coast-sub">'+esc(r.city||g.name)+' / '+esc(r.name)+' · 地域の代表地点</p></div>';
+ return '<div class="coast-picker"><div class="coast-head"><strong>予報地点</strong><small>'+prefSites(r.pref).length+'地点 / '+prefGroups(r.pref).length+'エリア</small></div><div><label for="fc-pref">都道府県</label><select id="fc-pref">'+prefOptions(r.pref)+'</select></div><div class="coast-fields"><div><label for="fc-group">エリア</label><select id="fc-group">'+prefGroups(r.pref).map(a=>'<option value="'+a.id+'" '+(g.id===a.id?'selected':'')+'>'+esc(a.name)+'（'+groupSites(a.id).length+'）</option>').join('')+'</select></div><div><label for="fc-region">地点</label><select id="fc-region">'+groupPointOptions(g.id,r.id)+'</select></div></div><p class="note coast-sub">'+esc(r.city||g.name)+' / '+esc(r.name)+' · 地域の代表地点</p></div>';
 }
 function coastSiteRows(r,date,hour){
  const g=groupFor(r);
@@ -1678,7 +1831,7 @@ function coastSiteRows(r,date,hour){
 // Source: https://maps.gsi.go.jp/development/ichiran.html
 // Tile addressing: https://maps.gsi.go.jp/development/siyou.html
 // Google Maps directions URL: https://developers.google.com/maps/documentation/urls/get-started
-const GEO_MIN=8,GEO_MAX=16,GEO_TILE=256,GEO_URL='https://cyberjapandata.gsi.go.jp/xyz/pale/';
+const GEO_MIN=6,GEO_MAX=16,GEO_TILE=256,GEO_URL='https://cyberjapandata.gsi.go.jp/xyz/pale/';
 const geoClamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 function geoProject(lat,lon,z){
  const scale=GEO_TILE*2**z,phi=geoClamp(lat,-85.05112878,85.05112878)*Math.PI/180;
@@ -1721,7 +1874,7 @@ function geoClusters(points,distance=46){
  }return clusters;
 }
 function geoNavUrl(s){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s.lat.toFixed(6)+','+s.lon.toFixed(6));}
-function geoAreaUrl(r){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('熊本県 '+r.city+' '+r.name);}
+function geoAreaUrl(r){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((r.pref||'熊本県')+' '+r.city+' '+r.name);}
 const geoView={lat:32.55,lon:130.36,z:null,lastRegion:null,selectedSpot:null,editing:false,editId:null,draftName:'',draftMemo:'',cluster:[]};
 let geoFrame=0;
 // V1.6.2 — coastline direction is based on OSM natural=coastline (water on right).
@@ -1748,7 +1901,7 @@ function windAvailable(){
 }
 function windReference(p){
  let best=null,distance=Infinity;
- const cos=Math.cos(p.lat*Math.PI/180);for(const r of regions){const d=(r.lat-p.lat)**2+((r.lon-p.lon)*cos)**2;if(d<distance){distance=d;best=r;}}
+ const cos=Math.cos(p.lat*Math.PI/180);for(const r of prefSites(region().pref)){const d=(r.lat-p.lat)**2+((r.lon-p.lon)*cos)**2;if(d<distance){distance=d;best=r;}}
  distance=best?windKm(p,best):Infinity;
  if(!best||distance>15||!windAvailable())return {r:best,distance,w:{}};
  const w=at(wx[best.id],chosenDate,chosenHour);
@@ -1760,7 +1913,7 @@ function windBBox(view,w,h,pad=0){
 }
 function windContains(a,b){return a[0]<=b[0]&&a[1]<=b[1]&&a[2]>=b[2]&&a[3]>=b[3];}
 function windBounded(b){
- return b.every(Number.isFinite)&&b[0]>=31.8&&b[2]<=33.3&&b[1]>=129.6&&b[3]<=131.1&&b[2]-b[0]<=.24&&b[3]-b[1]<=.28;
+ return b.every(Number.isFinite)&&b[0]>=26.8&&b[2]<=35&&b[1]>=128&&b[3]<=132.4&&b[2]-b[0]<=.24&&b[3]-b[1]<=.28;
 }
 function windParse(data,bounds){
  if(!data||data.remark||!Array.isArray(data.elements)||data.elements.length>10000)throw Error('format');
@@ -1781,7 +1934,7 @@ function windCached(bbox){return windCache.find(c=>Date.now()-c.at<30*60000&&win
 async function windFetch(){
  const vp=$('geo-viewport');if(!vp||geoLayer!=='wind'||geoView.z<12||windBusy)return;
  const visible=windBBox(geoView,vp.clientWidth,vp.clientHeight),bbox=windBBox(geoView,vp.clientWidth,vp.clientHeight,35).map((v,i)=>i<2?Math.floor(v*10000)/10000:Math.ceil(v*10000)/10000);
- if(!windBounded(bbox)){windError='熊本沿岸の範囲に拡大してください。';geoDraw();return;}
+ if(!windBounded(bbox)){windError='九州沿岸の範囲に拡大してください。';geoDraw();return;}
  if(windCached(visible)){windError='';geoDraw();return;}
  if(windLast&&Date.now()-windLast<10000){windError='連続取得を制限しています。10秒ほど待ってから再試行してください。';geoDraw();return;}
  windBusy=true;windLast=Date.now();windError='';geoDraw();
@@ -1801,7 +1954,7 @@ function windDraw(w,h){
  if(geoLayer!=='wind'){layer.innerHTML='';return;}
  const status=$('geo-wind-status'),btn=$('geo-wind-fetch'),bbox=windBBox(geoView,w,h),cached=geoView.z>=12?windCached(bbox):null;
  btn.disabled=windBusy||geoView.z<12||!windBounded(windBBox(geoView,w,h,35));
- if(!cached){layer.innerHTML='';status.textContent=windBusy?'海岸線取得中…':geoView.z<12?'拡大すると海岸線を取得できます。':windError||(btn.disabled?'熊本沿岸の表示範囲を拡大してください。':'表示範囲の海岸線を取得してください。');return;}
+ if(!cached){layer.innerHTML='';status.textContent=windBusy?'海岸線取得中…':geoView.z<12?'拡大すると海岸線を取得できます。':windError||(btn.disabled?'九州沿岸の表示範囲を拡大してください。':'表示範囲の海岸線を取得してください。');return;}
  const paths={tail:[],cross:[],head:[],unknown:[]};let n=0;
  for(const s of cached.segments){
   const a=geoScreen(s.a.lat,s.a.lon,geoView,w,h),b=geoScreen(s.b.lat,s.b.lon,geoView,w,h);
@@ -1813,8 +1966,8 @@ function windDraw(w,h){
  status.textContent=n?'海岸線 '+n+'区間 / '+chosenDate+' '+String(chosenHour).padStart(2,'0')+':00'+(windAvailable()?' / 近隣予報の風向':' / 風予報未取得（灰色）'):'この表示範囲に海岸線データがありません。';
 }
 function windWeakMarkup(){
- const data=windAvailable()?regions.map(r=>({r,w:at(wx[r.id],chosenDate,chosenHour)})).filter(x=>Number.isFinite(x.w.wind_speed_10m)&&x.w.wind_speed_10m>=0).sort((a,b)=>a.w.wind_speed_10m-b.w.wind_speed_10m).slice(0,5):[];
- return '<div class="wind-weak"><b>風速が比較的小さい予報地点</b><small>選択日・時刻の熊本'+regions.length+'代表地点で比較。安全性・実際の風裏は判定しません。</small>'+data.map(({r,w})=>'<button type="button" data-geo="wind-focus" data-id="'+esc(r.id)+'">'+esc(r.name)+' <strong>'+fmt(w.wind_speed_10m,'m/s')+'</strong> <small>'+esc(windLabel(w))+'</small></button>').join('')+(!data.length?'<p class="note">有効な風速予報がありません。</p>':'')+'</div>';
+ const data=windAvailable()?prefSites(region().pref).map(r=>({r,w:at(wx[r.id],chosenDate,chosenHour)})).filter(x=>Number.isFinite(x.w.wind_speed_10m)&&x.w.wind_speed_10m>=0).sort((a,b)=>a.w.wind_speed_10m-b.w.wind_speed_10m).slice(0,5):[];
+ return '<div class="wind-weak"><b>風速が比較的小さい予報地点</b><small>選択日・時刻の'+esc(region().pref)+prefSites(region().pref).length+'代表地点で比較。安全性・実際の風裏は判定しません。</small>'+data.map(({r,w})=>'<button type="button" data-geo="wind-focus" data-id="'+esc(r.id)+'">'+esc(r.name)+' <strong>'+fmt(w.wind_speed_10m,'m/s')+'</strong> <small>'+esc(windLabel(w))+'</small></button>').join('')+(!data.length?'<p class="note">有効な風速予報がありません。</p>':'')+'</div>';
 }
 function windFieldMarkup(s){
  const logs=(db.trips||[]).filter(t=>t.spotId===s.id).sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||'')).slice(0,5);
@@ -1868,8 +2021,8 @@ function windLayerChange(mode){
 function geoMarkup(){
  return `<div id="geo-map-shell" class="geo-shell">
   <div class="geo-toolbar geo-layer-tabs"><button type="button" data-geo="layer" data-id="eging" class="active">EGING</button><button type="button" data-geo="layer" data-id="wind">WIND</button><button type="button" data-geo="layer" data-id="field">FIELD</button></div>
-  <div class="geo-toolbar"><button type="button" data-geo="fit">熊本全体</button><button type="button" data-geo="focus">選択地点</button><button type="button" data-geo="retry">地図更新</button></div>
-  <div id="geo-viewport" class="geo-viewport" tabindex="0" role="region" aria-label="熊本沿岸地図。ドラッグで移動、プラスとマイナスで拡大縮小">
+  <div class="geo-toolbar"><button type="button" data-geo="fit">県全体</button><button type="button" data-geo="focus">選択地点</button><button type="button" data-geo="retry">地図更新</button></div>
+  <div id="geo-viewport" class="geo-viewport" tabindex="0" role="region" aria-label="九州沿岸地図。ドラッグで移動、プラスとマイナスで拡大縮小">
    <div id="geo-tiles" class="geo-tiles" aria-hidden="true"></div><svg id="geo-wind-lines" class="geo-wind-lines" hidden aria-hidden="true"></svg><div id="geo-markers" class="geo-markers"></div>
    <div id="geo-crosshair" class="geo-crosshair" hidden aria-hidden="true"></div>
    <div class="geo-zoom"><button type="button" data-geo="in" aria-label="地図を拡大">＋</button><button type="button" data-geo="out" aria-label="地図を縮小">−</button></div>
@@ -1918,7 +2071,7 @@ function geoScale(w){
 function geoDrawMarkers(w,h){
  const layer=$('geo-markers');if(!layer)return;
  const visible=p=>p.x>=-12&&p.x<=w+12&&p.y>=-12&&p.y<=h+12;
- const entries=(geoLayer==='field'?[]:regions).map(r=>({...geoScreen(r.lat,r.lon,geoView,w,h),id:r.id,kind:'forecast'})).filter(visible);
+ const entries=(geoLayer==='field'?[]:prefSites(region().pref)).map(r=>({...geoScreen(r.lat,r.lon,geoView,w,h),id:r.id,kind:'forecast'})).filter(visible);
  const personal=spots().map(s=>({...geoScreen(s.lat,s.lon,geoView,w,h),id:s.id,kind:'spot'})).filter(visible);
  const clusters=geoClusters([...entries,...personal],geoView.z>=14?33:46);
  const current=region().id;
@@ -1942,7 +2095,7 @@ function geoDrawMarkers(w,h){
 }
 function geoDraw(){
  const vp=$('geo-viewport');if(!vp||!vp.clientWidth||!vp.clientHeight)return;const w=vp.clientWidth,h=vp.clientHeight;
- if(geoView.z===null)geoSetView(geoFit(regions,w,h));
+ if(geoView.z===null)geoSetView(geoFit(prefSites(region().pref),w,h));
  geoDrawTiles(vp,w,h);windDraw(w,h);geoDrawMarkers(w,h);geoScale(w);
  if(!geoView.cluster.length&&$('geo-cluster-list'))$('geo-cluster-list').hidden=true;
  const center=$('geo-spot-coord');if(center&&geoView.editing)center.textContent='登録位置：'+geoView.lat.toFixed(5)+', '+geoView.lon.toFixed(5);
@@ -2006,7 +2159,7 @@ function geoAction(action,id){
  if(action==='wind-terrain'){windFetchTerrain(id);return;}
  if(action==='wind-focus'){const r=regions.find(x=>x.id===id);if(r){geoSetView({lat:r.lat,lon:r.lon,z:Math.max(12,geoView.z)});geoSelectForecast(id);}return;}
  if(action==='in'||action==='out'){geoSetView(geoZoomAt(geoView,geoView.z+(action==='in'?1:-1),w/2,h/2,w,h));geoDraw();}
- else if(action==='fit'){geoSetView(geoFit(regions,w,h));geoDraw();}
+ else if(action==='fit'){geoSetView(geoFit(prefSites(region().pref),w,h));geoDraw();}
  else if(action==='focus'){const r=region();geoView.selectedSpot=null;geoSetView({lat:r.lat,lon:r.lon,z:Math.max(geoView.z,12)});geoDraw();geoRefreshPanel();}
  else if(action==='retry'){for(const el of vp._tiles?.values()||[])el.remove();vp._tiles?.clear();geoDraw();}
  else if(action==='add'||action==='edit')geoStartEdit(action==='edit'?id:null);
@@ -2078,8 +2231,9 @@ function geoBind(vp,shell){
 function geoMount(){
  const shell=$('geo-map-shell'),vp=$('geo-viewport');if(!shell||!vp)return;
  geoBind(vp,shell);
- if(geoView.z===null&&vp.clientWidth&&vp.clientHeight)geoSetView(geoFit(regions,vp.clientWidth,vp.clientHeight));
  const r=region();
+ if(!geoView.editing&&(geoView.z===null||geoView.lastPref&&geoView.lastPref!==r.pref)&&vp.clientWidth&&vp.clientHeight){geoView.selectedSpot=null;geoView.cluster=[];geoSetView(geoFit(prefSites(r.pref),vp.clientWidth,vp.clientHeight));}
+ geoView.lastPref=r.pref;
  if(geoView.lastRegion!==r.id&&!geoView.editing){
   geoView.selectedSpot=null;const p=geoView.z===null?null:geoScreen(r.lat,r.lon,geoView,vp.clientWidth,vp.clientHeight);
   if(geoView.lastRegion!==null&&p&&(p.x<24||p.y<24||p.x>vp.clientWidth-24||p.y>vp.clientHeight-24))geoSetView({lat:r.lat,lon:r.lon,z:geoView.z});
@@ -2100,7 +2254,7 @@ function renderDashboard(){
  const d=daily(wx[r.id],chosenDate),w=at(wx[r.id],chosenDate,chosenHour),m=at(marine[r.id],chosenDate,chosenHour),now=wx[r.id]?.current||{},td=daily(wx[r.id],today()),level=score(r.id,chosenDate,chosenHour),dateLabel=chosenDate+' '+String(chosenHour).padStart(2,'0')+':00',hasWeather=!!loadedAt;
  const linkedTide=TIDE_FEATURES?forecastTideModel(r.id,chosenDate,chosenHour):null;
  const quickOpen=root.querySelector('#forecast-quick')?.open===true,savedOpen=root.querySelector('#fc-saved-list')?.open===true;
- let h='<div class="fc-title"><h2 style="margin:0">九州 / 熊本県</h2><button data-open="settings">地域設定</button></div>';
+ let h='<div class="fc-title"><h2 style="margin:0">九州 / '+esc(r.pref)+'</h2><button data-open="settings">地域設定</button></div>';
  h+='<p class="note" style="margin:8px 0">データ：'+esc(fcState)+(loadedAt?' / '+esc(new Date(loadedAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',hour12:false})):'')+' <button type="button" data-fc="refresh" style="width:auto;margin:0 0 0 4px;padding:4px 8px;font-size:0.6875rem" '+(loading?'disabled':'')+'>更新</button></p>';
  h+=coastPicker(r);
  h+=safetyAlerts(r,w,m);
@@ -2108,7 +2262,7 @@ function renderDashboard(){
  {h+='<details id="forecast-quick" class="forecast-quick" '+(quickOpen?'open':'')+'><summary>QUICK ACCESS / ショートカット</summary><div class="quick-grid">'+[['selector','COLOR SELECTOR','カラー選択','egi'],['roulette','EGI ROULETTE','抽選','egi'],['box','EGI BOX','手持ちエギ','egi'],['catch','CATCH LOG','釣果登録','log'],['trip','FISHING LOG','釣行・現地調査','log'],['analysis','DATA ANALYSIS','分析','analysis']].map(([id,n,j,g])=>'<button data-open="'+id+'">'+icon(g)+'<span>'+n+'<small>'+j+'</small></span></button>').join('')+'</div></details>';}
  h+='<div class="fc-title"><h2 style="margin:0">EGING FORECAST</h2><small>参考スコア</small></div><div class="fc-tabs">'+[['map','MAP'],['list','LIST'],['weekly','WEEKLY']].map(([v,t])=>'<button data-mode="'+v+'" class="'+(fcMode===v?'active':'')+'">'+t+'</button>').join('')+'</div>';
  if(fcMode==='map'){
- h+='<!--EGING_GEO_MAP--><div class="legend">'+scoreColors.map((c,i)=>'<span>'+squid(i+1,12+i*3)+(i+1)+'</span>').join('')+'</div><small>予報地点：'+regions.length+'地点。選択時刻：'+dateLabel+'。風速・波高は予報値（海況は参考値）。釣果確率・安全判定ではありません。</small>'+coastSiteRows(r,chosenDate,chosenHour);
+ h+='<!--EGING_GEO_MAP--><div class="legend">'+scoreColors.map((c,i)=>'<span>'+squid(i+1,12+i*3)+(i+1)+'</span>').join('')+'</div><small>予報地点：'+prefSites(r.pref).length+'地点（九州全体 '+regions.length+'地点）。選択時刻：'+dateLabel+'。風速・波高は予報値（海況は参考値）。釣果確率・安全判定ではありません。</small>'+coastSiteRows(r,chosenDate,chosenHour);
  }else if(fcMode==='list'){
  h+=coastSiteRows(r,chosenDate,chosenHour);
  }else{
@@ -2136,7 +2290,7 @@ function renderDashboard(){
  if(linkedTide&&(activePage==='forecast'))drawForecastTide(linkedTide);const visible=new Set([...root.querySelectorAll("[data-alert-key]")].map(e=>e.dataset.alertKey));for(const k of alertStates.keys())if(!visible.has(k))alertStates.delete(k);
 }
 $('dashboard-content').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.region){geoView.selectedSpot=null;chooseRegion(b.dataset.region);}else if(b.dataset.mode){fcMode=b.dataset.mode;renderDashboard();}else if(b.dataset.day){chosenDate=b.dataset.day;dayPinned=true;renderDashboard();}else if(b.dataset.hour!==undefined){chosenHour=Number(b.dataset.hour);dayPinned=true;renderDashboard();}else if(b.dataset.fc==='now'){dayPinned=false;chosenDate=today();chosenHour=new Date().getHours();renderDashboard();}else if(b.dataset.fc==='tide-detail'&&TIDE_FEATURES)openForecastTide();else if(b.dataset.fc==='save-forecast')saveForecastSnapshot();else if(b.dataset.fc==='delete-saved')deleteForecastSnapshot(b.dataset.savedId);else if(b.dataset.fc==='refresh')refreshForecast(true);else if(b.dataset.fc==='link')linkForecast();});
-$('dashboard-content').addEventListener('change',e=>{if(e.target.id==='fc-group')chooseGroup(e.target.value);if(e.target.id==='fc-region'){geoView.selectedSpot=null;chooseRegion(e.target.value);}if(e.target.id==='fc-date'){chosenDate=e.target.value;dayPinned=true;renderDashboard();}if(e.target.id==='fc-hour'){chosenHour=Number(e.target.value);dayPinned=true;renderDashboard();}});
+$('dashboard-content').addEventListener('change',e=>{if(e.target.id==='fc-pref')choosePref(e.target.value);if(e.target.id==='fc-group')chooseGroup(e.target.value);if(e.target.id==='fc-region'){geoView.selectedSpot=null;chooseRegion(e.target.value);}if(e.target.id==='fc-date'){chosenDate=e.target.value;dayPinned=true;renderDashboard();}if(e.target.id==='fc-hour'){chosenHour=Number(e.target.value);dayPinned=true;renderDashboard();}});
 function onResume(){if(document.hidden)return;if(!dayPinned){chosenDate=today();chosenHour=new Date().getHours();}applyAuto();if(activePage==='forecast'){renderDashboard();refreshForecast();}else if(activePage==='tide')refreshTideClock();}
 document.addEventListener('visibilitychange',onResume);window.addEventListener('pageshow',onResume);setInterval(onResume,60000);
 const finalRender=render;render=function(){finalRender();spotLoad('catch');spotLoad('trip');if(activePage==='forecast')renderDashboard();};
@@ -2297,9 +2451,9 @@ function draftInit(){
 }
 
 resetEgi();resetCatch();render();draftInit();applyAuto();showPage('forecast');
-header.querySelector('p').textContent=TEST?'VERSION / V1.6.3B TEST':'VERSION / V1.6.3B';document.getElementById('boot-warning').hidden=true;
+header.querySelector('p').textContent=TEST?'VERSION / V1.7.0A TEST':'VERSION / V1.7.0A';document.getElementById('boot-warning').hidden=true;
 
 })();
 </script>
 </body></html>
-<!-- EGING LAB V1.6.3 B END -->
+<!-- EGING LAB V1.7.0 A END -->

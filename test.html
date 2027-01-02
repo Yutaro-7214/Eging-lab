@@ -2414,8 +2414,8 @@ function renderDashboard(){
  const quickOpen=root.querySelector('#forecast-quick')?.open===true,savedOpen=root.querySelector('#fc-saved-list')?.open===true;
  let h='<div class="fc-title"><h2 style="margin:0">九州 / '+esc(r.pref)+'</h2><button data-open="settings">地域設定</button></div>';
  h+='<p class="note" style="margin:8px 0">データ：'+esc(fcState)+(loadedAt?' / '+esc(new Date(loadedAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',hour12:false})):'')+' <button type="button" data-fc="refresh" style="width:auto;margin:0 0 0 4px;padding:4px 8px;font-size:0.6875rem" '+(loading?'disabled':'')+'>更新</button></p>';
- h+=coastPicker(r);
  h+=safetyAlerts(r,w,m);
+ h+=coastPicker(r);
  {h+='<div class="weather-card"><small>TODAY’S WEATHER / '+esc(r.name)+'</small><div class="weather-main"><div class="wx-icon">'+weatherIcon(now.weather_code)+'</div><div class="temp">'+fmt(now.temperature_2m,'℃',0)+'</div><div class="wx-detail"><b>'+weatherName(now.weather_code)+'</b><br>最高 '+fmt(td.temperature_2m_max,'°',0)+' / 最低 '+fmt(td.temperature_2m_min,'°',0)+'<br>降水確率最大 '+fmt(td.precipitation_probability_max,'%',0)+'</div></div>'+metrics([['風速',fmt(now.wind_speed_10m,'m/s')],['湿度',fmt(now.relative_humidity_2m,'%',0)],['日の出',solarClock(solarDay(r.id,today()).rise)],['日の入り',solarClock(solarDay(r.id,today()).set)]])+(TIDE_FEATURES?tideHomeMarkup(r):'')+'</div>';}
  {h+='<details id="forecast-quick" class="forecast-quick" '+(quickOpen?'open':'')+'><summary>QUICK ACCESS / ショートカット</summary><div class="quick-grid">'+[['selector','COLOR SELECTOR','カラー選択','egi'],['roulette','EGI ROULETTE','抽選','egi'],['box','EGI BOX','手持ちエギ','egi'],['catch','CATCH LOG','釣果登録','log'],['trip','FISHING LOG','釣行・現地調査','log'],['analysis','DATA ANALYSIS','分析','analysis']].map(([id,n,j,g])=>'<button data-open="'+id+'">'+icon(g)+'<span>'+n+'<small>'+j+'</small></span></button>').join('')+'</div></details>';}
  h+='<div class="fc-title"><h2 style="margin:0">EGING FORECAST</h2><small>参考スコア</small></div><div class="fc-tabs">'+[['map','MAP'],['list','LIST'],['weekly','WEEKLY']].map(([v,t])=>'<button data-mode="'+v+'" class="'+(fcMode===v?'active':'')+'">'+t+'</button>').join('')+'</div>';
@@ -2609,9 +2609,9 @@ function draftInit(){
 }
 
 resetEgi();resetCatch();render();draftInit();applyAuto();showPage('forecast');
-header.querySelector('p').textContent=TEST?'VERSION / V1.7.1 TEST':'VERSION / V1.7.1';document.getElementById('boot-warning').hidden=true;
+header.querySelector('p').textContent=TEST?'VERSION / V1.7.1A TEST':'VERSION / V1.7.1';document.getElementById('boot-warning').hidden=true;
 
 })();
 </script>
 </body></html>
-<!-- EGING LAB V1.7.1 END -->
+<!-- EGING LAB V1.7.1 A END -->

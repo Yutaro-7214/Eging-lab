@@ -1169,7 +1169,7 @@ const fmt=(v,u='',d=1)=>num(v)?Number(v.toFixed(d))+u:'—';
 const localNow=()=>new Date();
 const scoreColors=['#8295a4','#559cd7','#e4c34b','#ef923b','#f04b50'];
 const scoreLabels=['低い','やや低い','普通','高め','最高評価'];
-const glyphs={home:'<path d="M3 10l9-7 9 7v10h-6v-7H9v7H3z"/>',forecast:'<circle cx="12" cy="7" r="4"/><path d="M12 1v2M5 7H2m20 0h-3M6 2l2 2m8 0 2-2M4 18h15a4 4 0 0 0 0-8 6 6 0 0 0-11 3 3 3 0 0 0-4 5z"/>',egi:'<path d="M2 14Q8 5 18 9L18 11Q9 18 2 14ZM18 10l5-2m-4 2 1-4m-1 4 2 3m1-4 1-4m-1 4 1 3M7 15l1 3 3-4M8 9l2 4m2-5 2 4M8 13l3 2m-1-3 3 2"/><circle cx="5.5" cy="12.5" r=".8"/>',log:'<rect x="5" y="4" width="15" height="18" rx="2"/><path d="M9 4V2h7v2M8 10h9M8 14h9M8 18h6"/>',analysis:'<path d="M3 3v18h18M7 17v-5m5 5V7m5 10V4"/>',settings:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>'};
+const glyphs={home:'<path d="M3 10l9-7 9 7v10h-6v-7H9v7H3z"/>',forecast:'<circle cx="12" cy="7" r="4"/><path d="M12 1v2M5 7H2m20 0h-3M6 2l2 2m8 0 2-2M4 18h15a4 4 0 0 0 0-8 6 6 0 0 0-11 3 3 3 0 0 0-4 5z"/>',egi:'<path d="M2 14Q8 5 18 9L18 11Q9 18 2 14ZM7 15l1 3 3-4M8 9l2 4m2-5 2 4M8 13l3 2m-1-3 3 2"/><path stroke-width="1.3" d="M18 10L22 8.95M20.1 9.5Q21.1 7.2 19.25 6.4M20.1 9.5Q22 11.6 19.6 13M22 8.95Q23.1 6.45 21.25 5.55M22 8.95Q23.15 11 21.55 12.3"/><circle cx="5.5" cy="12.5" r=".8"/>',log:'<rect x="5" y="4" width="15" height="18" rx="2"/><path d="M9 4V2h7v2M8 10h9M8 14h9M8 18h6"/>',analysis:'<path d="M3 3v18h18M7 17v-5m5 5V7m5 10V4"/>',settings:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>'};
 const icon=id=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+glyphs[id]+'</svg>';
 function squid(level,sz=30){const color=level?scoreColors[level-1]:'#8295a4';return '<svg aria-hidden="true" width="'+sz+'" height="'+Math.round(sz*1.22)+'" viewBox="-21 -28 42 56" style="color:'+color+'"><path d="M0-25 Q-18-11-12 3 Q-9 12 0 12 Q9 12 12 3 Q18-11 0-25Z" fill="currentColor"/><path d="M-8 9q-6 9-5 15M-4 10q-2 10-2 14M0 10v16M4 10q2 10 2 14M8 9q6 9 5 15" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="-4" cy="3" r="1.7" fill="#102635"/><circle cx="4" cy="3" r="1.7" fill="#102635"/></svg>';}
 const warningCity={uto:'4321100',misumi:'4321300',kamiamakusa:'4321200',ryugatake:'4321200',ushibuka:'4321500',ashikita:'4348200',minamata:'4320500'};
@@ -2542,9 +2542,9 @@ function draftInit(){
 }
 
 resetEgi();resetCatch();render();draftInit();applyAuto();showPage('forecast');
-header.querySelector('p').textContent=TEST?'VERSION / V1.7.0B TEST':'VERSION / V1.7.0B';document.getElementById('boot-warning').hidden=true;
+header.querySelector('p').textContent=TEST?'VERSION / V1.7.0C TEST':'VERSION / V1.7.0C';document.getElementById('boot-warning').hidden=true;
 
 })();
 </script>
 </body></html>
-<!-- EGING LAB V1.7.0 B END -->
+<!-- EGING LAB V1.7.0 C END -->

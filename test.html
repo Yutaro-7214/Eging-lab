@@ -267,6 +267,35 @@ body[data-lab-page="forecast"] #disaster-limited button{display:none}
 .geo-spot-row{display:grid;grid-template-columns:minmax(0,1fr) 52px 52px;gap:5px;align-items:center;margin-top:7px}.geo-spot-row button{margin:0;padding:7px 4px;font-size:.78rem}.geo-spot-row .geo-spot-name{text-align:left;padding-left:9px;overflow-wrap:anywhere}.spot-history-link{color:var(--blue);font-size:.8rem;padding:8px}
 .geo-crosshair{position:absolute;z-index:7;top:50%;left:50%;width:31px;height:31px;transform:translate(-50%,-50%);pointer-events:none;border:2px solid #74e1c7;border-radius:50%;box-shadow:0 0 0 1px #102635}.geo-crosshair:before,.geo-crosshair:after{content:"";position:absolute;top:50%;left:50%;background:#b0ffe4;transform:translate(-50%,-50%);box-shadow:0 0 2px #000}.geo-crosshair:before{height:2px;width:39px}.geo-crosshair:after{height:39px;width:2px}
 #geo-spot-form{margin-top:10px;padding:10px;background:#192b3c;border-radius:10px}#geo-spot-form textarea{min-height:68px}#geo-cluster-list{margin:7px 0}#geo-cluster-list button{margin:4px 0;padding:7px;font-size:.8rem}
+/* V1.7.1: One compact meteorological warning panel, separate from urgent tsunami/quake. */
+.weather-alerts{--alert:var(--line);padding:12px;margin:10px 0 14px;overflow-wrap:anywhere}
+.weather-alerts[data-tone="warning"]{--alert:#ef4444}
+.weather-alerts[data-tone="advisory"]{--alert:#f97316}
+.wa-heading,.wa-source,.wa-footer{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.wa-heading{margin-bottom:10px}
+.wa-heading strong{color:#edf3f8;font-size:0.9375rem}
+.wa-area,.wa-source,.wa-muted{color:var(--muted);font-size:0.6875rem}
+.wa-area{font-weight:600}
+.wa-source{line-height:1.5}
+.wa-status{font-weight:600;color:var(--muted)}
+.wa-status[data-severity="warning"]{color:#ff9b9b}
+.wa-status[data-severity="advisory"]{color:#ffc08a}
+.wa-status[data-severity="unknown"]{color:#c4d0db}
+.wa-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.wa-chip{display:inline-flex;max-width:100%;border:1px solid;border-radius:6px;font-size:0.75rem;font-weight:700;padding:4px 7px;line-height:1.35}
+.wa-chip[data-severity="warning"]{color:#ffb1b1;border-color:#b74248;background:#49242b}
+.wa-chip[data-severity="advisory"]{color:#ffc794;border-color:#a96935;background:#382c24}
+.wa-chip.wa-model{font-weight:500;background:transparent;border-style:dashed}
+.wa-action{font-size:0.75rem;margin:7px 0 0;color:#f7dad0;font-weight:600}
+.wa-unconfirmed{display:block;color:var(--muted);font-size:0.6875rem;margin:5px 0 0}
+.wa-forecast{border-top:1px solid var(--line);margin-top:9px;padding-top:8px}
+.wa-footer{border-top:1px solid var(--line);margin-top:10px;padding-top:6px;font-size:0.6875rem}
+.wa-footer .alert-toggle{margin:0;min-height:38px;padding:5px 9px}
+.weather-alerts .alert-detail{border-top:1px solid var(--line);margin-top:7px;padding-top:6px;color:var(--muted);font-size:0.6875rem}
+.weather-alerts .alert-detail ul{margin:4px 0;padding-left:18px}
+.weather-alerts .alert-detail li{margin:4px 0}
+.weather-alerts .alert-detail p{margin:6px 0}
+.weather-alerts .alert-detail small{font-size:inherit;color:var(--muted)}
 </style>
 </head>
 <body><main>
@@ -1256,17 +1285,55 @@ function warningAssessment(r){
 }
 function warningFor(r){const a=warningAssessment(r);return a.partial&&!a.items.length?null:a.items;}
 const alertStates=new Map();
- function safetyCard(color,title,body){const key=JSON.stringify([region().id,title,body]);let state=alertStates.get(key);if(!state){state={since:Date.now(),manual:null};alertStates.set(key,state);}const auto=title.startsWith('独自注意喚起');const collapsed=state.manual??(auto&&Date.now()-state.since>=30000);return `<div class="safety-card" data-alert-key="${esc(key)}" data-collapsed="${collapsed}" style="--alert:${color}"><strong>${esc(title)}</strong><div class="alert-detail">${esc(body)}</div><button type="button" class="alert-toggle" data-alert-toggle aria-expanded="${!collapsed}">${collapsed?'詳細を表示':'確認済み・縮小'}</button></div>`;}
- function syncAlertCards(){for(const el of document.querySelectorAll('[data-alert-key]')){const st=alertStates.get(el.dataset.alertKey);if(!st)continue;const auto=el.querySelector('strong').textContent.startsWith('独自注意喚起');const collapsed=st.manual??(auto&&Date.now()-st.since>=30000);el.dataset.collapsed=String(collapsed);const b=el.querySelector('[data-alert-toggle]');b.textContent=collapsed?'詳細を表示':'確認済み・縮小';b.setAttribute('aria-expanded',String(!collapsed));}}
- document.addEventListener('click',e=>{const b=e.target.closest('[data-alert-toggle]');if(!b)return;const el=b.closest('[data-alert-key]'),st=alertStates.get(el.dataset.alertKey);if(st){st.manual=el.dataset.collapsed!=='true';syncAlertCards();}});setInterval(syncAlertCards,1000);
-function safetyAlerts(r,w,m){const a=warningAssessment(r);let h='';
- if(a.items.length){
-  const l=Math.max(...a.items.map(x=>x.level)),area=warningAreaNames[warningCity[r.id]]||r.city||r.name;
-  h+=safetyCard(['','#f97316','#ef4444','#ef4444'][l],'気象庁 / '+area,a.items.map(x=>x.name+'（'+new Date(x.reportTime).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+' JST）').join('・')+'。'+(l>=2?'釣行は中止し、公式情報を確認してください。':'最新の公式情報を確認してください。'));
+// Keep warning names, area and missing-data status in the always-visible summary.
+// A single disclosure holds only source timestamps and explanatory notes.
+function syncAlertCards(){
+ for(const el of document.querySelectorAll('[data-alert-key]')){
+  const st=alertStates.get(el.dataset.alertKey);if(!st)continue;
+  const collapsed=st.manual??true;
+  el.dataset.collapsed=String(collapsed);
+  const b=el.querySelector('[data-alert-toggle]');if(!b)continue;
+  b.textContent=collapsed?'詳細を表示':'詳細を閉じる';
+  b.setAttribute('aria-expanded',String(!collapsed));
  }
- if(a.partial)h+=safetyCard('#a6bccd','公式気象情報 '+(warningState==='取得中'?'取得中':'一部未確認'),'取得不能・未対応の情報がある場合があります。気象庁の最新情報を直接確認してください。');
- h+='<p class="note" style="margin:4px 0 12px"><a href="https://www.jma.go.jp/bosai/warning/" target="_blank" rel="noopener">気象庁の最新警報・注意報</a>（表示用データを加工／河川氾濫等は公式ページで確認）</p>';
- const risks=[];if(num(w.wind_speed_10m)&&w.wind_speed_10m>=6)risks.push('強風');if(num(w.wind_gusts_10m)&&w.wind_gusts_10m>=10)risks.push('突風');if(num(m.wave_height)&&m.wave_height>=1)risks.push('波高');if(num(w.weather_code)&&w.weather_code>=95)risks.push('雷雨');if(risks.length)h+=safetyCard('#f97316','独自注意喚起 / 選択時刻',risks.join('・')+'の予報。公式の注意報ではありません。');if(!num(w.wind_speed_10m)||!num(w.wind_gusts_10m)||!num(m.wave_height)||!num(w.weather_code)||fcState!=='取得済み'||marineState!=='取得済み')h+=safetyCard('#a6bccd','予報情報未確認','一部の予報が未取得または更新できていません。');return h;}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-alert-toggle]');if(!b)return;
+ const el=b.closest('[data-alert-key]'),st=el&&alertStates.get(el.dataset.alertKey);
+ if(st){st.manual=el.dataset.collapsed!=='true';syncAlertCards();}
+});
+function safetyAlerts(r,w,m){
+ const a=warningAssessment(r),area=warningAreaNames[warningCity[r.id]]||r.city||r.name;
+ const level=a.items.reduce((max,x)=>Math.max(max,x.level),0),risks=[];
+ if(num(w.wind_speed_10m)&&w.wind_speed_10m>=6)risks.push('強風');
+ if(num(w.wind_gusts_10m)&&w.wind_gusts_10m>=10)risks.push('突風');
+ if(num(m.wave_height)&&m.wave_height>=1)risks.push('波高');
+ if(num(w.weather_code)&&w.weather_code>=95)risks.push('雷雨');
+ const forecastPartial=!num(w.wind_speed_10m)||!num(w.wind_gusts_10m)||!num(m.wave_height)||!num(w.weather_code)||fcState!=='取得済み'||marineState!=='取得済み';
+ const officialStatus=a.partial?(warningState==='取得中'?'取得中':'一部未確認'):(a.items.length?'発表中':'取得した範囲で発表なし');
+ const key=JSON.stringify([r.id,a.items.map(x=>[x.code,x.reportTime]),officialStatus,risks,forecastPartial]);
+ let state=alertStates.get(key);if(!state){state={manual:null};alertStates.set(key,state);}
+ const collapsed=state.manual??true,tone=level>=2?'warning':level===1||risks.length?'advisory':'neutral';
+ const timestamp=t=>new Date(t).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+' JST';
+ const warnings=a.items.map(x=>'<span class="wa-chip" data-severity="'+(x.level>=2?'warning':'advisory')+'">'+esc(x.name)+'</span>').join('');
+ let h='<div class="weather-alerts safety-card" role="region" aria-label="気象警報・注意報" data-tone="'+tone+'" data-alert-key="'+esc(key)+'" data-collapsed="'+collapsed+'">';
+ h+='<div class="wa-heading"><strong>気象警報・注意報</strong><span class="wa-area">'+esc(area)+'</span></div>';
+ h+='<div class="wa-source"><span>気象庁 / 現在の発表</span><span class="wa-status" data-severity="'+(a.partial?'unknown':level>=2?'warning':level===1?'advisory':'neutral')+'">'+esc(officialStatus)+'</span></div>';
+ if(warnings)h+='<div class="wa-chips">'+warnings+'</div>';
+ if(level>=2)h+='<p class="wa-action">釣行は中止し、公式情報を確認してください。</p>';
+ else if(level===1)h+='<p class="wa-action">最新の公式情報を確認してください。</p>';
+ if(a.partial)h+='<p class="wa-unconfirmed">取得できない・未対応の公式情報がある場合があります。</p>';
+ h+='<div class="wa-forecast"><div class="wa-source"><span>独自注意喚起 / 選択時刻</span><span>'+esc(chosenDate+' '+String(chosenHour).padStart(2,'0')+':00')+'</span></div>';
+ if(risks.length)h+='<div class="wa-chips">'+risks.map(x=>'<span class="wa-chip wa-model" data-severity="advisory">'+esc(x)+'</span>').join('')+'</div>';
+ else if(!forecastPartial)h+='<span class="wa-muted">該当なし</span>';
+ if(forecastPartial)h+='<span class="wa-unconfirmed">予報情報未確認（一部または全部）</span>';
+ h+='</div><div class="wa-footer"><a href="https://www.jma.go.jp/bosai/warning/" target="_blank" rel="noopener">気象庁の最新情報</a><button type="button" class="alert-toggle" data-alert-toggle aria-controls="weather-alert-detail" aria-expanded="'+(!collapsed)+'">'+(collapsed?'詳細を表示':'詳細を閉じる')+'</button></div>';
+ h+='<div class="alert-detail" id="weather-alert-detail">';
+ if(a.items.length)h+='<ul>'+a.items.map(x=>'<li>'+esc(x.name)+' <small>'+esc(timestamp(x.reportTime))+'</small></li>').join('')+'</ul>';
+ if(a.latest!==null)h+='<p>取得した発表の最新時刻：'+esc(timestamp(a.latest))+'</p>';
+ h+='<p>公式警報は現時点の発表状況です。河川氾濫等は気象庁の公式ページで確認してください。</p><p>独自注意喚起は選択地域・時刻の予報を用いたもので、公式の注意報ではありません。表示がなくても安全を保証しません。</p>';
+ return h+'</div></div>';
+}
 function weatherName(c){if(!num(c))return '未取得';if(c===0)return '晴れ';if(c<=3)return c===1?'晴れ時々曇り':'曇り';if(c<=48)return '霧';if(c>=95)return '雷雨';if((c>=71&&c<=77)||c===85||c===86)return '雪';return '雨';}
 function weatherIcon(c){if(!num(c))return '—';if(c===0)return '☀️';if(c===1||c===2)return '🌤️';if(c===3)return '☁️';if(c<=48)return '🌫️';if(c>=95)return '⛈️';if((c>=71&&c<=77)||c===85||c===86)return '❄️';return '🌧️';}
 function weatherChoice(c){return !num(c)?null:c<=1?'晴れ':c<=48?'曇り':'雨';}
@@ -2542,9 +2609,9 @@ function draftInit(){
 }
 
 resetEgi();resetCatch();render();draftInit();applyAuto();showPage('forecast');
-header.querySelector('p').textContent=TEST?'VERSION / V1.7.0C TEST':'VERSION / V1.7.0C';document.getElementById('boot-warning').hidden=true;
+header.querySelector('p').textContent=TEST?'VERSION / V1.7.1 TEST':'VERSION / V1.7.1';document.getElementById('boot-warning').hidden=true;
 
 })();
 </script>
 </body></html>
-<!-- EGING LAB V1.7.0 C END -->
+<!-- EGING LAB V1.7.1 END -->
